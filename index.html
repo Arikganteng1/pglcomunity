@@ -18,11 +18,11 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); min-height: 100dvh; }
 
     /* ================= AUTH SCREEN ================= */
     #authScreen {
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -104,14 +104,15 @@
     .auth-msg.ok { color: #34d399; }
 
     /* ================= MAIN APP ================= */
-    #appScreen { display: none; padding-bottom: 84px; }
+    #appScreen { display: none; min-height: 100dvh; padding-bottom: 68px; }
 
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 13, 17, 0.92);
+      height: 56px;
+      background: rgba(11, 13, 17, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 0 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; color: #fff; }
@@ -130,18 +131,22 @@
       padding: 5px 10px; border-radius: 8px; cursor: pointer;
     }
 
-    /* Container lebih lega ala Gemini */
-    main { max-width: 920px; margin: 0 auto; padding: 20px 14px; }
-    .page { display: none; animation: fadeIn 0.25s ease; }
+    main { max-width: 960px; margin: 0 auto; padding: 14px; min-height: calc(100dvh - 124px); }
+    .page { display: none; animation: fadeIn 0.2s ease; }
     .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .page.ai-full.active {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 124px);
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
     }
     h2 { font-size: 18px; margin-bottom: 6px; }
-    .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
 
     .btn {
       width: 100%; background: var(--accent); color: #fff; border: none;
@@ -150,10 +155,6 @@
     }
     .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-secondary {
-      background: #1c2331; border: 1px solid var(--border); color: var(--text);
-    }
-    .btn-secondary:hover { background: #263042; }
     .btn-sm { padding: 8px 12px; font-size: 12px; width: auto; }
 
     #pinResult { display: none; margin-top: 16px; }
@@ -168,20 +169,38 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 12px;
-      margin-top: 10px;
+      margin-top: 8px;
       display: none;
       line-height: 1.45;
       word-break: break-word;
     }
 
-    /* ================= AI CHAT UI (GEMINI-LIKE) ================= */
+    /* ================= FULL-SCREEN ARIK AI ================= */
+    .ai-shell {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .ai-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .chip-row {
       display: flex;
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
+      flex-shrink: 0;
     }
     .chip-row::-webkit-scrollbar { display: none; }
     .chip-btn {
@@ -202,11 +221,12 @@
       border-color: var(--accent);
     }
     .chat-box {
+      flex: 1;
+      min-height: 0;
       background: #0d1017;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      height: clamp(420px, 60vh, 660px);
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -264,7 +284,10 @@
     }
     .copy-mini:hover { color: #fff; border-color: var(--accent); }
     .chat-input-row {
-      display: flex; gap: 8px; align-items: center;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
     }
     .chat-input-row input[type="text"] {
       flex: 1; margin: 0; border-radius: 99px; padding: 13px 18px;
@@ -273,19 +296,7 @@
       width: auto; padding: 13px 20px; border-radius: 99px; white-space: nowrap;
     }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab-btn {
-      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: #0d1017; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .hashtag-box {
-      background: #0d1017; border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; font-size: 13px; line-height: 1.7; color: #dbeafe;
-      margin-bottom: 12px; word-break: break-word;
-    }
-
+    /* ================= AUDIO ================= */
     .audio-item {
       background: #0d1017; border: 1px solid var(--border); border-radius: 12px;
       padding: 14px; margin-bottom: 12px;
@@ -299,19 +310,21 @@
     }
     audio { width: 100%; height: 36px; margin-bottom: 10px; }
 
+    /* ================= BOTTOM NAV ================= */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      height: 62px;
       background: #10141c; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 10px 8px;
+      display: flex; justify-content: space-around; align-items: center; padding: 6px 8px;
     }
     .nav-item {
       flex: 1; text-align: center; color: var(--muted); font-size: 11px;
-      font-weight: 600; cursor: pointer; padding: 6px 4px; border-radius: 8px;
+      font-weight: 600; cursor: pointer; padding: 8px 4px; border-radius: 8px;
     }
     .nav-item.active { color: var(--accent); background: rgba(59, 130, 246, 0.1); }
 
     #toast {
-      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
       background: var(--success); color: #fff; padding: 9px 16px;
       border-radius: 99px; font-size: 12px; font-weight: 600;
       opacity: 0; pointer-events: none; transition: 0.25s; z-index: 50;
@@ -395,14 +408,14 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2: CHAT AI KREATOR + HASHTAG -->
-      <section id="page-tag" class="page">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+      <!-- HALAMAN 2: FULL-SCREEN ARIK AI -->
+      <section id="page-tag" class="page ai-full">
+        <div class="ai-shell">
+          <div class="ai-top">
             <h2 style="margin:0;">ARIK AI</h2>
             <button class="copy-mini" onclick="clearChat()">Hapus Chat</button>
           </div>
-          <p class="desc">Tanya apa saja — sound 30–60 detik, lokal Indo, non-domestik, vlog, travel recap, JJ, AI, atau ide konten.</p>
+          <p class="desc">Tanya apa saja — sound 30–60 detik, lokal Indo, non-domestik, vlog, travel recap, JJ, atau AI.</p>
 
           <div class="chip-row" id="themeChips">
             <button class="chip-btn active" onclick="setAiTheme('Auto', this)">Auto / Bebas</button>
@@ -422,19 +435,6 @@
           </form>
           <div id="aiError" class="error-box"></div>
         </div>
-
-        <div class="card">
-          <h2>Hashtag Non-Domestik CapCut</h2>
-          <div class="tabs">
-            <button class="tab-btn active" onclick="switchTag('jj', this)">Tema JJ (Beat/Velocity)</button>
-            <button class="tab-btn" onclick="switchTag('ai', this)">Tema AI / Cinematic</button>
-          </div>
-          <div class="hashtag-box" id="hashtagOutput"></div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-secondary" onclick="shuffleTags()">Acak Set</button>
-            <button class="btn" onclick="copyTags()">Salin Semua</button>
-          </div>
-        </div>
       </section>
 
       <!-- HALAMAN 3: AUDIO NON-DOMESTIK -->
@@ -449,7 +449,7 @@
 
     <nav>
       <div class="nav-item active" onclick="showPage('pin', this)">1. Pinterest HD</div>
-      <div class="nav-item" onclick="showPage('tag', this)">2. ARIK AI & Tag</div>
+      <div class="nav-item" onclick="showPage('tag', this)">2. ARIK AI</div>
       <div class="nav-item" onclick="showPage('audio', this)">3. Audio 30–60s</div>
     </nav>
   </div>
@@ -564,6 +564,10 @@
       document.getElementById('page-' + id).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       el.classList.add('active');
+      if (id === 'tag') {
+        const box = document.getElementById('chatBox');
+        box.scrollTop = box.scrollHeight;
+      }
     }
 
     function showToast(msg) {
@@ -760,47 +764,6 @@
       }
     }
 
-    // ================= HASHTAG NON-DOMESTIK =================
-    const tagData = {
-      jj: [
-        "#capcut #capcuttemplate #velocityedit #beatsync #editaudio #phonkedit #smoothvelocity #tiktokedit #viraltemplate #transitionedit #fypppp #aestheticedit #capcutvelocity #globaledit #trendingaudio",
-        "#capcutpioneer #velocity #jedagjedug #slowmobeat #capcutedits #beatdrop #editfyp #templatecapcut #viralreels #syncedit #bassboosted #motionblur #4kedit #capcutcreator #worldwide",
-        "#capcuttutorial #velocitytransition #flashwarning #darkedit #phonkvibes #rhythm #musicedit #edittrend #capcuttrend #newtemplate #fyppage #explorepage #videotemplate #beatmatched #reelsedit"
-      ],
-      ai: [
-        "#capcut #aitemplate #aiphoto #aiart #aivideo #capcutai #aiportrait #cinematicai #aestheticai #capcuttemplate #trendingtemplate #viraltemplate #aitransformation #fyp #globalcreator",
-        "#aigenerated #aiavatar #capcutedit #futureaesthetic #dreamyedit #softaesthetic #aiportrait #newtrend #capcuttrend #reelsvideo #viralai #digitalart #aiprompt #visualart #trendingnow",
-        "#capcutai #aifilter #cyberpunkaesthetic #portraitai #cinematicedit #moodyaesthetic #aianimation #templateviral #explore #globalreels #aitrend #creativeedit #4kaesthetic #capcutpioneer #fypp"
-      ]
-    };
-
-    let currentTagMode = 'jj';
-    let currentTagIndex = 0;
-
-    function renderTags() {
-      document.getElementById('hashtagOutput').textContent = tagData[currentTagMode][currentTagIndex];
-    }
-
-    function switchTag(mode, btn) {
-      currentTagMode = mode;
-      currentTagIndex = 0;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderTags();
-    }
-
-    function shuffleTags() {
-      const list = tagData[currentTagMode];
-      currentTagIndex = (currentTagIndex + 1) % list.length;
-      renderTags();
-      showToast('Set hashtag diganti!');
-    }
-
-    function copyTags() {
-      const text = document.getElementById('hashtagOutput').textContent;
-      navigator.clipboard.writeText(text).then(() => showToast('Hashtag berhasil disalin!'));
-    }
-
     // ================= HALAMAN 3: AUDIO NON-DOMESTIK =================
     const audioCatalog = [
       {
@@ -859,7 +822,6 @@
     // Inisialisasi awal
     checkSession();
     initChatWelcome();
-    renderTags();
     renderAudio();
   </script>
 </body>
