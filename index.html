@@ -539,7 +539,7 @@
             <div class="menu-label">photo to url</div>
           </button>
 
-          <!-- BARU: Di bawah menu AI -->
+          <!-- Di bawah menu AI -->
           <button type="button" class="menu-tile" onclick="openPage('video')">
             <div class="menu-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -559,8 +559,8 @@
               ARIK AI, Pinterest HD Downloader (downdpin), Photo to URL, dan Video to URL sudah aktif.
             </li>
             <li class="info-item">
-              <strong>Catatan Photo & Video to URL</strong>
-              Konversi lokal menghasilkan Data URL siap pakai di browser (disarankan video kecil di bawah 5 MB). Untuk link publik lintas perangkat, hubungkan ke bucket Supabase Storage.
+              <strong>Penyimpanan URL</strong>
+              Photo & Video to URL langsung diupload ke Supabase Storage (bucket <code>video</code>) sehingga menghasilkan link pendek publik yang bisa dibuka lintas perangkat.
             </li>
           </ul>
           <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
@@ -622,7 +622,7 @@
       <section id="page-photo" class="page">
         <div class="card">
           <h2>Photo to URL</h2>
-          <p class="desc">Pilih foto dari galeri HP untuk mengubahnya menjadi URL siap salin (Data URL lokal).</p>
+          <p class="desc">Pilih foto dari galeri HP untuk mengupload ke Supabase Storage dan mendapatkan URL pendek publik.</p>
 
           <label class="upload-drop" for="photoInput">
             <strong>Pilih Foto (JPG, PNG, WEBP)</strong>
@@ -644,7 +644,7 @@
       <section id="page-video" class="page">
         <div class="card">
           <h2>Video to URL</h2>
-          <p class="desc">Pilih video dari galeri HP (disarankan ukuran kecil &lt; 5 MB) untuk mengubahnya menjadi URL siap salin (Data URL lokal).</p>
+          <p class="desc">Pilih video dari galeri HP untuk mengupload ke Supabase Storage dan mendapatkan URL pendek publik.</p>
 
           <label class="upload-drop" for="videoInput">
             <strong>Pilih Video (MP4, WEBM, MOV)</strong>
@@ -675,6 +675,11 @@
   <div id="toast">Berhasil disalin!</div>
 
   <script>
+    // ================= KONFIGURASI SUPABASE STORAGE =================
+    const SUPABASE_URL = 'https://prwgrhozkutuxjrhbvgt.supabase.co';
+    const SUPABASE_ANON_KEY = 'ISI_ANON_PUBLIC_KEY_KAMU';
+    const MEDIA_BUCKET = 'video';
+
     // ================= LOGIKA DAFTAR & LOGIN (localStorage) =================
     const USERS_KEY = 'pgl_users';
     const SESSION_KEY = 'pgl_session';
@@ -797,7 +802,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+      setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     // ================= PINTEREST HD (TIDAK DIUBAH) =================
@@ -850,26 +855,67 @@
       }
     }
 
-    // ================= PHOTO TO URL =================
-    function handlePhotoFile(e) {
+    // ================= SUPABASE UPLOAD (PHOTO & VIDEO TO URL) =================
+    async function uploadToSupabaseMedia(file, folder) {
+      if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('ISI_ANON_PUBLIC_KEY')) {
+        throw new Error('SUPABASE_ANON_KEY belum diisi di index.html.');
+      }
+
+      const safeName = (file.name || 'file')
+        .toLowerCase()
+        .replace(/[^a-z0-9.\-_]/g, '-');
+      const filePath = `${folder}/pgl-${Date.now()}-${safeName}`;
+
+      const res = await fetch(
+        `${SUPABASE_URL}/storage/v1/object/${MEDIA_BUCKET}/${filePath}`,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'apikey': SUPABASE_ANON_KEY,
+            'Content-Type': file.type || 'application/octet-stream',
+            'x-upsert': 'true'
+          },
+          body: file
+        }
+      );
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(errText || `Upload gagal (HTTP ${res.status})`);
+      }
+
+      return `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/${filePath}`;
+    }
+
+    let currentPhotoBlobUrl = '';
+
+    async function handlePhotoFile(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || '');
-        const preview = document.getElementById('photoPreview');
-        preview.src = dataUrl;
-        preview.style.display = 'block';
-        document.getElementById('photoUrlOut').value = dataUrl;
-        showToast('Foto berhasil diubah ke URL!');
-      };
-      reader.readAsDataURL(file);
+      const preview = document.getElementById('photoPreview');
+      const out = document.getElementById('photoUrlOut');
+
+      if (currentPhotoBlobUrl) URL.revokeObjectURL(currentPhotoBlobUrl);
+      currentPhotoBlobUrl = URL.createObjectURL(file);
+      preview.src = currentPhotoBlobUrl;
+      preview.style.display = 'block';
+      out.value = 'Mengupload foto ke Supabase...';
+
+      try {
+        const publicUrl = await uploadToSupabaseMedia(file, 'photos');
+        out.value = publicUrl;
+        showToast('URL foto pendek siap disalin!');
+      } catch (err) {
+        out.value = currentPhotoBlobUrl;
+        showToast(`Gagal upload: ${err.message}`);
+      }
     }
 
     function copyPhotoUrl() {
       const val = document.getElementById('photoUrlOut').value.trim();
-      if (!val) return showToast('Pilih foto terlebih dahulu!');
+      if (!val || val.startsWith('Mengupload')) return showToast('Tunggu atau pilih foto dulu!');
       navigator.clipboard.writeText(val).then(() => showToast('URL foto disalin!'));
     }
 
@@ -878,34 +924,41 @@
       const preview = document.getElementById('photoPreview');
       preview.src = '';
       preview.style.display = 'none';
+      if (currentPhotoBlobUrl) {
+        URL.revokeObjectURL(currentPhotoBlobUrl);
+        currentPhotoBlobUrl = '';
+      }
       document.getElementById('photoUrlOut').value = '';
     }
 
-    // ================= VIDEO TO URL =================
-    function handleVideoFile(e) {
+    let currentVideoBlobUrl = '';
+
+    async function handleVideoFile(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
 
-      if (file.size > 10 * 1024 * 1024) {
-        showToast('Ukuran video terlalu besar (maks 10 MB untuk Data URL).');
-        return;
-      }
+      const preview = document.getElementById('videoPreview');
+      const out = document.getElementById('videoUrlOut');
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || '');
-        const preview = document.getElementById('videoPreview');
-        preview.src = dataUrl;
-        preview.style.display = 'block';
-        document.getElementById('videoUrlOut').value = dataUrl;
-        showToast('Video berhasil diubah ke URL!');
-      };
-      reader.readAsDataURL(file);
+      if (currentVideoBlobUrl) URL.revokeObjectURL(currentVideoBlobUrl);
+      currentVideoBlobUrl = URL.createObjectURL(file);
+      preview.src = currentVideoBlobUrl;
+      preview.style.display = 'block';
+      out.value = 'Mengupload video ke Supabase...';
+
+      try {
+        const publicUrl = await uploadToSupabaseMedia(file, 'videos');
+        out.value = publicUrl;
+        showToast('URL video pendek siap disalin!');
+      } catch (err) {
+        out.value = currentVideoBlobUrl;
+        showToast(`Gagal upload: ${err.message}`);
+      }
     }
 
     function copyVideoUrl() {
       const val = document.getElementById('videoUrlOut').value.trim();
-      if (!val) return showToast('Pilih video terlebih dahulu!');
+      if (!val || val.startsWith('Mengupload')) return showToast('Tunggu atau pilih video dulu!');
       navigator.clipboard.writeText(val).then(() => showToast('URL video disalin!'));
     }
 
@@ -914,6 +967,10 @@
       const preview = document.getElementById('videoPreview');
       preview.src = '';
       preview.style.display = 'none';
+      if (currentVideoBlobUrl) {
+        URL.revokeObjectURL(currentVideoBlobUrl);
+        currentVideoBlobUrl = '';
+      }
       document.getElementById('videoUrlOut').value = '';
     }
 
