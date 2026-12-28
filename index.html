@@ -252,8 +252,10 @@
     }
     .btn-sm { padding: 8px 12px; font-size: 12px; width: auto; }
 
-    #pinResult { display: none; margin-top: 16px; }
-    #pinResult video {
+    #pinResult,
+    #ttResult { display: none; margin-top: 16px; }
+    #pinResult video,
+    #ttResult video {
       width: 100%; border-radius: 10px; border: 1.5px solid var(--border);
       margin-bottom: 12px; max-height: 440px; background: #000;
     }
@@ -624,6 +626,15 @@
             </div>
             <div class="menu-label">video to url</div>
           </button>
+
+          <button type="button" class="menu-tile" onclick="openPage('tt')">
+            <div class="menu-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </div>
+            <div class="menu-label">tiktok no wm</div>
+          </button>
         </div>
 
         <div class="card">
@@ -631,7 +642,7 @@
           <ul class="info-list">
             <li class="info-item">
               <strong>Status Tools</strong>
-              ARIK AI, Pinterest HD Downloader (downdpin), Photo to URL, dan Video to URL sudah aktif.
+              ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, Photo to URL, dan Video to URL sudah aktif.
             </li>
             <li class="info-item">
               <strong>Penyimpanan URL</strong>
@@ -693,7 +704,27 @@
         </div>
       </section>
 
-      <!-- MENU 3: PHOTO TO URL -->
+      <!-- MENU 3: TIKTOK NO WATERMARK -->
+      <section id="page-tt" class="page">
+        <div class="card">
+          <h2>TikTok Downloader (No WM)</h2>
+          <p class="desc">Tempel link TikTok (tiktok.com / vm.tiktok.com / vt.tiktok.com) untuk mengambil video tanpa watermark.</p>
+          <div class="form-group">
+            <input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" />
+          </div>
+          <button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button>
+          <div id="ttError" class="error-box"></div>
+
+          <div id="ttResult">
+            <video id="ttVideo" controls playsinline></video>
+            <a id="ttDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-tiktok-no-wm.mp4" target="_blank" rel="noopener noreferrer">
+              Download Video (.MP4)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 4: PHOTO TO URL -->
       <section id="page-photo" class="page">
         <div class="card">
           <h2>Photo to URL</h2>
@@ -715,7 +746,7 @@
         </div>
       </section>
 
-      <!-- MENU 4: VIDEO TO URL -->
+      <!-- MENU 5: VIDEO TO URL -->
       <section id="page-video" class="page">
         <div class="card">
           <h2>Video to URL</h2>
@@ -737,7 +768,7 @@
         </div>
       </section>
 
-      <!-- MENU 5: PROFIL & PANEL DEVELOPER -->
+      <!-- MENU 6: PROFIL & PANEL DEVELOPER -->
       <section id="page-profile" class="page">
         <div class="card">
           <h2>Profil Akun</h2>
@@ -809,7 +840,7 @@
       brand_mark: 'PGL COMUNITY CREATOR',
       logo_url: '',
       info_status_title: 'Status Tools',
-      info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), Photo to URL, dan Video to URL sudah aktif.',
+      info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, Photo to URL, dan Video to URL sudah aktif.',
       info_storage_title: 'Penyimpanan URL',
       info_storage_body: 'Photo & Video to URL langsung diupload ke Supabase Storage (bucket video).',
       wa_label: 'Buka WhatsApp Channel PGL',
@@ -1176,6 +1207,56 @@
         showPinError(e.message || 'Terjadi kesalahan saat memproses link.');
       } finally {
         btn.textContent = 'Ambil Video HD';
+        btn.disabled = false;
+      }
+    }
+
+    // ================= TIKTOK NO WATERMARK =================
+    function showTtError(msg) {
+      const err = document.getElementById('ttError');
+      err.textContent = msg;
+      err.style.display = 'block';
+    }
+
+    async function downloadTikTok() {
+      const url = document.getElementById('ttUrl').value.trim();
+      const btn = document.getElementById('ttBtn');
+      const err = document.getElementById('ttError');
+      const resBox = document.getElementById('ttResult');
+
+      err.style.display = 'none';
+      resBox.style.display = 'none';
+
+      if (!url) {
+        showTtError('Masukkan link TikTok terlebih dahulu.');
+        return;
+      }
+
+      btn.textContent = 'Memproses...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
+        const rawText = await response.text();
+
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`);
+        }
+
+        if (!response.ok || !data.videoUrl) {
+          throw new Error(data.error || `Gagal mengambil video TikTok (HTTP ${response.status}).`);
+        }
+
+        document.getElementById('ttVideo').src = data.videoUrl;
+        document.getElementById('ttDownloadLink').href = data.videoUrl;
+        resBox.style.display = 'block';
+      } catch (e) {
+        showTtError(e.message || 'Terjadi kesalahan saat memproses link TikTok.');
+      } finally {
+        btn.textContent = 'Ambil Video No WM';
         btn.disabled = false;
       }
     }
