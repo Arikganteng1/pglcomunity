@@ -767,7 +767,7 @@
             <button type="submit" class="btn btn-secondary">Simpan Nama Profil</button>
           </form>
 
-          <!-- Khusus Akun Developer: Ganti Media Tengah Pakai Link Foto / MP4 -->
+          <!-- Khusus Akun Developer: Ganti Media Tengah & Monitoring Device -->
           <div class="dev-panel" id="devLogoPanel">
             <h3>Developer — Ubah Media Tengah (Link Foto / MP4)</h3>
             <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
@@ -789,6 +789,15 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="clearSiteLogoLink()">Kosongkan</button>
             </div>
             <div id="devLogoError" class="error-box"></div>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">Monitoring Device Login</h3>
+                <button type="button" class="copy-mini" onclick="loadDeviceLogs()">Refresh</button>
+              </div>
+              <div id="devDeviceSummary" class="desc" style="margin-bottom:8px;">Memuat data device...</div>
+              <ul id="devDeviceList" class="info-list"></ul>
+            </div>
           </div>
         </div>
       </section>
@@ -895,6 +904,7 @@
     // ================= LOGIKA DAFTAR & LOGIN =================
     const USERS_KEY = 'pgl_users';
     const SESSION_KEY = 'pgl_session';
+    const DEVICE_ID_KEY = 'pgl_device_id';
 
     function getUsers() {
       try {
@@ -924,6 +934,99 @@
 
     function isDeveloperSession(session) {
       return !!(session && String(session.email || '').toLowerCase() === DEV_EMAIL);
+    }
+
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (!id) {
+        id = 'dev-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+        localStorage.setItem(DEVICE_ID_KEY, id);
+      }
+      return id;
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Unknown';
+      const isMobile = /android|iphone|ipad|mobile/i.test(ua);
+      const browser = /edg/i.test(ua) ? 'Edge'
+        : /opr|opera/i.test(ua) ? 'Opera'
+        : /chrome|crios/i.test(ua) ? 'Chrome'
+        : /firefox|fxios/i.test(ua) ? 'Firefox'
+        : /safari/i.test(ua) ? 'Safari'
+        : 'Browser';
+      return `${isMobile ? 'HP' : 'Desktop'} · ${platform} · ${browser}`;
+    }
+
+    async function recordDeviceLogin(session) {
+      if (!session || !session.email) return;
+      const payload = {
+        device_id: getOrCreateDeviceId(),
+        email: String(session.email).toLowerCase(),
+        user_name: session.name || 'User',
+        device_label: getDeviceLabel(),
+        user_agent: (navigator.userAgent || '').slice(0, 240),
+        last_login: new Date().toISOString()
+      };
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/device_logs?on_conflict=email,device_id`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch {
+        // Abaikan jika offline
+      }
+    }
+
+    async function loadDeviceLogs() {
+      const session = getSession();
+      if (!isDeveloperSession(session)) return;
+
+      const summaryEl = document.getElementById('devDeviceSummary');
+      const listEl = document.getElementById('devDeviceList');
+      summaryEl.textContent = 'Memuat data device...';
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`,
+          {
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+
+        const uniqueDevices = new Set(rows.map(r => r.device_id));
+        summaryEl.textContent = `Total log: ${rows.length} · Device unik: ${uniqueDevices.size}`;
+
+        if (!rows.length) {
+          listEl.innerHTML = '<li class="info-item">Belum ada device yang tercatat.</li>';
+          return;
+        }
+
+        listEl.innerHTML = rows.map(r => {
+          const waktu = new Date(r.last_login).toLocaleString('id-ID');
+          return `
+            <li class="info-item">
+              <strong>${escapeHtml(r.user_name)} (${escapeHtml(r.email)})</strong>
+              ${escapeHtml(r.device_label)} · ID: <code>${escapeHtml(r.device_id)}</code><br/>
+              <span style="color:var(--muted);font-size:11px;">Login terakhir: ${escapeHtml(waktu)}</span>
+            </li>
+          `;
+        }).join('');
+      } catch (err) {
+        summaryEl.textContent = `Gagal memuat device logs (${err.message}).`;
+      }
     }
 
     function setAuthMsg(text, type) {
@@ -977,7 +1080,9 @@
       );
 
       if (found) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: found.name, email: found.email }));
+        const session = { name: found.name, email: found.email };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        recordDeviceLogin(session);
         checkSession();
         return;
       }
@@ -987,7 +1092,9 @@
         const nextUsers = users.filter(u => u.email !== DEV_EMAIL);
         nextUsers.push(devUser);
         saveUsers(nextUsers);
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: devUser.name, email: DEV_EMAIL }));
+        const session = { name: devUser.name, email: DEV_EMAIL };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        recordDeviceLogin(session);
         checkSession();
         return;
       }
@@ -1022,6 +1129,7 @@
       badge.className = 'role-badge' + (isDev ? ' dev' : '');
 
       document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
+      if (isDev) loadDeviceLogs();
       syncChatUserLabels();
     }
 
@@ -1042,6 +1150,7 @@
 
       document.getElementById('activeUserLabel').textContent = newName;
       renderProfileUI(session);
+      recordDeviceLogin(session);
       showToast('Nama profil disimpan!');
     }
 
@@ -1122,6 +1231,7 @@
         appScreen.style.display = 'block';
         document.getElementById('activeUserLabel').textContent = session.name;
         renderProfileUI(session);
+        recordDeviceLogin(session);
         openPage('home');
         loadSiteConfig();
       } else {
@@ -1147,6 +1257,9 @@
         syncChatUserLabels();
         const box = document.getElementById('chatBox');
         box.scrollTop = box.scrollHeight;
+      } else if (id === 'profile') {
+        const session = getSession();
+        if (isDeveloperSession(session)) loadDeviceLogs();
       }
     }
 
