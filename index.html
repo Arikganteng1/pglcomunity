@@ -148,6 +148,7 @@
       cursor: pointer; transition: 0.2s;
     }
     .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-secondary {
       background: #1c2331; border: 1px solid var(--border); color: var(--text);
     }
@@ -158,6 +159,18 @@
     #pinResult video {
       width: 100%; border-radius: 10px; border: 1px solid var(--border);
       margin-bottom: 12px; max-height: 420px; background: #000;
+    }
+    .error-box {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+      line-height: 1.45;
+      word-break: break-word;
     }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -273,11 +286,11 @@
             <input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" />
           </div>
           <button class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button>
-          <p id="pinError" style="color:#f87171; font-size:12px; margin-top:10px; display:none;"></p>
+          <div id="pinError" class="error-box"></div>
 
           <div id="pinResult">
             <video id="pinVideo" controls playsinline></video>
-            <a id="pinDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-pinterest-hd.mp4" target="_blank">
+            <a id="pinDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-pinterest-hd.mp4" target="_blank" rel="noopener noreferrer">
               Download Video HD (.MP4)
             </a>
           </div>
@@ -329,7 +342,11 @@
     const SESSION_KEY = 'pgl_session';
 
     function getUsers() {
-      return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      } catch {
+        return [];
+      }
     }
 
     function saveUsers(users) {
@@ -401,7 +418,13 @@
     }
 
     function checkSession() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      let session = null;
+      try {
+        session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      } catch {
+        session = null;
+      }
+
       const authScreen = document.getElementById('authScreen');
       const appScreen = document.getElementById('appScreen');
 
@@ -431,6 +454,12 @@
     }
 
     // ================= HALAMAN 1: PINTEREST HD =================
+    function showPinError(msg) {
+      const err = document.getElementById('pinError');
+      err.textContent = msg;
+      err.style.display = 'block';
+    }
+
     async function downloadPinterest() {
       const url = document.getElementById('pinUrl').value.trim();
       const btn = document.getElementById('pinBtn');
@@ -441,8 +470,7 @@
       resBox.style.display = 'none';
 
       if (!url) {
-        err.textContent = 'Masukkan link Pinterest terlebih dahulu.';
-        err.style.display = 'block';
+        showPinError('Masukkan link Pinterest terlebih dahulu.');
         return;
       }
 
@@ -451,18 +479,24 @@
 
       try {
         const response = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`);
-        const data = await response.json();
+        const rawText = await response.text();
+
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`);
+        }
 
         if (!response.ok || !data.videoUrl) {
-          throw new Error(data.error || 'Video tidak ditemukan.');
+          throw new Error(data.error || `Gagal mengambil video (HTTP ${response.status}).`);
         }
 
         document.getElementById('pinVideo').src = data.videoUrl;
         document.getElementById('pinDownloadLink').href = data.videoUrl;
         resBox.style.display = 'block';
       } catch (e) {
-        err.textContent = e.message;
-        err.style.display = 'block';
+        showPinError(e.message || 'Terjadi kesalahan saat memproses link.');
       } finally {
         btn.textContent = 'Ambil Video HD';
         btn.disabled = false;
