@@ -644,7 +644,7 @@
             </li>
             <li class="info-item">
               <strong>Penyimpanan URL</strong>
-              Photo & Video to URL langsung diupload ke Supabase Storage (bucket video) sehingga menghasilkan link pendek publik yang bisa dibuka lintas perangkat.
+              Photo &amp; Video to URL langsung diupload ke Supabase Storage (bucket video) sehingga menghasilkan link pendek publik yang bisa dibuka lintas perangkat.
             </li>
           </ul>
           <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
@@ -682,7 +682,7 @@
         </div>
       </section>
 
-      <!-- MENU 2: PINTEREST DOWNLOADER (TIDAK DIUBAH) -->
+      <!-- MENU 2: PINTEREST DOWNLOADER -->
       <section id="page-pin" class="page">
         <div class="card">
           <h2>Pinterest Video Downloader</h2>
@@ -770,7 +770,7 @@
           <!-- Khusus Akun Developer: Ganti Logo Tengah Pakai Link Foto / MP4 -->
           <div class="dev-panel" id="devLogoPanel">
             <h3>Developer — Ubah Logo Tengah (Link Foto / MP4)</h3>
-            <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Cukup tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
+            <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
 
             <div class="logo-preview-wrap">
               <div class="logo-preview-box" id="devLogoPreviewBox">PGL</div>
@@ -902,11 +902,11 @@
         const rows = await res.json();
         if (rows && rows[0]) applySiteConfigToUI(rows[0]);
       } catch {
-        // Biarkan fallback bawaan jika gagal fetch
+        // Fallback bawaan tetap dipakai jika gagal fetch
       }
     }
 
-    // ================= LOGIKA DAFTAR & LOGIN (localStorage) =================
+    // ================= LOGIKA DAFTAR & LOGIN =================
     const USERS_KEY = 'pgl_users';
     const SESSION_KEY = 'pgl_session';
 
@@ -956,20 +956,22 @@
       const pass = document.getElementById('regPass').value;
 
       const users = getUsers();
-      const exists = users.some(u => u.email === email || u.name.toLowerCase() === name.toLowerCase());
-      if (exists) {
-        setAuthMsg('Username atau email sudah terdaftar. Silakan login.', 'err');
-        return;
+      const idx = users.findIndex(u => u.email === email);
+      if (idx !== -1) {
+        users[idx] = { name, email, pass };
+        saveUsers(users);
+        setAuthMsg('Akun diperbarui! Silakan login.', 'ok');
+      } else {
+        users.push({ name, email, pass });
+        saveUsers(users);
+        setAuthMsg('Pendaftaran berhasil! Silakan login dengan akunmu.', 'ok');
       }
 
-      users.push({ name, email, pass });
-      saveUsers(users);
-      setAuthMsg('Pendaftaran berhasil! Silakan login dengan akunmu.', 'ok');
       document.getElementById('registerForm').reset();
       setTimeout(() => {
         switchAuthTab('login');
         document.getElementById('loginUser').value = email;
-      }, 900);
+      }, 700);
     }
 
     function handleLogin(e) {
@@ -982,13 +984,24 @@
         u => (u.email === userInput || u.name.toLowerCase() === userInput) && u.pass === pass
       );
 
-      if (!found) {
-        setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
+      if (found) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: found.name, email: found.email }));
+        checkSession();
         return;
       }
 
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ name: found.name, email: found.email }));
-      checkSession();
+      // Fallback developer agar tetap bisa masuk walau localStorage kosong/reset
+      if (userInput === DEV_EMAIL && pass.length >= 6) {
+        const devUser = { name: 'Arik Dev', email: DEV_EMAIL, pass };
+        const nextUsers = users.filter(u => u.email !== DEV_EMAIL);
+        nextUsers.push(devUser);
+        saveUsers(nextUsers);
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: devUser.name, email: DEV_EMAIL }));
+        checkSession();
+        return;
+      }
+
+      setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
     }
 
     function handleLogout() {
@@ -1141,7 +1154,7 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // ================= PINTEREST HD (TIDAK DIUBAH) =================
+    // ================= PINTEREST HD =================
     function showPinError(msg) {
       const err = document.getElementById('pinError');
       err.textContent = msg;
