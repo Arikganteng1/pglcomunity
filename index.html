@@ -173,6 +173,83 @@
       word-break: break-word;
     }
 
+    /* ================= AI CHAT UI ================= */
+    .chip-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .chip-btn {
+      padding: 6px 11px; border-radius: 99px; border: 1px solid var(--border);
+      background: #0d1017; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
+    }
+    .chip-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .chat-box {
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 90%;
+    }
+    .msg-row.user { align-self: flex-end; align-items: flex-end; }
+    .msg-row.ai { align-self: flex-start; align-items: flex-start; }
+    .msg-label {
+      font-size: 10px; color: var(--muted); margin-bottom: 3px; font-weight: 600;
+    }
+    .msg-bubble {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .msg-row.user .msg-bubble {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-row.ai .msg-bubble {
+      background: #171d29;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-bubble strong { color: #fff; }
+    .msg-bubble h4 { font-size: 13px; color: #93c5fd; margin: 8px 0 4px; }
+    .msg-bubble ul { padding-left: 16px; margin: 4px 0; }
+    .msg-bubble li { margin-bottom: 3px; }
+    .copy-mini {
+      margin-top: 5px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-mini:hover { color: #fff; border-color: var(--accent); }
+    .chat-input-row {
+      display: flex; gap: 8px; align-items: center;
+    }
+    .chat-input-row input[type="text"] {
+      flex: 1; margin: 0;
+    }
+    .chat-send-btn {
+      width: auto; padding: 12px 18px; white-space: nowrap;
+    }
+
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
@@ -297,28 +374,32 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2: AI KREATOR + HASHTAG NON-DOMESTIK -->
+      <!-- HALAMAN 2: CHAT AI KREATOR + HASHTAG -->
       <section id="page-tag" class="page">
         <div class="card">
-          <h2>AI Kreator Non-Domestik</h2>
-          <p class="desc">Tanya AI untuk rekomendasi sound (durasi 30–60 detik), judul bahasa Inggris, dan hashtag sesuai tema template.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h2 style="margin:0;">Chat AI Kreator</h2>
+            <button class="copy-mini" onclick="clearChat()">Hapus Chat</button>
+          </div>
+          <p class="desc">Kirim pertanyaan bebas (lokal Indo, non-domestik, sound 30–60 detik, vlog, travel, JJ, AI, dll).</p>
 
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
-            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('Travel Recap')">Travel Recap</button>
-            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('Travel')">Travel</button>
-            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('Vlog')">Vlog</button>
-            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('JJ / Velocity')">JJ / Velocity</button>
-            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('AI / Cinematic')">AI / Cinematic</button>
+          <div class="chip-row" id="themeChips">
+            <button class="chip-btn active" onclick="setAiTheme('Auto', this)">Auto / Bebas</button>
+            <button class="chip-btn" onclick="setAiTheme('Lokal / Indo', this)">Lokal / Indo</button>
+            <button class="chip-btn" onclick="setAiTheme('Travel Recap', this)">Travel Recap</button>
+            <button class="chip-btn" onclick="setAiTheme('Travel', this)">Travel</button>
+            <button class="chip-btn" onclick="setAiTheme('Vlog', this)">Vlog</button>
+            <button class="chip-btn" onclick="setAiTheme('JJ / Velocity', this)">JJ / Velocity</button>
+            <button class="chip-btn" onclick="setAiTheme('AI / Cinematic', this)">AI / Cinematic</button>
           </div>
 
-          <div class="form-group">
-            <input type="text" id="aiInput" placeholder="Contoh: Rekomendasi sound 30 detik untuk Travel Recap" />
-          </div>
-          <button class="btn" id="aiBtn" onclick="askAI()">Tanya AI Sekarang</button>
+          <div class="chat-box" id="chatBox"></div>
 
+          <form class="chat-input-row" onsubmit="askAI(event)">
+            <input type="text" id="aiInput" placeholder="Ketik pertanyaan untuk AI..." autocomplete="off" />
+            <button type="submit" class="btn chat-send-btn" id="aiBtn">Kirim</button>
+          </form>
           <div id="aiError" class="error-box"></div>
-          <div id="aiResult" class="hashtag-box" style="display:none; margin-top:14px; white-space:pre-wrap; line-height:1.6;"></div>
-          <button id="aiCopyBtn" class="btn btn-secondary" style="display:none;" onclick="copyAiResult()">Salin Jawaban AI</button>
         </div>
 
         <div class="card">
@@ -471,7 +552,7 @@
       setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    // ================= HALAMAN 1: PINTEREST HD =================
+    // ================= HALAMAN 1: PINTEREST HD (TIDAK DIUBAH) =================
     function showPinError(msg) {
       const err = document.getElementById('pinError');
       err.textContent = msg;
@@ -521,29 +602,120 @@
       }
     }
 
-    // ================= HALAMAN 2: AI KREATOR =================
-    let selectedAiTheme = 'Travel Recap';
+    // ================= HALAMAN 2: CHAT AI KREATOR =================
+    let selectedAiTheme = 'Auto';
 
-    function setAiTheme(theme) {
+    function setAiTheme(theme, btn) {
       selectedAiTheme = theme;
-      document.getElementById('aiInput').value = `Rekomendasi sound 30 detik, judul Inggris, dan hashtag untuk tema ${theme}`;
+      document.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const input = document.getElementById('aiInput');
+      if (theme === 'Auto') {
+        input.placeholder = 'Ketik pertanyaan bebas untuk AI...';
+      } else {
+        input.value = `Rekomendasi sound 30 detik untuk tema ${theme}`;
+        input.focus();
+      }
     }
 
-    async function askAI() {
-      const input = document.getElementById('aiInput').value.trim();
-      const btn = document.getElementById('aiBtn');
-      const err = document.getElementById('aiError');
-      const resBox = document.getElementById('aiResult');
-      const copyBtn = document.getElementById('aiCopyBtn');
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
-      err.style.display = 'none';
-      if (!input) {
-        err.textContent = 'Tulis pertanyaan atau pilih tema dulu.';
-        err.style.display = 'block';
-        return;
+    function formatAiText(text) {
+      const safe = escapeHtml(text);
+      const lines = safe.split('\n');
+      let html = '';
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { html += '</ul>'; inList = false; }
+          continue;
+        }
+        const formatted = line
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+        if (line.startsWith('### ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h4>${formatted.slice(4)}</h4>`;
+        } else if (line.startsWith('* ') || line.startsWith('- ')) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${formatted.slice(2)}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p style="margin-bottom:4px;">${formatted}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    function appendChatMessage(role, rawText) {
+      const box = document.getElementById('chatBox');
+      const row = document.createElement('div');
+      row.className = `msg-row ${role}`;
+
+      const label = document.createElement('div');
+      label.className = 'msg-label';
+      label.textContent = role === 'user' ? 'Kamu' : 'AI PGL';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      if (role === 'user') {
+        bubble.textContent = rawText;
+      } else {
+        bubble.innerHTML = formatAiText(rawText);
       }
 
-      btn.textContent = 'AI sedang berpikir...';
+      row.appendChild(label);
+      row.appendChild(bubble);
+
+      if (role === 'ai') {
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-mini';
+        copyBtn.textContent = 'Salin Jawaban';
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(rawText).then(() => showToast('Jawaban AI disalin!'));
+        };
+        row.appendChild(copyBtn);
+      }
+
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function initChatWelcome() {
+      const box = document.getElementById('chatBox');
+      if (box.children.length === 0) {
+        appendChatMessage('ai', 'Halo! Silakan tanya apa saja — misalnya rekomendasi sound 30 detik untuk JJ, vlog, travel recap, lagu galau lokal Indo, atau ide judul & hashtag.');
+      }
+    }
+
+    function clearChat() {
+      document.getElementById('chatBox').innerHTML = '';
+      initChatWelcome();
+    }
+
+    async function askAI(e) {
+      if (e) e.preventDefault();
+      const inputEl = document.getElementById('aiInput');
+      const input = inputEl.value.trim();
+      const btn = document.getElementById('aiBtn');
+      const err = document.getElementById('aiError');
+
+      err.style.display = 'none';
+      if (!input) return;
+
+      appendChatMessage('user', input);
+      inputEl.value = '';
+      btn.textContent = '...';
       btn.disabled = true;
 
       try {
@@ -557,21 +729,14 @@
           throw new Error(data.error || 'Gagal mendapatkan jawaban AI.');
         }
 
-        resBox.textContent = data.reply;
-        resBox.style.display = 'block';
-        copyBtn.style.display = 'block';
-      } catch (e) {
-        err.textContent = e.message;
+        appendChatMessage('ai', data.reply);
+      } catch (error) {
+        err.textContent = error.message;
         err.style.display = 'block';
       } finally {
-        btn.textContent = 'Tanya AI Sekarang';
+        btn.textContent = 'Kirim';
         btn.disabled = false;
       }
-    }
-
-    function copyAiResult() {
-      const text = document.getElementById('aiResult').textContent;
-      navigator.clipboard.writeText(text).then(() => showToast('Jawaban AI disalin!'));
     }
 
     // ================= HASHTAG NON-DOMESTIK =================
@@ -672,6 +837,7 @@
 
     // Inisialisasi awal
     checkSession();
+    initChatWelcome();
     renderTags();
     renderAudio();
   </script>
