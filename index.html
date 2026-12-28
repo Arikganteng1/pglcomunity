@@ -113,16 +113,17 @@
       background: rgba(11, 13, 17, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1.5px solid var(--border);
-      padding: 0 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; color: #fff; }
+    .brand { font-weight: 800; font-size: 14px; letter-spacing: 0.4px; color: #fff; }
     .brand span { color: var(--accent); }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 6px; }
     .user-pill {
       font-size: 11px; color: #e2e8f0; border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 99px; max-width: 120px;
+      padding: 4px 10px; border-radius: 99px; max-width: 105px;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      cursor: pointer; background: transparent;
     }
     .btn-logout {
       background: rgba(239, 68, 68, 0.14);
@@ -150,6 +151,7 @@
       margin-bottom: 14px;
     }
     h2 { font-size: 18px; margin-bottom: 6px; }
+    h3 { font-size: 15px; margin-bottom: 8px; }
     .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 
     /* ================= HOME DASHBOARD ================= */
@@ -165,16 +167,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+      width: 116px;
+      height: 116px;
+      border-radius: 18px;
       background: rgba(59, 130, 246, 0.14);
       border: 1.5px solid var(--border);
       color: #93c5fd;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 22px;
       margin-bottom: 12px;
       overflow: hidden;
+    }
+    .hero-mark img,
+    .hero-mark video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .hero-title { font-size: 20px; font-weight: 900; letter-spacing: 0.6px; }
     .hero-title span { color: var(--accent); }
@@ -263,6 +272,81 @@
       display: none;
       line-height: 1.45;
       word-break: break-word;
+    }
+
+    /* ================= PROFIL & DEV LOGO ================= */
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .avatar-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #0d1017;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+    .role-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: rgba(59, 130, 246, 0.18);
+      color: #bfdbfe;
+    }
+    .role-badge.dev {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #6ee7b7;
+      color: #6ee7b7;
+    }
+    .dev-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border);
+    }
+    .logo-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .logo-preview-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #131720;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #93c5fd;
+      font-weight: 800;
+    }
+    .logo-preview-box img,
+    .logo-preview-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* ================= PHOTO & VIDEO TO URL ================= */
@@ -428,7 +512,7 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       height: 62px;
       background: #10141c; border-top: 1.5px solid var(--border);
-      display: flex; justify-content: space-around; align-items: center; padding: 6px 6px;
+      display: flex; justify-content: space-around; align-items: center; padding: 6px 4px;
     }
     .nav-item {
       flex: 1; text-align: center; color: var(--muted); font-size: 10px;
@@ -495,8 +579,8 @@
     <header>
       <div class="brand">PGL <span>COMUNITY CREATOR</span></div>
       <div class="header-right">
-        <div class="user-pill" id="activeUserLabel">User</div>
-        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+        <button type="button" class="user-pill" id="activeUserLabel" onclick="openPage('profile')">User</button>
+        <button type="button" class="btn-logout" onclick="handleLogout()">Logout</button>
       </div>
     </header>
 
@@ -504,7 +588,7 @@
       <!-- HALAMAN AWAL: DASHBOARD MENU -->
       <section id="page-home" class="page active">
         <div class="hero-logo">
-          <div class="hero-mark">PGL</div>
+          <div class="hero-mark" id="heroLogoBox">PGL</div>
           <div class="hero-title">PGL <span>COMUNITY CREATOR</span></div>
           <div class="hero-sub">Hub kreator untuk AI, Pinterest HD, Photo to URL, dan Video to URL</div>
         </div>
@@ -540,7 +624,6 @@
             <div class="menu-label">photo to url</div>
           </button>
 
-          <!-- Di bawah menu AI -->
           <button type="button" class="menu-tile" onclick="openPage('video')">
             <div class="menu-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -662,6 +745,57 @@
           </div>
         </div>
       </section>
+
+      <!-- MENU 5: PROFIL & PANEL DEVELOPER -->
+      <section id="page-profile" class="page">
+        <div class="card">
+          <h2>Profil Akun</h2>
+          <div class="profile-head">
+            <div class="avatar-box" id="profileAvatar">P</div>
+            <div>
+              <div style="font-weight:800;font-size:16px;" id="profileName">-</div>
+              <div style="font-size:12px;color:var(--muted);" id="profileEmail">-</div>
+              <span class="role-badge" id="profileRoleBadge">Member</span>
+            </div>
+          </div>
+
+          <form onsubmit="saveProfileName(event)">
+            <div class="form-group">
+              <label>Nama Tampilan</label>
+              <input type="text" id="profileNameInput" required />
+            </div>
+            <button type="submit" class="btn btn-secondary">Simpan Nama Profil</button>
+          </form>
+
+          <!-- Khusus Akun Developer: Ganti Logo Tengah Pakai Link Foto / MP4 -->
+          <div class="dev-panel" id="devLogoPanel">
+            <h3>Developer — Ubah Logo Tengah (Link Foto / MP4)</h3>
+            <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Cukup tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
+
+            <div class="logo-preview-wrap">
+              <div class="logo-preview-box" id="devLogoPreviewBox">PGL</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.45;">
+                Preview logo tengah.<br />
+                Support <code>.mp4</code> (loop mute) &amp; gambar.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Link Foto atau MP4 Logo</label>
+              <input type="text" id="devLogoUrlInput" placeholder="https://.../logo.png atau https://.../logo.mp4" oninput="syncDevLogoPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Teks Cadangan (jika link kosong)</label>
+              <input type="text" id="devBrandMarkInput" maxlength="8" placeholder="PGL" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn" id="saveLogoBtn" onclick="saveSiteLogo()">Simpan Logo</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearSiteLogoLink()">Kosongkan</button>
+            </div>
+            <div id="devLogoError" class="error-box"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <nav>
@@ -670,6 +804,7 @@
       <div class="nav-item" data-page="pin" onclick="openPage('pin')">downdpin</div>
       <div class="nav-item" data-page="photo" onclick="openPage('photo')">Photo URL</div>
       <div class="nav-item" data-page="video" onclick="openPage('video')">Video URL</div>
+      <div class="nav-item" data-page="profile" onclick="openPage('profile')">Profil</div>
     </nav>
   </div>
 
@@ -680,8 +815,78 @@
     const SUPABASE_URL = 'https://prwgrhozkutuxjrhbvgt.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_U9R7ZAXuCkD8ENcJ48_zyA_YsUgy5n5';
     const MEDIA_BUCKET = 'video';
+    const DEV_EMAIL = 'arikstor999@gmail.com';
 
-    // ================= LOAD SITE_CONFIG DARI SUPABASE =================
+    let currentSiteConfig = {
+      id: 'home',
+      brand_mark: 'PGL',
+      logo_url: '',
+      title_prefix: 'PGL',
+      title_highlight: 'COMUNITY CREATOR',
+      subtitle: 'Hub kreator untuk AI, Pinterest HD, Photo to URL, dan Video to URL',
+      info_status_title: 'Status Tools',
+      info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), Photo to URL, dan Video to URL sudah aktif.',
+      info_storage_title: 'Penyimpanan URL',
+      info_storage_body: 'Photo & Video to URL langsung diupload ke Supabase Storage (bucket video).',
+      wa_label: 'Buka WhatsApp Channel PGL',
+      wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H'
+    };
+
+    function isVideoUrl(url) {
+      const clean = String(url || '').split('?')[0].toLowerCase();
+      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
+    }
+
+    function renderLogoMedia(container, url, fallbackText) {
+      if (!container) return;
+      const trimmed = String(url || '').trim();
+      if (!trimmed) {
+        container.textContent = fallbackText || 'PGL';
+        return;
+      }
+      if (isVideoUrl(trimmed)) {
+        container.innerHTML = `<video src="${trimmed}" autoplay loop muted playsinline></video>`;
+      } else {
+        container.innerHTML = `<img src="${trimmed}" alt="Logo PGL COMUNITY CREATOR" />`;
+      }
+    }
+
+    function applySiteConfigToUI(cfg) {
+      currentSiteConfig = { ...currentSiteConfig, ...cfg };
+      renderLogoMedia(
+        document.getElementById('heroLogoBox'),
+        currentSiteConfig.logo_url,
+        currentSiteConfig.brand_mark || 'PGL'
+      );
+
+      const titleEl = document.querySelector('.hero-title');
+      if (titleEl) {
+        titleEl.innerHTML = `${currentSiteConfig.title_prefix || 'PGL'} <span>${currentSiteConfig.title_highlight || 'COMUNITY CREATOR'}</span>`;
+      }
+      const subEl = document.querySelector('.hero-sub');
+      if (subEl && currentSiteConfig.subtitle) subEl.textContent = currentSiteConfig.subtitle;
+
+      const infoItems = document.querySelectorAll('#page-home .info-item');
+      if (infoItems[0]) {
+        infoItems[0].innerHTML = `<strong>${currentSiteConfig.info_status_title || 'Status Tools'}</strong>${currentSiteConfig.info_status_body || ''}`;
+      }
+      if (infoItems[1]) {
+        infoItems[1].innerHTML = `<strong>${currentSiteConfig.info_storage_title || 'Penyimpanan URL'}</strong>${currentSiteConfig.info_storage_body || ''}`;
+      }
+
+      const waEl = document.querySelector('#page-home .wa-link');
+      if (waEl) {
+        if (currentSiteConfig.wa_label) waEl.textContent = currentSiteConfig.wa_label;
+        if (currentSiteConfig.wa_url) waEl.href = currentSiteConfig.wa_url;
+      }
+
+      const urlInput = document.getElementById('devLogoUrlInput');
+      const markInput = document.getElementById('devBrandMarkInput');
+      if (urlInput) urlInput.value = currentSiteConfig.logo_url || '';
+      if (markInput) markInput.value = currentSiteConfig.brand_mark || 'PGL';
+      syncDevLogoPreview();
+    }
+
     async function loadSiteConfig() {
       try {
         const res = await fetch(
@@ -695,35 +900,7 @@
         );
         if (!res.ok) return;
         const rows = await res.json();
-        const cfg = rows && rows[0];
-        if (!cfg) return;
-
-        const markEl = document.querySelector('.hero-mark');
-        if (markEl) {
-          markEl.innerHTML = cfg.logo_url
-            ? `<img src="${cfg.logo_url}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`
-            : (cfg.brand_mark || 'PGL');
-        }
-        const titleEl = document.querySelector('.hero-title');
-        if (titleEl) {
-          titleEl.innerHTML = `${cfg.title_prefix || 'PGL'} <span>${cfg.title_highlight || 'COMUNITY CREATOR'}</span>`;
-        }
-        const subEl = document.querySelector('.hero-sub');
-        if (subEl && cfg.subtitle) subEl.textContent = cfg.subtitle;
-
-        const infoItems = document.querySelectorAll('#page-home .info-item');
-        if (infoItems[0]) {
-          infoItems[0].innerHTML = `<strong>${cfg.info_status_title || 'Status Tools'}</strong>${cfg.info_status_body || ''}`;
-        }
-        if (infoItems[1]) {
-          infoItems[1].innerHTML = `<strong>${cfg.info_storage_title || 'Penyimpanan URL'}</strong>${cfg.info_storage_body || ''}`;
-        }
-
-        const waEl = document.querySelector('#page-home .wa-link');
-        if (waEl) {
-          if (cfg.wa_label) waEl.textContent = cfg.wa_label;
-          if (cfg.wa_url) waEl.href = cfg.wa_url;
-        }
+        if (rows && rows[0]) applySiteConfigToUI(rows[0]);
       } catch {
         // Biarkan fallback bawaan jika gagal fetch
       }
@@ -743,6 +920,18 @@
 
     function saveUsers(users) {
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function isDeveloperSession(session) {
+      return !!(session && String(session.email || '').toLowerCase() === DEV_EMAIL);
     }
 
     function setAuthMsg(text, type) {
@@ -809,14 +998,110 @@
       checkSession();
     }
 
-    function checkSession() {
-      let session = null;
-      try {
-        session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-      } catch {
-        session = null;
-      }
+    function renderProfileUI(session) {
+      if (!session) return;
+      const isDev = isDeveloperSession(session);
+      document.getElementById('profileName').textContent = session.name;
+      document.getElementById('profileEmail').textContent = session.email;
+      document.getElementById('profileNameInput').value = session.name;
+      document.getElementById('profileAvatar').textContent = (session.name || 'P').slice(0, 1).toUpperCase();
 
+      const badge = document.getElementById('profileRoleBadge');
+      badge.textContent = isDev ? 'Developer' : 'Member';
+      badge.className = 'role-badge' + (isDev ? ' dev' : '');
+
+      document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
+    }
+
+    function saveProfileName(e) {
+      e.preventDefault();
+      const session = getSession();
+      if (!session) return;
+      const newName = document.getElementById('profileNameInput').value.trim();
+      if (!newName) return;
+
+      session.name = newName;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+      const users = getUsers().map(u =>
+        u.email === session.email ? { ...u, name: newName } : u
+      );
+      saveUsers(users);
+
+      document.getElementById('activeUserLabel').textContent = newName;
+      renderProfileUI(session);
+      showToast('Nama profil disimpan!');
+    }
+
+    function syncDevLogoPreview() {
+      const url = (document.getElementById('devLogoUrlInput').value || '').trim();
+      const mark = (document.getElementById('devBrandMarkInput').value || 'PGL').trim();
+      renderLogoMedia(document.getElementById('devLogoPreviewBox'), url, mark);
+    }
+
+    function clearSiteLogoLink() {
+      document.getElementById('devLogoUrlInput').value = '';
+      syncDevLogoPreview();
+    }
+
+    async function saveSiteLogo() {
+      const session = getSession();
+      if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
+
+      const btn = document.getElementById('saveLogoBtn');
+      const err = document.getElementById('devLogoError');
+      err.style.display = 'none';
+
+      const logoUrl = document.getElementById('devLogoUrlInput').value.trim();
+      const brandMark = (document.getElementById('devBrandMarkInput').value || 'PGL').trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const headers = {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        };
+
+        let res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, {
+          method: 'PATCH',
+          headers,
+          body: JSON.stringify({ logo_url: logoUrl, brand_mark: brandMark })
+        });
+
+        let rows = await res.json().catch(() => []);
+        if (!res.ok) {
+          throw new Error(rows?.message || `Gagal menyimpan logo (HTTP ${res.status})`);
+        }
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          res = await fetch(`${SUPABASE_URL}/rest/v1/site_config`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ id: 'home', logo_url: logoUrl, brand_mark: brandMark })
+          });
+          rows = await res.json().catch(() => []);
+          if (!res.ok) {
+            throw new Error(rows?.message || `Gagal membuat config (HTTP ${res.status})`);
+          }
+        }
+
+        applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark });
+        showToast('Logo tengah berhasil diperbarui!');
+      } catch (error) {
+        err.textContent = error.message;
+        err.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Logo';
+      }
+    }
+
+    function checkSession() {
+      const session = getSession();
       const authScreen = document.getElementById('authScreen');
       const appScreen = document.getElementById('appScreen');
 
@@ -824,6 +1109,7 @@
         authScreen.style.display = 'none';
         appScreen.style.display = 'block';
         document.getElementById('activeUserLabel').textContent = session.name;
+        renderProfileUI(session);
         openPage('home');
         loadSiteConfig();
       } else {
@@ -852,7 +1138,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+      setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     // ================= PINTEREST HD (TIDAK DIUBAH) =================
