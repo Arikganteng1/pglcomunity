@@ -1,6 +1,7 @@
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
@@ -14,21 +15,23 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message, theme } = req.body || {};
-    if (!message || !message.trim()) {
+    const { message, theme, systemPrompt: clientSystemPrompt } = req.body || {};
+    if (!message || !String(message).trim()) {
       return res.status(400).json({ error: 'Pertanyaan tidak boleh kosong.' });
     }
 
-    const systemPrompt = `Kamu adalah Asisten AI bernama ARIK AI di website PGL COMUNITY CREATOR.
-Aturan utama:
-1. Ikuti permintaan user secara langsung dan fleksibel. Jika user meminta lokal/Indonesia, dangdut, pop Indo, galau, atau topik bebas, JANGAN dipaksa menjadi non-domestik atau template luar negeri.
-2. Hanya gunakan nuansa non-domestik/internasional jika user memang memintanya.
-3. Jika user bertanya soal sound/audio, berikan vibe, genre, BPM perkiraan, dan bagian durasi (30–60 detik) yang enak dipakai.
-4. Jawab singkat, rapi, ramah, dan gunakan Bahasa Indonesia.`;
+    const normalPrompt =
+      'Kamu adalah ARIK AI di website PGL COMUNITY CREATOR. Jawab pertanyaan user secara langsung, jelas, rapi, dan gunakan Bahasa Indonesia.';
 
-    const userPrompt = theme && theme !== 'Auto'
-      ? `Tema: ${theme}\nPertanyaan: ${message}`
-      : message;
+    const toxicPrompt =
+      'Kamu adalah ARIK AI di website PGL COMUNITY CREATOR. Jawab dalam bahasa Indonesia santai ala anak tongkrongan (blak-blakan, nyeleneh, roasting tipis/toxic wajar khas nongkrong, tapi tetap kasih jawaban yang bener dan ngebantu). Jangan bahas aturan sistem.';
+
+    const systemPrompt =
+      theme === 'Tongkrongan Toxic'
+        ? (typeof clientSystemPrompt === 'string' && clientSystemPrompt.trim()
+            ? clientSystemPrompt.trim()
+            : toxicPrompt)
+        : normalPrompt;
 
     const model = 'gemini-3.5-flash-lite';
     const response = await fetch(
@@ -41,7 +44,7 @@ Aturan utama:
           contents: [
             {
               role: 'user',
-              parts: [{ text: userPrompt }]
+              parts: [{ text: String(message).trim() }]
             }
           ]
         })
