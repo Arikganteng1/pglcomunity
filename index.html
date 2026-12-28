@@ -463,7 +463,6 @@
     .msg-bubble ul { padding-left: 18px; margin: 4px 0; }
     .msg-bubble li { margin-bottom: 4px; }
     .copy-mini {
-      margin-top: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       color: #e2e8f0;
@@ -917,6 +916,12 @@
       }
     }
 
+    function getActiveUserLabel() {
+      const session = getSession();
+      const name = session && String(session.name || '').trim();
+      return name || 'User';
+    }
+
     function isDeveloperSession(session) {
       return !!(session && String(session.email || '').toLowerCase() === DEV_EMAIL);
     }
@@ -997,6 +1002,13 @@
       checkSession();
     }
 
+    function syncChatUserLabels() {
+      const userLabel = getActiveUserLabel();
+      document.querySelectorAll('#chatBox .msg-row.user .msg-label').forEach(el => {
+        el.textContent = userLabel;
+      });
+    }
+
     function renderProfileUI(session) {
       if (!session) return;
       const isDev = isDeveloperSession(session);
@@ -1010,6 +1022,7 @@
       badge.className = 'role-badge' + (isDev ? ' dev' : '');
 
       document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
+      syncChatUserLabels();
     }
 
     function saveProfileName(e) {
@@ -1131,6 +1144,7 @@
       document.body.classList.toggle('ai-fullscreen', id === 'ai');
 
       if (id === 'ai') {
+        syncChatUserLabels();
         const box = document.getElementById('chatBox');
         box.scrollTop = box.scrollHeight;
       }
@@ -1416,7 +1430,7 @@
 
       const label = document.createElement('div');
       label.className = 'msg-label';
-      label.textContent = role === 'user' ? 'Kamu' : 'ARIK AI';
+      label.textContent = role === 'user' ? getActiveUserLabel() : 'ARIK AI';
 
       const bubble = document.createElement('div');
       bubble.className = 'msg-bubble';
@@ -1428,17 +1442,6 @@
 
       row.appendChild(label);
       row.appendChild(bubble);
-
-      if (role === 'ai') {
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-mini';
-        copyBtn.textContent = 'Salin Jawaban';
-        copyBtn.onclick = () => {
-          navigator.clipboard.writeText(rawText).then(() => showToast('Jawaban ARIK AI disalin!'));
-        };
-        row.appendChild(copyBtn);
-      }
 
       box.appendChild(row);
       box.scrollTop = box.scrollHeight;
