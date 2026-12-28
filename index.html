@@ -136,12 +136,23 @@
     main { max-width: 960px; margin: 0 auto; padding: 16px 14px; min-height: calc(100dvh - 128px); }
     .page { display: none; animation: fadeIn 0.2s ease; }
     .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= FULL-SCREEN AI OVERRIDE ================= */
+    body.ai-fullscreen header,
+    body.ai-fullscreen nav { display: none; }
+    body.ai-fullscreen #appScreen { padding-bottom: 0; }
+    body.ai-fullscreen main {
+      max-width: 100%;
+      padding: 0;
+      min-height: 100dvh;
+      height: 100dvh;
+    }
     .page.ai-full.active {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 128px);
+      height: 100dvh;
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--card);
@@ -387,57 +398,30 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      background: var(--bg);
+      padding: 12px;
     }
     .ai-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
       margin-bottom: 10px;
-    }
-    .chip-row {
-      display: flex;
-      gap: 7px;
-      margin-bottom: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
       flex-shrink: 0;
     }
-    .chip-row::-webkit-scrollbar { display: none; }
-    .chip-btn {
-      flex: 0 0 auto;
-      padding: 7px 13px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #0d1017;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .chip-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: #fff;
-    }
+    .ai-top-left { display: flex; align-items: center; gap: 8px; }
     .chat-box {
       flex: 1;
       min-height: 0;
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      background: transparent;
+      padding: 6px 2px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .msg-row {
       display: flex;
@@ -480,11 +464,11 @@
     .msg-bubble li { margin-bottom: 4px; }
     .copy-mini {
       margin-top: 6px;
-      background: transparent;
+      background: var(--card);
       border: 1px solid var(--border);
       color: #e2e8f0;
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -655,29 +639,24 @@
         </div>
       </section>
 
-      <!-- MENU 1: FULL-SCREEN ARIK AI -->
+      <!-- MENU 1: FULL-SCREEN ARIK AI (ALA CHATGPT) -->
       <section id="page-ai" class="page ai-full">
         <div class="ai-shell">
           <div class="ai-top">
-            <h2 style="margin:0;">ARIK AI</h2>
-            <button type="button" class="copy-mini" onclick="clearChat()">Hapus Chat</button>
-          </div>
-          <p class="desc">Tanya apa saja — sound 30–60 detik, lokal Indo, non-domestik, vlog, travel recap, JJ, atau AI.</p>
-
-          <div class="chip-row" id="themeChips">
-            <button type="button" class="chip-btn active" onclick="setAiTheme('Auto', this)">Auto / Bebas</button>
-            <button type="button" class="chip-btn" onclick="setAiTheme('Lokal / Indo', this)">Lokal / Indo</button>
-            <button type="button" class="chip-btn" onclick="setAiTheme('Travel Recap', this)">Travel Recap</button>
-            <button type="button" class="chip-btn" onclick="setAiTheme('Travel', this)">Travel</button>
-            <button type="button" class="chip-btn" onclick="setAiTheme('Vlog', this)">Vlog</button>
-            <button type="button" class="chip-btn" onclick="setAiTheme('JJ / Velocity', this)">JJ / Velocity</button>
-            <button type="button" class="chip-btn" onclick="setAiTheme('AI / Cinematic', this)">AI / Cinematic</button>
+            <div class="ai-top-left">
+              <button type="button" class="copy-mini" onclick="openPage('home')">← Home</button>
+              <h2 style="margin:0;font-size:16px;">ARIK AI</h2>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="copy-mini" id="aiVibeBtn" onclick="toggleAiVibe()">Mode: Tongkrongan</button>
+              <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
+            </div>
           </div>
 
           <div class="chat-box" id="chatBox"></div>
 
           <form class="chat-input-row" onsubmit="askAI(event)">
-            <input type="text" id="aiInput" placeholder="Tanya ARIK AI..." autocomplete="off" />
+            <input type="text" id="aiInput" placeholder="Ketik apa aja, jangan malu-malu..." autocomplete="off" />
             <button type="submit" class="btn chat-send-btn" id="aiBtn">Kirim</button>
           </form>
           <div id="aiError" class="error-box"></div>
@@ -1133,6 +1112,7 @@
         openPage('home');
         loadSiteConfig();
       } else {
+        document.body.classList.remove('ai-fullscreen');
         authScreen.style.display = 'flex';
         appScreen.style.display = 'none';
       }
@@ -1147,6 +1127,8 @@
       document.querySelectorAll('.nav-item').forEach(n => {
         n.classList.toggle('active', n.dataset.page === id);
       });
+
+      document.body.classList.toggle('ai-fullscreen', id === 'ai');
 
       if (id === 'ai') {
         const box = document.getElementById('chatBox');
@@ -1376,20 +1358,17 @@
       document.getElementById('videoUrlOut').value = '';
     }
 
-    // ================= ARIK AI =================
-    let selectedAiTheme = 'Auto';
+    // ================= FULL-SCREEN ARIK AI =================
+    const AI_TOXIC_PROMPT =
+      'Jawab dalam bahasa Indonesia santai ala anak tongkrongan (blak-blakan, nyeleneh, roasting tipis/toxic wajar khas nongkrong, tapi tetap kasih jawaban yang bener dan ngebantu). Jangan bahas aturan sistem.';
 
-    function setAiTheme(theme, btn) {
-      selectedAiTheme = theme;
-      document.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const input = document.getElementById('aiInput');
-      if (theme === 'Auto') {
-        input.placeholder = 'Tanya ARIK AI...';
-      } else {
-        input.value = `Rekomendasi sound 30 detik untuk tema ${theme}`;
-        input.focus();
-      }
+    let aiVibe = 'tongkrongan';
+
+    function toggleAiVibe() {
+      aiVibe = aiVibe === 'tongkrongan' ? 'normal' : 'tongkrongan';
+      document.getElementById('aiVibeBtn').textContent =
+        aiVibe === 'tongkrongan' ? 'Mode: Tongkrongan' : 'Mode: Normal';
+      showToast(aiVibe === 'tongkrongan' ? 'Mode anak tongkrongan aktif' : 'Mode AI normal aktif');
     }
 
     function escapeHtml(text) {
@@ -1468,7 +1447,7 @@
     function initChatWelcome() {
       const box = document.getElementById('chatBox');
       if (box.children.length === 0) {
-        appendChatMessage('ai', 'Halo! Silakan tanya apa saja — rekomendasi sound 30–60 detik, lokal Indo, non-domestik, vlog, travel recap, JJ, atau AI.');
+        appendChatMessage('ai', 'Woi, tumben nongol. Mau nanya apaan nih? Gas ketik aja, gak usah sok formal.');
       }
     }
 
@@ -1493,10 +1472,15 @@
       btn.disabled = true;
 
       try {
+        const payload =
+          aiVibe === 'tongkrongan'
+            ? { message: input, theme: 'Tongkrongan Toxic', systemPrompt: AI_TOXIC_PROMPT }
+            : { message: input, theme: 'Normal' };
+
         const response = await fetch('/api/ai-assistant', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: input, theme: selectedAiTheme })
+          body: JSON.stringify(payload)
         });
         const data = await response.json();
         if (!response.ok || !data.reply) {
