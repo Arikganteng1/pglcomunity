@@ -19,20 +19,23 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Pertanyaan tidak boleh kosong.' });
     }
 
-    const systemPrompt = `Kamu adalah Asisten AI resmi di website PGL COMUNITY CREATOR khusus kreator template CapCut target non-domestik (internasional).
-Tugasmu menjawab dengan singkat, rapi, dan langsung siap pakai dalam Bahasa Indonesia (judul/hashtag/keyword dalam Bahasa Inggris).
-Saat user bertanya tentang tema (seperti Vlog, Travel, Travel Recap, JJ/Velocity, AI/Cinematic, Aesthetic, Nature), selalu berikan:
-1. Rekomendasi Sound (judul/vibe/genre + perkiraan bagian durasi 30 detik atau 45-60 detik yang enak dipakai).
-2. Judul Template (Bahasa Inggris, pendek & catchy).
-3. Hashtag Non-Domestik (12-15 hashtag relevan).
-4. Ide keyword B-roll Pinterest (jika relevan).`;
+    const systemPrompt = `Kamu adalah Asisten AI di website PGL COMUNITY CREATOR.
+Aturan utama:
+1. Ikuti permintaan user secara langsung dan fleksibel. Jika user meminta lokal/Indonesia, dangdut, pop Indo, galau, atau topik bebas, JANGAN dipaksa menjadi non-domestik atau template luar negeri.
+2. Hanya gunakan nuansa non-domestik/internasional jika user memang memintanya.
+3. Jika user bertanya soal sound/audio, berikan vibe, genre, BPM perkiraan, dan bagian durasi (30–60 detik) yang enak dipakai.
+4. Jawab singkat, rapi, ramah, dan gunakan Bahasa Indonesia.`;
+
+    const userPrompt = theme && theme !== 'Auto'
+      ? `Tema: ${theme}\nPertanyaan: ${message}`
+      : message;
 
     const payload = {
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents: [
         {
           role: 'user',
-          parts: [{ text: `Tema dipilih: ${theme || 'Umum'}\nPertanyaan: ${message}` }]
+          parts: [{ text: userPrompt }]
         }
       ]
     };
