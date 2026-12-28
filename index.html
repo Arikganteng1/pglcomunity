@@ -277,7 +277,7 @@
     </header>
 
     <main>
-      <!-- HALAMAN 1: PINTEREST DOWNLOADER -->
+      <!-- HALAMAN 1: PINTEREST DOWNLOADER (TIDAK DIUBAH) -->
       <section id="page-pin" class="page active">
         <div class="card">
           <h2>Pinterest Video Downloader</h2>
@@ -297,19 +297,37 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2: HASHTAG NON-DOMESTIK -->
+      <!-- HALAMAN 2: AI KREATOR + HASHTAG NON-DOMESTIK -->
       <section id="page-tag" class="page">
         <div class="card">
-          <h2>Hashtag Non-Domestik CapCut</h2>
-          <p class="desc">Pilih tema template untuk target audiens luar negeri (non-domestik). Klik salin atau acak variasi.</p>
+          <h2>AI Kreator Non-Domestik</h2>
+          <p class="desc">Tanya AI untuk rekomendasi sound (durasi 30–60 detik), judul bahasa Inggris, dan hashtag sesuai tema template.</p>
 
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('Travel Recap')">Travel Recap</button>
+            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('Travel')">Travel</button>
+            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('Vlog')">Vlog</button>
+            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('JJ / Velocity')">JJ / Velocity</button>
+            <button class="tab-btn" style="flex:none; padding:6px 12px; font-size:12px;" onclick="setAiTheme('AI / Cinematic')">AI / Cinematic</button>
+          </div>
+
+          <div class="form-group">
+            <input type="text" id="aiInput" placeholder="Contoh: Rekomendasi sound 30 detik untuk Travel Recap" />
+          </div>
+          <button class="btn" id="aiBtn" onclick="askAI()">Tanya AI Sekarang</button>
+
+          <div id="aiError" class="error-box"></div>
+          <div id="aiResult" class="hashtag-box" style="display:none; margin-top:14px; white-space:pre-wrap; line-height:1.6;"></div>
+          <button id="aiCopyBtn" class="btn btn-secondary" style="display:none;" onclick="copyAiResult()">Salin Jawaban AI</button>
+        </div>
+
+        <div class="card">
+          <h2>Hashtag Non-Domestik CapCut</h2>
           <div class="tabs">
             <button class="tab-btn active" onclick="switchTag('jj', this)">Tema JJ (Beat/Velocity)</button>
             <button class="tab-btn" onclick="switchTag('ai', this)">Tema AI / Cinematic</button>
           </div>
-
           <div class="hashtag-box" id="hashtagOutput"></div>
-
           <div style="display:flex; gap:8px;">
             <button class="btn btn-secondary" onclick="shuffleTags()">Acak Set</button>
             <button class="btn" onclick="copyTags()">Salin Semua</button>
@@ -329,7 +347,7 @@
 
     <nav>
       <div class="nav-item active" onclick="showPage('pin', this)">1. Pinterest HD</div>
-      <div class="nav-item" onclick="showPage('tag', this)">2. Hashtag CapCut</div>
+      <div class="nav-item" onclick="showPage('tag', this)">2. AI & Hashtag</div>
       <div class="nav-item" onclick="showPage('audio', this)">3. Audio 30–60s</div>
     </nav>
   </div>
@@ -503,7 +521,60 @@
       }
     }
 
-    // ================= HALAMAN 2: HASHTAG NON-DOMESTIK =================
+    // ================= HALAMAN 2: AI KREATOR =================
+    let selectedAiTheme = 'Travel Recap';
+
+    function setAiTheme(theme) {
+      selectedAiTheme = theme;
+      document.getElementById('aiInput').value = `Rekomendasi sound 30 detik, judul Inggris, dan hashtag untuk tema ${theme}`;
+    }
+
+    async function askAI() {
+      const input = document.getElementById('aiInput').value.trim();
+      const btn = document.getElementById('aiBtn');
+      const err = document.getElementById('aiError');
+      const resBox = document.getElementById('aiResult');
+      const copyBtn = document.getElementById('aiCopyBtn');
+
+      err.style.display = 'none';
+      if (!input) {
+        err.textContent = 'Tulis pertanyaan atau pilih tema dulu.';
+        err.style.display = 'block';
+        return;
+      }
+
+      btn.textContent = 'AI sedang berpikir...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch('/api/ai-assistant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: input, theme: selectedAiTheme })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.reply) {
+          throw new Error(data.error || 'Gagal mendapatkan jawaban AI.');
+        }
+
+        resBox.textContent = data.reply;
+        resBox.style.display = 'block';
+        copyBtn.style.display = 'block';
+      } catch (e) {
+        err.textContent = e.message;
+        err.style.display = 'block';
+      } finally {
+        btn.textContent = 'Tanya AI Sekarang';
+        btn.disabled = false;
+      }
+    }
+
+    function copyAiResult() {
+      const text = document.getElementById('aiResult').textContent;
+      navigator.clipboard.writeText(text).then(() => showToast('Jawaban AI disalin!'));
+    }
+
+    // ================= HASHTAG NON-DOMESTIK =================
     const tagData = {
       jj: [
         "#capcut #capcuttemplate #velocityedit #beatsync #editaudio #phonkedit #smoothvelocity #tiktokedit #viraltemplate #transitionedit #fypppp #aestheticedit #capcutvelocity #globaledit #trendingaudio",
