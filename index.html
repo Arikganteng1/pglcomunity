@@ -154,28 +154,27 @@
     h3 { font-size: 15px; margin-bottom: 8px; }
     .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 
-    /* ================= HOME DASHBOARD ================= */
+    /* ================= HOME DASHBOARD (MEDIA TENGAH FULL) ================= */
     .hero-logo {
-      background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
+      background: #0d1017;
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 26px 18px;
-      text-align: center;
+      overflow: hidden;
       margin-bottom: 16px;
     }
     .hero-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 116px;
-      height: 116px;
-      border-radius: 18px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1.5px solid var(--border);
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 220px;
+      max-height: 420px;
+      background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
       color: #93c5fd;
       font-weight: 900;
-      font-size: 22px;
-      margin-bottom: 12px;
+      font-size: 28px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
     }
     .hero-mark img,
@@ -185,9 +184,6 @@
       object-fit: cover;
       display: block;
     }
-    .hero-title { font-size: 20px; font-weight: 900; letter-spacing: 0.6px; }
-    .hero-title span { color: var(--accent); }
-    .hero-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
     .menu-grid {
       display: grid;
@@ -318,26 +314,23 @@
       border-top: 1.5px solid var(--border);
     }
     .logo-preview-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       background: #0d1017;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       margin-bottom: 12px;
     }
     .logo-preview-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 14px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 220px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #131720;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       color: #93c5fd;
       font-weight: 800;
     }
@@ -588,9 +581,7 @@
       <!-- HALAMAN AWAL: DASHBOARD MENU -->
       <section id="page-home" class="page active">
         <div class="hero-logo">
-          <div class="hero-mark" id="heroLogoBox">PGL</div>
-          <div class="hero-title">PGL <span>COMUNITY CREATOR</span></div>
-          <div class="hero-sub">Hub kreator untuk AI, Pinterest HD, Photo to URL, dan Video to URL</div>
+          <div class="hero-mark" id="heroLogoBox">PGL COMUNITY CREATOR</div>
         </div>
 
         <div class="menu-grid">
@@ -767,29 +758,25 @@
             <button type="submit" class="btn btn-secondary">Simpan Nama Profil</button>
           </form>
 
-          <!-- Khusus Akun Developer: Ganti Logo Tengah Pakai Link Foto / MP4 -->
+          <!-- Khusus Akun Developer: Ganti Media Tengah Pakai Link Foto / MP4 -->
           <div class="dev-panel" id="devLogoPanel">
-            <h3>Developer — Ubah Logo Tengah (Link Foto / MP4)</h3>
+            <h3>Developer — Ubah Media Tengah (Link Foto / MP4)</h3>
             <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
 
             <div class="logo-preview-wrap">
-              <div class="logo-preview-box" id="devLogoPreviewBox">PGL</div>
-              <div style="font-size:12px;color:var(--muted);line-height:1.45;">
-                Preview logo tengah.<br />
-                Support <code>.mp4</code> (loop mute) &amp; gambar.
-              </div>
+              <div class="logo-preview-box" id="devLogoPreviewBox">PGL COMUNITY CREATOR</div>
             </div>
 
             <div class="form-group">
-              <label>Link Foto atau MP4 Logo</label>
-              <input type="text" id="devLogoUrlInput" placeholder="https://.../logo.png atau https://.../logo.mp4" oninput="syncDevLogoPreview()" />
+              <label>Link Foto atau MP4 Media Tengah</label>
+              <input type="text" id="devLogoUrlInput" placeholder="https://.../foto.jpg atau https://.../video.mp4" oninput="syncDevLogoPreview()" />
             </div>
             <div class="form-group">
               <label>Teks Cadangan (jika link kosong)</label>
-              <input type="text" id="devBrandMarkInput" maxlength="8" placeholder="PGL" />
+              <input type="text" id="devBrandMarkInput" maxlength="32" placeholder="PGL COMUNITY CREATOR" />
             </div>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="btn" id="saveLogoBtn" onclick="saveSiteLogo()">Simpan Logo</button>
+              <button type="button" class="btn" id="saveLogoBtn" onclick="saveSiteLogo()">Simpan Media</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="clearSiteLogoLink()">Kosongkan</button>
             </div>
             <div id="devLogoError" class="error-box"></div>
@@ -819,11 +806,8 @@
 
     let currentSiteConfig = {
       id: 'home',
-      brand_mark: 'PGL',
+      brand_mark: 'PGL COMUNITY CREATOR',
       logo_url: '',
-      title_prefix: 'PGL',
-      title_highlight: 'COMUNITY CREATOR',
-      subtitle: 'Hub kreator untuk AI, Pinterest HD, Photo to URL, dan Video to URL',
       info_status_title: 'Status Tools',
       info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), Photo to URL, dan Video to URL sudah aktif.',
       info_storage_title: 'Penyimpanan URL',
@@ -841,13 +825,13 @@
       if (!container) return;
       const trimmed = String(url || '').trim();
       if (!trimmed) {
-        container.textContent = fallbackText || 'PGL';
+        container.textContent = fallbackText || 'PGL COMUNITY CREATOR';
         return;
       }
       if (isVideoUrl(trimmed)) {
         container.innerHTML = `<video src="${trimmed}" autoplay loop muted playsinline></video>`;
       } else {
-        container.innerHTML = `<img src="${trimmed}" alt="Logo PGL COMUNITY CREATOR" />`;
+        container.innerHTML = `<img src="${trimmed}" alt="Media PGL COMUNITY CREATOR" />`;
       }
     }
 
@@ -856,15 +840,8 @@
       renderLogoMedia(
         document.getElementById('heroLogoBox'),
         currentSiteConfig.logo_url,
-        currentSiteConfig.brand_mark || 'PGL'
+        currentSiteConfig.brand_mark || 'PGL COMUNITY CREATOR'
       );
-
-      const titleEl = document.querySelector('.hero-title');
-      if (titleEl) {
-        titleEl.innerHTML = `${currentSiteConfig.title_prefix || 'PGL'} <span>${currentSiteConfig.title_highlight || 'COMUNITY CREATOR'}</span>`;
-      }
-      const subEl = document.querySelector('.hero-sub');
-      if (subEl && currentSiteConfig.subtitle) subEl.textContent = currentSiteConfig.subtitle;
 
       const infoItems = document.querySelectorAll('#page-home .info-item');
       if (infoItems[0]) {
@@ -883,7 +860,7 @@
       const urlInput = document.getElementById('devLogoUrlInput');
       const markInput = document.getElementById('devBrandMarkInput');
       if (urlInput) urlInput.value = currentSiteConfig.logo_url || '';
-      if (markInput) markInput.value = currentSiteConfig.brand_mark || 'PGL';
+      if (markInput) markInput.value = currentSiteConfig.brand_mark || 'PGL COMUNITY CREATOR';
       syncDevLogoPreview();
     }
 
@@ -990,7 +967,6 @@
         return;
       }
 
-      // Fallback developer agar tetap bisa masuk walau localStorage kosong/reset
       if (userInput === DEV_EMAIL && pass.length >= 6) {
         const devUser = { name: 'Arik Dev', email: DEV_EMAIL, pass };
         const nextUsers = users.filter(u => u.email !== DEV_EMAIL);
@@ -1048,7 +1024,7 @@
 
     function syncDevLogoPreview() {
       const url = (document.getElementById('devLogoUrlInput').value || '').trim();
-      const mark = (document.getElementById('devBrandMarkInput').value || 'PGL').trim();
+      const mark = (document.getElementById('devBrandMarkInput').value || 'PGL COMUNITY CREATOR').trim();
       renderLogoMedia(document.getElementById('devLogoPreviewBox'), url, mark);
     }
 
@@ -1066,7 +1042,7 @@
       err.style.display = 'none';
 
       const logoUrl = document.getElementById('devLogoUrlInput').value.trim();
-      const brandMark = (document.getElementById('devBrandMarkInput').value || 'PGL').trim();
+      const brandMark = (document.getElementById('devBrandMarkInput').value || 'PGL COMUNITY CREATOR').trim();
 
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
@@ -1087,7 +1063,7 @@
 
         let rows = await res.json().catch(() => []);
         if (!res.ok) {
-          throw new Error(rows?.message || `Gagal menyimpan logo (HTTP ${res.status})`);
+          throw new Error(rows?.message || `Gagal menyimpan media (HTTP ${res.status})`);
         }
 
         if (!Array.isArray(rows) || rows.length === 0) {
@@ -1103,13 +1079,13 @@
         }
 
         applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark });
-        showToast('Logo tengah berhasil diperbarui!');
+        showToast('Media tengah berhasil diperbarui!');
       } catch (error) {
         err.textContent = error.message;
         err.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Simpan Logo';
+        btn.textContent = 'Simpan Media';
       }
     }
 
