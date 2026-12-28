@@ -27,32 +27,41 @@ Saat user bertanya tentang tema (seperti Vlog, Travel, Travel Recap, JJ/Velocity
 3. Hashtag Non-Domestik (12-15 hashtag relevan).
 4. Ide keyword B-roll Pinterest (jika relevan).`;
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: `Tema dipilih: ${theme || 'Umum'}\nPertanyaan: ${message}` }]
-            }
-          ]
-        })
-      }
-    );
+    const payload = {
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: `Tema dipilih: ${theme || 'Umum'}\nPertanyaan: ${message}` }]
+        }
+      ]
+    };
 
-    const data = await response.json();
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data?.error?.message || 'Gagal mengambil jawaban dari Gemini API.'
-      });
+    const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+    let lastError = 'Gagal mengambil jawaban dari Gemini API.';
+    let lastStatus = 500;
+
+    for (const model of models) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok) {
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, tidak ada jawaban.';
+        return res.status(200).json({ reply, model });
+      }
+
+      lastStatus = response.status;
+      lastError = data?.error?.message || lastError;
     }
 
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, tidak ada jawaban.';
-    return res.status(200).json({ reply });
+    return res.status(lastStatus).json({ error: lastError });
   } catch (err) {
     return res.status(500).json({ error: 'Terjadi kesalahan di server AI.' });
   }
