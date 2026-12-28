@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PGL COMUNITY CREATOR</title>
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --card: #131720;
+      --border: #232a38;
+      --text: #f1f5f9;
+      --muted: #8b95a8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ================= AUTH SCREEN ================= */
+    #authScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+    }
+    .auth-brand {
+      text-align: center;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .auth-brand span { color: var(--accent); }
+    .auth-sub {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 6px;
+      background: #0d1017;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .auth-msg {
+      font-size: 12px;
+      margin-top: 10px;
+      text-align: center;
+      min-height: 16px;
+    }
+    .auth-msg.err { color: #f87171; }
+    .auth-msg.ok { color: #34d399; }
+
+    /* ================= MAIN APP ================= */
+    #appScreen { display: none; padding-bottom: 84px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 13, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; color: #fff; }
+    .brand span { color: var(--accent); }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .user-pill {
+      font-size: 11px; color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 99px; max-width: 110px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 8px; cursor: pointer;
+    }
+
+    main { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+    .page { display: none; animation: fadeIn 0.25s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    h2 { font-size: 18px; margin-bottom: 6px; }
+    .desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+
+    .btn {
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      padding: 12px 16px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: #1c2331; border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-secondary:hover { background: #263042; }
+    .btn-sm { padding: 8px 12px; font-size: 12px; width: auto; }
+
+    #pinResult { display: none; margin-top: 16px; }
+    #pinResult video {
+      width: 100%; border-radius: 10px; border: 1px solid var(--border);
+      margin-bottom: 12px; max-height: 420px; background: #000;
+    }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0d1017; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .hashtag-box {
+      background: #0d1017; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; font-size: 13px; line-height: 1.7; color: #dbeafe;
+      margin-bottom: 12px; word-break: break-word;
+    }
+
+    .audio-item {
+      background: #0d1017; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .audio-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .audio-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .audio-meta { font-size: 12px; color: var(--muted); }
+    .audio-tag {
+      font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px;
+      background: rgba(59, 130, 246, 0.15); color: #60a5fa; white-space: nowrap;
+    }
+    audio { width: 100%; height: 36px; margin-bottom: 10px; }
+
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: #10141c; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 10px 8px;
+    }
+    .nav-item {
+      flex: 1; text-align: center; color: var(--muted); font-size: 11px;
+      font-weight: 600; cursor: pointer; padding: 6px 4px; border-radius: 8px;
+    }
+    .nav-item.active { color: var(--accent); background: rgba(59, 130, 246, 0.1); }
+
+    #toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: var(--success); color: #fff; padding: 9px 16px;
+      border-radius: 99px; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 50;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HALAMAN LOGIN / DAFTAR ================= -->
+  <section id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">PGL <span>COMUNITY CREATOR</span></div>
+      <p class="auth-sub">Silakan daftar atau login terlebih dahulu untuk mengakses tools kreator.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Daftar Akun</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username atau Email</label>
+          <input type="text" id="loginUser" placeholder="Masukkan username / email" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Masukkan password" required />
+        </div>
+        <button type="submit" class="btn">Masuk ke Web</button>
+      </form>
+
+      <!-- Form Daftar -->
+      <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Nama / Username</label>
+          <input type="text" id="regName" placeholder="Contoh: ArikCreator" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="nama@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password (min. 6 karakter)</label>
+          <input type="password" id="regPass" placeholder="Buat password" minlength="6" required />
+        </div>
+        <button type="submit" class="btn" style="background:var(--success);">Daftar Sekarang</button>
+      </form>
+
+      <div id="authMsg" class="auth-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= HALAMAN UTAMA (SETELAH LOGIN) ================= -->
+  <div id="appScreen">
+    <header>
+      <div class="brand">PGL <span>COMUNITY CREATOR</span></div>
+      <div class="header-right">
+        <div class="user-pill" id="activeUserLabel">User</div>
+        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HALAMAN 1: PINTEREST DOWNLOADER -->
+      <section id="page-pin" class="page active">
+        <div class="card">
+          <h2>Pinterest Video Downloader</h2>
+          <p class="desc">Tempel link video Pinterest (pin.it / pinterest.com) untuk ambil video kualitas HD tanpa watermark.</p>
+          <div class="form-group">
+            <input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" />
+          </div>
+          <button class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button>
+          <p id="pinError" style="color:#f87171; font-size:12px; margin-top:10px; display:none;"></p>
+
+          <div id="pinResult">
+            <video id="pinVideo" controls playsinline></video>
+            <a id="pinDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-pinterest-hd.mp4" target="_blank">
+              Download Video HD (.MP4)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: HASHTAG NON-DOMESTIK -->
+      <section id="page-tag" class="page">
+        <div class="card">
+          <h2>Hashtag Non-Domestik CapCut</h2>
+          <p class="desc">Pilih tema template untuk target audiens luar negeri (non-domestik). Klik salin atau acak variasi.</p>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTag('jj', this)">Tema JJ (Beat/Velocity)</button>
+            <button class="tab-btn" onclick="switchTag('ai', this)">Tema AI / Cinematic</button>
+          </div>
+
+          <div class="hashtag-box" id="hashtagOutput"></div>
+
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" onclick="shuffleTags()">Acak Set</button>
+            <button class="btn" onclick="copyTags()">Salin Semua</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 3: AUDIO NON-DOMESTIK -->
+      <section id="page-audio" class="page">
+        <div class="card">
+          <h2>Audio Non-Domestik (30–60 Detik)</h2>
+          <p class="desc">Rekomendasi potongan audio siap pakai untuk template JJ, travel aesthetic, dan AI. Putar dulu atau langsung download MP3.</p>
+          <div id="audioList"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <div class="nav-item active" onclick="showPage('pin', this)">1. Pinterest HD</div>
+      <div class="nav-item" onclick="showPage('tag', this)">2. Hashtag CapCut</div>
+      <div class="nav-item" onclick="showPage('audio', this)">3. Audio 30–60s</div>
+    </nav>
+  </div>
+
+  <div id="toast">Berhasil disalin!</div>
+
+  <script>
+    // ================= LOGIKA DAFTAR & LOGIN (localStorage) =================
+    const USERS_KEY = 'pgl_users';
+    const SESSION_KEY = 'pgl_session';
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function setAuthMsg(text, type) {
+      const el = document.getElementById('authMsg');
+      el.textContent = text;
+      el.className = 'auth-msg ' + (type || '');
+    }
+
+    function switchAuthTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+      setAuthMsg('');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+
+      const users = getUsers();
+      const exists = users.some(u => u.email === email || u.name.toLowerCase() === name.toLowerCase());
+      if (exists) {
+        setAuthMsg('Username atau email sudah terdaftar. Silakan login.', 'err');
+        return;
+      }
+
+      users.push({ name, email, pass });
+      saveUsers(users);
+      setAuthMsg('Pendaftaran berhasil! Silakan login dengan akunmu.', 'ok');
+      document.getElementById('registerForm').reset();
+      setTimeout(() => {
+        switchAuthTab('login');
+        document.getElementById('loginUser').value = email;
+      }, 900);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userInput = document.getElementById('loginUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+
+      const users = getUsers();
+      const found = users.find(
+        u => (u.email === userInput || u.name.toLowerCase() === userInput) && u.pass === pass
+      );
+
+      if (!found) {
+        setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
+        return;
+      }
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ name: found.name, email: found.email }));
+      checkSession();
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('loginForm').reset();
+      setAuthMsg('Kamu sudah logout.', 'ok');
+      checkSession();
+    }
+
+    function checkSession() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      const authScreen = document.getElementById('authScreen');
+      const appScreen = document.getElementById('appScreen');
+
+      if (session) {
+        authScreen.style.display = 'none';
+        appScreen.style.display = 'block';
+        document.getElementById('activeUserLabel').textContent = session.name;
+      } else {
+        authScreen.style.display = 'flex';
+        appScreen.style.display = 'none';
+      }
+    }
+
+    // ================= NAVIGASI & TOAST =================
+    function showPage(id, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // ================= HALAMAN 1: PINTEREST HD =================
+    async function downloadPinterest() {
+      const url = document.getElementById('pinUrl').value.trim();
+      const btn = document.getElementById('pinBtn');
+      const err = document.getElementById('pinError');
+      const resBox = document.getElementById('pinResult');
+
+      err.style.display = 'none';
+      resBox.style.display = 'none';
+
+      if (!url) {
+        err.textContent = 'Masukkan link Pinterest terlebih dahulu.';
+        err.style.display = 'block';
+        return;
+      }
+
+      btn.textContent = 'Memproses...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`);
+        const data = await response.json();
+
+        if (!response.ok || !data.videoUrl) {
+          throw new Error(data.error || 'Video tidak ditemukan.');
+        }
+
+        document.getElementById('pinVideo').src = data.videoUrl;
+        document.getElementById('pinDownloadLink').href = data.videoUrl;
+        resBox.style.display = 'block';
+      } catch (e) {
+        err.textContent = e.message;
+        err.style.display = 'block';
+      } finally {
+        btn.textContent = 'Ambil Video HD';
+        btn.disabled = false;
+      }
+    }
+
+    // ================= HALAMAN 2: HASHTAG NON-DOMESTIK =================
+    const tagData = {
+      jj: [
+        "#capcut #capcuttemplate #velocityedit #beatsync #editaudio #phonkedit #smoothvelocity #tiktokedit #viraltemplate #transitionedit #fypppp #aestheticedit #capcutvelocity #globaledit #trendingaudio",
+        "#capcutpioneer #velocity #jedagjedug #slowmobeat #capcutedits #beatdrop #editfyp #templatecapcut #viralreels #syncedit #bassboosted #motionblur #4kedit #capcutcreator #worldwide",
+        "#capcuttutorial #velocitytransition #flashwarning #darkedit #phonkvibes #rhythm #musicedit #edittrend #capcuttrend #newtemplate #fyppage #explorepage #videotemplate #beatmatched #reelsedit"
+      ],
+      ai: [
+        "#capcut #aitemplate #aiphoto #aiart #aivideo #capcutai #aiportrait #cinematicai #aestheticai #capcuttemplate #trendingtemplate #viraltemplate #aitransformation #fyp #globalcreator",
+        "#aigenerated #aiavatar #capcutedit #futureaesthetic #dreamyedit #softaesthetic #aiportrait #newtrend #capcuttrend #reelsvideo #viralai #digitalart #aiprompt #visualart #trendingnow",
+        "#capcutai #aifilter #cyberpunkaesthetic #portraitai #cinematicedit #moodyaesthetic #aianimation #templateviral #explore #globalreels #aitrend #creativeedit #4kaesthetic #capcutpioneer #fypp"
+      ]
+    };
+
+    let currentTagMode = 'jj';
+    let currentTagIndex = 0;
+
+    function renderTags() {
+      document.getElementById('hashtagOutput').textContent = tagData[currentTagMode][currentTagIndex];
+    }
+
+    function switchTag(mode, btn) {
+      currentTagMode = mode;
+      currentTagIndex = 0;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTags();
+    }
+
+    function shuffleTags() {
+      const list = tagData[currentTagMode];
+      currentTagIndex = (currentTagIndex + 1) % list.length;
+      renderTags();
+      showToast('Set hashtag diganti!');
+    }
+
+    function copyTags() {
+      const text = document.getElementById('hashtagOutput').textContent;
+      navigator.clipboard.writeText(text).then(() => showToast('Hashtag berhasil disalin!'));
+    }
+
+    // ================= HALAMAN 3: AUDIO NON-DOMESTIK =================
+    const audioCatalog = [
+      {
+        title: "Night Phonk Beat Cut",
+        genre: "JJ / Velocity",
+        duration: "0:32",
+        bpm: "130 BPM",
+        url: "./audio/night-phonk-32s.mp3"
+      },
+      {
+        title: "Midnight City Aesthetic (Slowed)",
+        genre: "AI / Travel Recap",
+        duration: "0:45",
+        bpm: "98 BPM",
+        url: "./audio/midnight-city-45s.mp3"
+      },
+      {
+        title: "Brazilian Funk Drop Cut",
+        genre: "JJ / Beat Sync",
+        duration: "0:38",
+        bpm: "138 BPM",
+        url: "./audio/brazil-funk-38s.mp3"
+      },
+      {
+        title: "Soft Dreamy Reverb Loop",
+        genre: "AI Portrait / Cinematic",
+        duration: "0:55",
+        bpm: "86 BPM",
+        url: "./audio/soft-dreamy-55s.mp3"
+      }
+    ];
+
+    function renderAudio() {
+      const audioListEl = document.getElementById('audioList');
+      audioListEl.innerHTML = '';
+      audioCatalog.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'audio-item';
+        div.innerHTML = `
+          <div class="audio-top">
+            <div>
+              <div class="audio-title">${item.title}</div>
+              <div class="audio-meta">${item.duration} • ${item.bpm}</div>
+            </div>
+            <span class="audio-tag">${item.genre}</span>
+          </div>
+          <audio controls preload="none" src="${item.url}"></audio>
+          <a class="btn btn-sm" style="display:inline-block; text-decoration:none;" href="${item.url}" download>
+            Download MP3 (${item.duration})
+          </a>
+        `;
+        audioListEl.appendChild(div);
+      });
+    }
+
+    // Inisialisasi awal
+    checkSession();
+    renderTags();
+    renderAudio();
+  </script>
+</body>
+</html>
