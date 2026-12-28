@@ -104,7 +104,7 @@
     .auth-msg.ok { color: #34d399; }
 
     /* ================= MAIN APP ================= */
-    #appScreen { display: none; min-height: 100dvh; padding-bottom: 68px; }
+    #appScreen { display: none; min-height: 100dvh; padding-bottom: 72px; }
 
     header {
       position: sticky; top: 0; z-index: 20;
@@ -131,22 +131,104 @@
       padding: 5px 10px; border-radius: 8px; cursor: pointer;
     }
 
-    main { max-width: 960px; margin: 0 auto; padding: 14px; min-height: calc(100dvh - 124px); }
+    main { max-width: 960px; margin: 0 auto; padding: 16px 14px; min-height: calc(100dvh - 128px); }
     .page { display: none; animation: fadeIn 0.2s ease; }
     .page.active { display: block; }
     .page.ai-full.active {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 124px);
+      height: calc(100dvh - 128px);
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      border-radius: 16px; padding: 18px; margin-bottom: 14px;
     }
     h2 { font-size: 18px; margin-bottom: 6px; }
-    .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+    .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+
+    /* ================= HOME DASHBOARD ================= */
+    .hero-logo {
+      background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .hero-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #60a5fa;
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .hero-title { font-size: 20px; font-weight: 900; letter-spacing: 0.6px; }
+    .hero-title span { color: var(--accent); }
+    .hero-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .menu-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .menu-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .menu-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #93c5fd;
+    }
+    .menu-label { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; }
+
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #cbd5e1; }
+    .info-item {
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      line-height: 1.5;
+    }
+    .info-item strong { color: #fff; display: block; margin-bottom: 2px; font-size: 12px; }
+    .wa-link {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
 
     .btn {
       width: 100%; background: var(--accent); color: #fff; border: none;
@@ -296,20 +378,6 @@
       width: auto; padding: 13px 20px; border-radius: 99px; white-space: nowrap;
     }
 
-    /* ================= AUDIO ================= */
-    .audio-item {
-      background: #0d1017; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 12px;
-    }
-    .audio-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .audio-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-    .audio-meta { font-size: 12px; color: var(--muted); }
-    .audio-tag {
-      font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px;
-      background: rgba(59, 130, 246, 0.15); color: #60a5fa; white-space: nowrap;
-    }
-    audio { width: 100%; height: 36px; margin-bottom: 10px; }
-
     /* ================= BOTTOM NAV ================= */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
@@ -388,43 +456,79 @@
     </header>
 
     <main>
-      <!-- HALAMAN 1: PINTEREST DOWNLOADER (TIDAK DIUBAH) -->
-      <section id="page-pin" class="page active">
-        <div class="card">
-          <h2>Pinterest Video Downloader</h2>
-          <p class="desc">Tempel link video Pinterest (pin.it / pinterest.com) untuk ambil video kualitas HD tanpa watermark.</p>
-          <div class="form-group">
-            <input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" />
-          </div>
-          <button class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button>
-          <div id="pinError" class="error-box"></div>
+      <!-- HALAMAN AWAL: DASHBOARD MENU -->
+      <section id="page-home" class="page active">
+        <div class="hero-logo">
+          <div class="hero-mark">PGL</div>
+          <div class="hero-title">PGL <span>COMUNITY CREATOR</span></div>
+          <div class="hero-sub">Hub kreator untuk AI, Pinterest HD, dan update komunitas</div>
+        </div>
 
-          <div id="pinResult">
-            <video id="pinVideo" controls playsinline></video>
-            <a id="pinDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-pinterest-hd.mp4" target="_blank" rel="noopener noreferrer">
-              Download Video HD (.MP4)
-            </a>
-          </div>
+        <div class="menu-grid">
+          <button type="button" class="menu-tile" onclick="openPage('ai')">
+            <div class="menu-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+              </svg>
+            </div>
+            <div class="menu-label">AI</div>
+          </button>
+
+          <button type="button" class="menu-tile" onclick="openPage('pin')">
+            <div class="menu-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v10M8.5 13.5L12 17l3.5-3.5"/>
+              </svg>
+            </div>
+            <div class="menu-label">downdpin</div>
+          </button>
+
+          <button type="button" class="menu-tile" onclick="openPage('dev')">
+            <div class="menu-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+              </svg>
+            </div>
+            <div class="menu-label">pengembangan</div>
+          </button>
+        </div>
+
+        <div class="card">
+          <h2>Information</h2>
+          <ul class="info-list">
+            <li class="info-item">
+              <strong>Status Tools</strong>
+              ARIK AI dan Pinterest HD Downloader (downdpin) sudah aktif.
+            </li>
+            <li class="info-item">
+              <strong>Tahap Pengembangan</strong>
+              Katalog audio siap pakai, preset komunitas, dan sinkronisasi akun lintas perangkat sedang disiapkan.
+            </li>
+          </ul>
+          <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
+            Buka WhatsApp Channel PGL
+          </a>
         </div>
       </section>
 
-      <!-- HALAMAN 2: FULL-SCREEN ARIK AI -->
-      <section id="page-tag" class="page ai-full">
+      <!-- MENU 1: FULL-SCREEN ARIK AI -->
+      <section id="page-ai" class="page ai-full">
         <div class="ai-shell">
           <div class="ai-top">
             <h2 style="margin:0;">ARIK AI</h2>
-            <button class="copy-mini" onclick="clearChat()">Hapus Chat</button>
+            <button type="button" class="copy-mini" onclick="clearChat()">Hapus Chat</button>
           </div>
           <p class="desc">Tanya apa saja — sound 30–60 detik, lokal Indo, non-domestik, vlog, travel recap, JJ, atau AI.</p>
 
           <div class="chip-row" id="themeChips">
-            <button class="chip-btn active" onclick="setAiTheme('Auto', this)">Auto / Bebas</button>
-            <button class="chip-btn" onclick="setAiTheme('Lokal / Indo', this)">Lokal / Indo</button>
-            <button class="chip-btn" onclick="setAiTheme('Travel Recap', this)">Travel Recap</button>
-            <button class="chip-btn" onclick="setAiTheme('Travel', this)">Travel</button>
-            <button class="chip-btn" onclick="setAiTheme('Vlog', this)">Vlog</button>
-            <button class="chip-btn" onclick="setAiTheme('JJ / Velocity', this)">JJ / Velocity</button>
-            <button class="chip-btn" onclick="setAiTheme('AI / Cinematic', this)">AI / Cinematic</button>
+            <button type="button" class="chip-btn active" onclick="setAiTheme('Auto', this)">Auto / Bebas</button>
+            <button type="button" class="chip-btn" onclick="setAiTheme('Lokal / Indo', this)">Lokal / Indo</button>
+            <button type="button" class="chip-btn" onclick="setAiTheme('Travel Recap', this)">Travel Recap</button>
+            <button type="button" class="chip-btn" onclick="setAiTheme('Travel', this)">Travel</button>
+            <button type="button" class="chip-btn" onclick="setAiTheme('Vlog', this)">Vlog</button>
+            <button type="button" class="chip-btn" onclick="setAiTheme('JJ / Velocity', this)">JJ / Velocity</button>
+            <button type="button" class="chip-btn" onclick="setAiTheme('AI / Cinematic', this)">AI / Cinematic</button>
           </div>
 
           <div class="chat-box" id="chatBox"></div>
@@ -437,20 +541,50 @@
         </div>
       </section>
 
-      <!-- HALAMAN 3: AUDIO NON-DOMESTIK -->
-      <section id="page-audio" class="page">
+      <!-- MENU 2: PINTEREST DOWNLOADER (TIDAK DIUBAH) -->
+      <section id="page-pin" class="page">
         <div class="card">
-          <h2>Audio Non-Domestik (30–60 Detik)</h2>
-          <p class="desc">Rekomendasi potongan audio siap pakai untuk template JJ, travel aesthetic, dan AI. Putar dulu atau langsung download MP3.</p>
-          <div id="audioList"></div>
+          <h2>Pinterest Video Downloader</h2>
+          <p class="desc">Tempel link video Pinterest (pin.it / pinterest.com) untuk ambil video kualitas HD tanpa watermark.</p>
+          <div class="form-group">
+            <input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" />
+          </div>
+          <button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button>
+          <div id="pinError" class="error-box"></div>
+
+          <div id="pinResult">
+            <video id="pinVideo" controls playsinline></video>
+            <a id="pinDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-pinterest-hd.mp4" target="_blank" rel="noopener noreferrer">
+              Download Video HD (.MP4)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 3: PENGEMBANGAN -->
+      <section id="page-dev" class="page">
+        <div class="card">
+          <h2>Area Pengembangan</h2>
+          <p class="desc">Fitur lanjutan PGL COMUNITY CREATOR yang sedang dirapikan tanpa mengganggu modul utama.</p>
+          <ul class="info-list">
+            <li class="info-item">
+              <strong>Audio Pack & Preset</strong>
+              Koleksi potongan audio dan referensi template komunitas.
+            </li>
+            <li class="info-item">
+              <strong>Sinkronisasi Akun</strong>
+              Rencana migrasi login & data ke Supabase agar tersimpan lintas perangkat.
+            </li>
+          </ul>
         </div>
       </section>
     </main>
 
     <nav>
-      <div class="nav-item active" onclick="showPage('pin', this)">1. Pinterest HD</div>
-      <div class="nav-item" onclick="showPage('tag', this)">2. ARIK AI</div>
-      <div class="nav-item" onclick="showPage('audio', this)">3. Audio 30–60s</div>
+      <div class="nav-item active" data-page="home" onclick="openPage('home')">Home</div>
+      <div class="nav-item" data-page="ai" onclick="openPage('ai')">AI</div>
+      <div class="nav-item" data-page="pin" onclick="openPage('pin')">downdpin</div>
+      <div class="nav-item" data-page="dev" onclick="openPage('dev')">Dev</div>
     </nav>
   </div>
 
@@ -552,6 +686,7 @@
         authScreen.style.display = 'none';
         appScreen.style.display = 'block';
         document.getElementById('activeUserLabel').textContent = session.name;
+        openPage('home');
       } else {
         authScreen.style.display = 'flex';
         appScreen.style.display = 'none';
@@ -559,12 +694,16 @@
     }
 
     // ================= NAVIGASI & TOAST =================
-    function showPage(id, el) {
+    function openPage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      el.classList.add('active');
-      if (id === 'tag') {
+      const target = document.getElementById('page-' + id);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.page === id);
+      });
+
+      if (id === 'ai') {
         const box = document.getElementById('chatBox');
         box.scrollTop = box.scrollHeight;
       }
@@ -577,7 +716,7 @@
       setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    // ================= HALAMAN 1: PINTEREST HD (TIDAK DIUBAH) =================
+    // ================= PINTEREST HD (TIDAK DIUBAH) =================
     function showPinError(msg) {
       const err = document.getElementById('pinError');
       err.textContent = msg;
@@ -627,7 +766,7 @@
       }
     }
 
-    // ================= HALAMAN 2: ARIK AI =================
+    // ================= ARIK AI =================
     let selectedAiTheme = 'Auto';
 
     function setAiTheme(theme, btn) {
@@ -764,65 +903,9 @@
       }
     }
 
-    // ================= HALAMAN 3: AUDIO NON-DOMESTIK =================
-    const audioCatalog = [
-      {
-        title: "Night Phonk Beat Cut",
-        genre: "JJ / Velocity",
-        duration: "0:32",
-        bpm: "130 BPM",
-        url: "./audio/night-phonk-32s.mp3"
-      },
-      {
-        title: "Midnight City Aesthetic (Slowed)",
-        genre: "AI / Travel Recap",
-        duration: "0:45",
-        bpm: "98 BPM",
-        url: "./audio/midnight-city-45s.mp3"
-      },
-      {
-        title: "Brazilian Funk Drop Cut",
-        genre: "JJ / Beat Sync",
-        duration: "0:38",
-        bpm: "138 BPM",
-        url: "./audio/brazil-funk-38s.mp3"
-      },
-      {
-        title: "Soft Dreamy Reverb Loop",
-        genre: "AI Portrait / Cinematic",
-        duration: "0:55",
-        bpm: "86 BPM",
-        url: "./audio/soft-dreamy-55s.mp3"
-      }
-    ];
-
-    function renderAudio() {
-      const audioListEl = document.getElementById('audioList');
-      audioListEl.innerHTML = '';
-      audioCatalog.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'audio-item';
-        div.innerHTML = `
-          <div class="audio-top">
-            <div>
-              <div class="audio-title">${item.title}</div>
-              <div class="audio-meta">${item.duration} • ${item.bpm}</div>
-            </div>
-            <span class="audio-tag">${item.genre}</span>
-          </div>
-          <audio controls preload="none" src="${item.url}"></audio>
-          <a class="btn btn-sm" style="display:inline-block; text-decoration:none;" href="${item.url}" download>
-            Download MP3 (${item.duration})
-          </a>
-        `;
-        audioListEl.appendChild(div);
-      });
-    }
-
     // Inisialisasi awal
-    checkSession();
     initChatWelcome();
-    renderAudio();
+    checkSession();
   </script>
 </body>
 </html>
