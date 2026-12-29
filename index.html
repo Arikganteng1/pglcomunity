@@ -1130,6 +1130,7 @@
     }
 
     function handleLogout() {
+      stopAiSpeech();
       localStorage.removeItem(SESSION_KEY);
       document.getElementById('loginForm').reset();
       setAuthMsg('Kamu sudah logout.', 'ok');
@@ -1270,6 +1271,8 @@
 
     // ================= NAVIGASI & TOAST =================
     function openPage(id) {
+      if (id !== 'ai') stopAiSpeech();
+
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('page-' + id);
       if (target) target.classList.add('active');
@@ -1587,6 +1590,49 @@
       showToast(aiVibe === 'tongkrongan' ? 'Mode anak tongkrongan aktif' : 'Mode AI normal aktif');
     }
 
+    function cleanSpeechText(rawText) {
+      return String(rawText || '')
+        .replace(/```[\s\S]*?```/g, ' kode ')
+        .replace(/[#*_`>-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stopAiSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function pickIndonesianVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => /id[-_]/i.test(v.lang)) ||
+        voices.find(v => /indonesian/i.test(v.name)) ||
+        null
+      );
+    }
+
+    function speakAiText(rawText) {
+      if (!('speechSynthesis' in window)) return;
+      const text = cleanSpeechText(rawText);
+      if (!text) return;
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = pickIndonesianVoice();
+      if (voice) utter.voice = voice;
+      utter.lang = voice?.lang || 'id-ID';
+      utter.rate = 1.03;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => pickIndonesianVoice();
+    }
+
     function escapeHtml(text) {
       return text
         .replace(/&/g, '&amp;')
@@ -1657,6 +1703,7 @@
     }
 
     function clearChat() {
+      stopAiSpeech();
       document.getElementById('chatBox').innerHTML = '';
       initChatWelcome();
     }
@@ -1693,6 +1740,7 @@
         }
 
         appendChatMessage('ai', data.reply);
+        speakAiText(data.reply);
       } catch (error) {
         err.textContent = error.message;
         err.style.display = 'block';
