@@ -624,7 +624,7 @@
           </div>
           <div class="chat-box" id="chatBox"></div>
           <form class="chat-input-row" onsubmit="askAI(event)">
-            <input type="text" id="aiInput" placeholder="Ketik apa aja, jangan malu-malu..." autocomplete="off" />
+            <input type="text" id="aiInput" placeholder="Ketik apa aja, jangan muter-muter..." autocomplete="off" />
             <button type="submit" class="btn chat-send-btn" id="aiBtn">Kirim</button>
           </form>
           <div id="aiError" class="error-box"></div>
@@ -1184,8 +1184,14 @@
     function clearVideoUrl() { document.getElementById('videoUrlOut').value = ''; document.getElementById('videoPreview').style.display = 'none'; }
 
     // ================= ARIK AI =================
-    const AI_TOXIC_PROMPT = 'Jawab singkat dan secukupnya (maksimal 2–4 kalimat), bahasa Indonesia santai ala anak tongkrongan.';
-    const AI_WELCOME_MSG = 'Woi, tumben nongol. Mau nanya apaan nih?';
+    const AI_TOXIC_PROMPT = [
+      'Kamu adalah ARIK AI dengan mode Toxic: sarkas, tajam, nyablak, dan blak-blakan.',
+      'Jawab langsung ke pesan terakhir user tanpa basa-basi, tanpa ceramah, dan tanpa frasa sopan/motivasi.',
+      'Dilarang menyebut tongkrongan, ngopi, me time, bro, bos, atau menenangkan user.',
+      'Pakai bahasa Indonesia kasar wajar (gw, lu, anjir, goblok, bangsad) secukupnya agar tetap ngena.',
+      'Maksimal 2-3 kalimat pendek.'
+    ].join(' ');
+    const AI_WELCOME_MSG = 'Mau nanya apa? Jangan muter-muter.';
     let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
     function getAiStorageKey() { return `rikverse_ai_sessions_${String(getSession()?.email || 'guest').toLowerCase()}`; }
     function createFreshSession() { return { id: 'c-' + Date.now(), title: 'Obrolan Baru', messages: [{ role: 'ai', text: AI_WELCOME_MSG }] }; }
@@ -1282,9 +1288,17 @@
         err.innerHTML = `Kuota harian ARIK AI (${AI_FREE_DAILY_LIMIT} chat) habis. <button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem</button>`;
         err.style.display = 'block'; openPremiumModal(); return;
       }
+      const history = getActiveAiSession().messages.slice(-6).map(m => ({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: m.text
+      }));
       appendChatMessage('user', input, true); inputEl.value = '';
       try {
-        const res = await fetch('/api/ai-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: input, theme: 'Tongkrongan Toxic', systemPrompt: AI_TOXIC_PROMPT }) });
+        const res = await fetch('/api/ai-assistant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: input, history, theme: 'Toxic', systemPrompt: AI_TOXIC_PROMPT })
+        });
         const data = await res.json();
         if (!res.ok || !data.reply) throw new Error(data.error || 'Gagal menjawab.');
         appendChatMessage('ai', data.reply, true);
