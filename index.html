@@ -1592,10 +1592,31 @@
 
     function cleanSpeechText(rawText) {
       return String(rawText || '')
-        .replace(/```[\s\S]*?```/g, ' kode ')
-        .replace(/[#*_`>-]/g, ' ')
+        .replace(/```[\s\S]*?```/g, ' potongan kode ')
+        .replace(/https?:\/\/\S+/g, ' tautan ')
+        .replace(/[*#_`~>-]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    function splitSpeechChunks(text) {
+      const sentences = text
+        .split(/(?<=[.!?…])\s+|,\s+(?=.{18,})/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const chunks = [];
+      let current = '';
+      for (const s of sentences) {
+        if ((current + ' ' + s).trim().length > 180 && current) {
+          chunks.push(current.trim());
+          current = s;
+        } else {
+          current = current ? `${current} ${s}` : s;
+        }
+      }
+      if (current.trim()) chunks.push(current.trim());
+      return chunks;
     }
 
     function stopAiSpeech() {
@@ -1607,26 +1628,41 @@
     function pickIndonesianVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      return (
-        voices.find(v => /id[-_]/i.test(v.lang)) ||
-        voices.find(v => /indonesian/i.test(v.name)) ||
-        null
-      );
+      const idVoices = voices.filter(v => /id[-_]/i.test(v.lang) || /indonesian/i.test(v.name));
+      const pool = idVoices.length ? idVoices : voices;
+
+      return pool
+        .map(v => {
+          let score = 0;
+          if (/id[-_]/i.test(v.lang)) score += 30;
+          if (/google|natural|neural|premium|enhanced|online/i.test(v.name)) score += 20;
+          if (!v.localService) score += 10;
+          return { v, score };
+        })
+        .sort((a, b) => b.score - a.score)[0]?.v || null;
     }
 
     function speakAiText(rawText) {
       if (!('speechSynthesis' in window)) return;
-      const text = cleanSpeechText(rawText);
-      if (!text) return;
+      const cleaned = cleanSpeechText(rawText);
+      if (!cleaned) return;
+
+      const chunks = splitSpeechChunks(cleaned);
+      const voice = pickIndonesianVoice();
 
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = pickIndonesianVoice();
-      if (voice) utter.voice = voice;
-      utter.lang = voice?.lang || 'id-ID';
-      utter.rate = 1.03;
-      utter.pitch = 1.0;
-      window.speechSynthesis.speak(utter);
+
+      chunks.forEach((part, idx) => {
+        const utter = new SpeechSynthesisUtterance(part);
+        if (voice) utter.voice = voice;
+        utter.lang = voice?.lang || 'id-ID';
+        utter.rate = 0.96;
+        utter.pitch = 1.04;
+        if (idx === chunks.length - 1) {
+          utter.onend = () => {};
+        }
+        window.speechSynthesis.speak(utter);
+      });
     }
 
     if ('speechSynthesis' in window) {
