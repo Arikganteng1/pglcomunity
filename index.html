@@ -137,6 +137,10 @@
     .ai-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 10px; flex-shrink: 0; }
     .ai-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .ai-top-left .copy-mini { white-space: nowrap; }
+    .ai-top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mode-pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; background: rgba(19, 23, 32, 0.92); color: #f8fafc; white-space: nowrap; }
+    .mode-pill.toxic { border-color: #f87171; color: #fecaca; background: rgba(239, 68, 68, 0.2); }
+    .mode-pill.alim { border-color: #6ee7b7; color: #a7f3d0; background: rgba(16, 185, 129, 0.18); }
     .hamburger-btn { width: 36px; height: 34px; border-radius: 9px; background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0; }
     .chat-box { flex: 1; min-height: 0; background: transparent; padding: 6px 2px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 10px; }
     .msg-row { display: flex; flex-direction: column; width: 100%; }
@@ -149,21 +153,13 @@
     .msg-img { max-width: 240px; max-height: 240px; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 6px; object-fit: cover; }
     .copy-mini { background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #e2e8f0; font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
 
-    .ai-attach-preview {
-      display: none; align-items: center; gap: 10px;
-      background: rgba(19, 23, 32, 0.92); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; flex-shrink: 0;
-    }
+    .ai-attach-preview { display: none; align-items: center; gap: 10px; background: rgba(19, 23, 32, 0.92); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; flex-shrink: 0; }
     .ai-attach-preview.show { display: flex; }
     .ai-attach-preview img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-soft); }
     .ai-attach-meta { flex: 1; font-size: 12px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .chat-input-row { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-    .ai-plus-btn {
-      width: 44px; height: 44px; border-radius: 99px;
-      background: rgba(19, 23, 32, 0.95); border: 1.5px solid var(--border);
-      color: #fff; font-size: 22px; line-height: 1; cursor: pointer; flex-shrink: 0;
-    }
+    .ai-plus-btn { width: 44px; height: 44px; border-radius: 99px; background: rgba(19, 23, 32, 0.95); border: 1.5px solid var(--border); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; flex-shrink: 0; }
     .chat-input-row input[type="text"] { flex: 1; margin: 0; border-radius: 99px; padding: 13px 18px; background: rgba(13, 16, 23, 0.92); }
     .chat-send-btn { width: auto; padding: 13px 20px; border-radius: 99px; white-space: nowrap; }
 
@@ -178,8 +174,16 @@
     .history-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; }
     .history-del { background: transparent; border: none; color: #fca5a5; font-size: 13px; cursor: pointer; padding: 0 4px; }
 
-    #premiumModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75); align-items: center; justify-content: center; padding: 16px; }
-    #premiumModal.open { display: flex; }
+    /* ================= MODALS ================= */
+    #premiumModal, #aiModeModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; padding: 16px; }
+    #premiumModal.open, #aiModeModal.open { display: flex; }
+    .mode-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .mode-card-btn { background: #0d1017; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 12px; color: var(--text); text-align: left; cursor: pointer; transition: 0.15s; }
+    .mode-card-btn:hover { border-color: #fff; transform: translateY(-1px); }
+    .mode-card-btn strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .mode-card-btn span { display: block; font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .mode-card-btn.alim strong { color: #6ee7b7; }
+    .mode-card-btn.toxic strong { color: #fca5a5; }
 
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; height: 62px; background: #10141c; border-top: 1.5px solid var(--border); display: flex; justify-content: space-around; align-items: center; padding: 6px 4px; }
     .nav-item { flex: 1; text-align: center; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; padding: 8px 2px; border-radius: 8px; }
@@ -230,7 +234,7 @@
         <div class="menu-pager-wrap">
           <div class="menu-track" id="menuTrack" onscroll="syncMenuDots()">
             <div class="menu-page">
-              <button type="button" class="menu-tile" onclick="openPage('ai')"><div class="menu-icon">✦</div><div class="menu-label">AI</div></button>
+              <button type="button" class="menu-tile" onclick="openAiModeModal()"><div class="menu-icon">✦</div><div class="menu-label">AI</div></button>
               <button type="button" class="menu-tile" onclick="openPage('pin')"><div class="menu-icon">↓</div><div class="menu-label">downdpin</div></button>
               <button type="button" class="menu-tile" onclick="openPage('photo')"><div class="menu-icon">🖼</div><div class="menu-label">photo to url</div></button>
               <button type="button" class="menu-tile" onclick="openPage('video')"><div class="menu-icon">🎬</div><div class="menu-label">video to url</div></button>
@@ -302,7 +306,10 @@
               <button type="button" class="copy-mini" onclick="backFromAi()">← Kembali</button>
               <h2 style="margin:0;font-size:16px;">ARIK AI</h2>
             </div>
-            <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
+            <div class="ai-top-actions">
+              <button type="button" class="mode-pill toxic" id="aiModeBadge" onclick="openAiModeModal()">Mode: Toxic</button>
+              <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
+            </div>
           </div>
           <div class="chat-box" id="chatBox"></div>
 
@@ -314,8 +321,8 @@
 
           <input type="file" id="aiPhotoInput" accept="image/*" style="display:none;" onchange="handleAiPhotoSelect(event)" />
           <form class="chat-input-row" onsubmit="askAI(event)">
-            <button type="button" class="ai-plus-btn" onclick="document.getElementById('aiPhotoInput').click()" title="Kirim foto untuk di-roasting">+</button>
-            <input type="text" id="aiInput" placeholder="Ketik pesan atau kirim foto buat di-roasting..." autocomplete="off" />
+            <button type="button" class="ai-plus-btn" onclick="document.getElementById('aiPhotoInput').click()" title="Kirim foto">+</button>
+            <input type="text" id="aiInput" placeholder="Ketik pesan atau kirim foto..." autocomplete="off" />
             <button type="submit" class="btn chat-send-btn" id="aiBtn">Kirim</button>
           </form>
           <div id="aiError" class="error-box"></div>
@@ -385,7 +392,7 @@
 
     <nav>
       <div class="nav-item active" data-page="home" onclick="openPage('home')">Home</div>
-      <div class="nav-item" data-page="ai" onclick="openPage('ai')">AI</div>
+      <div class="nav-item" data-page="ai" onclick="openAiModeModal()">AI</div>
       <div class="nav-item" data-page="pin" onclick="openPage('pin')">downdpin</div>
       <div class="nav-item" data-page="photo" onclick="openPage('photo')">Photo URL</div>
       <div class="nav-item" data-page="video" onclick="openPage('video')">Video URL</div>
@@ -393,6 +400,28 @@
     </nav>
   </div>
 
+  <!-- MODAL PERINGATAN MODE AI -->
+  <div id="aiModeModal">
+    <div class="card" style="width:100%;max-width:420px;margin:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">Peringatan Mode ARIK AI</h3>
+        <button type="button" class="copy-mini" onclick="closeAiModeModal()">✕</button>
+      </div>
+      <p class="desc">Pilih gaya respon sebelum masuk ke chat. Mode Toxic bisa sarkas, kasar, dan nge-roasting foto secara blak-blakan.</p>
+      <div class="mode-choice-grid">
+        <button type="button" class="mode-card-btn alim" onclick="selectAiMode('alim')">
+          <strong>Mode Alim</strong>
+          <span>Sopan, tenang, membantu, tanpa kata kasar atau roasting.</span>
+        </button>
+        <button type="button" class="mode-card-btn toxic" onclick="selectAiMode('toxic')">
+          <strong>Mode Toxic</strong>
+          <span>Sarkas, keras, nyablak, bisa roasting foto &amp; kode panjang.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UPGRADE PREM -->
   <div id="premiumModal">
     <div class="card" style="width:100%;max-width:410px;margin:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -534,7 +563,7 @@
       if (!found) return setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
       const s = { name: found.name, email: found.email }; localStorage.setItem(SESSION_KEY, JSON.stringify(s)); recordDeviceLogin(s); checkSession();
     }
-    function handleLogout() { stopAiSpeech(); closeAiDrawer(); closePremiumModal(); clearAiAttachment(); localStorage.removeItem(SESSION_KEY); checkSession(); }
+    function handleLogout() { stopAiSpeech(); closeAiDrawer(); closeAiModeModal(); closePremiumModal(); clearAiAttachment(); localStorage.removeItem(SESSION_KEY); checkSession(); }
     function renderProfileUI(s) {
       if (!s) return;
       const isDev = isDeveloperSession(s), premRec = getPremRecord(s.email), premActive = isPremActive(s.email);
@@ -558,7 +587,7 @@
       try { await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, { method: 'PATCH', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ logo_url: logoUrl, brand_mark: brandMark }) }); } catch {}
       applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl }); showToast('Media & tema tersimpan!');
     }
-    function checkSession() { const s = getSession(); document.getElementById('authScreen').style.display = s ? 'none' : 'flex'; document.getElementById('appScreen').style.display = s ? 'block' : 'none'; if (s) { document.getElementById('activeUserLabel').textContent = s.name; renderProfileUI(s); loadAiSessionsForCurrentUser(); recordDeviceLogin(s); openPage('home'); loadSiteConfig(); } else { document.body.classList.remove('ai-fullscreen'); } }
+    function checkSession() { const s = getSession(); document.getElementById('authScreen').style.display = s ? 'none' : 'flex'; document.getElementById('appScreen').style.display = s ? 'block' : 'none'; if (s) { document.getElementById('activeUserLabel').textContent = s.name; renderProfileUI(s); loadAiModeForCurrentUser(); loadAiSessionsForCurrentUser(); recordDeviceLogin(s); openPage('home'); loadSiteConfig(); } else { document.body.classList.remove('ai-fullscreen'); } }
     function openPage(id) { if (id === 'faceswap' && FACE_SWAP_LOCKED) { showToast('AI Face Swap dalam pengembangan'); return; } if (id !== 'ai') { stopAiSpeech(); closeAiDrawer(); } document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById('page-' + id)?.classList.add('active'); document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id)); document.body.classList.toggle('ai-fullscreen', id === 'ai'); if (id === 'ai') renderAiChatFromActiveSession(); if (id === 'profile') renderProfileUI(getSession()); }
     function backFromAi() { stopAiSpeech(); closeAiDrawer(); openPage('home'); }
     let toastTimer = null; function showToast(msg, ms = 2600) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms); }
@@ -580,26 +609,70 @@
     function copyVideoUrl() { navigator.clipboard.writeText(document.getElementById('videoUrlOut').value).then(() => showToast('Disalin!')); }
     function clearVideoUrl() { document.getElementById('videoUrlOut').value = ''; document.getElementById('videoPreview').style.display = 'none'; }
 
-    // ================= ARIK AI + FOTO ROAST + KODE PANJANG =================
+    // ================= ARIK AI (MODE ALIM & MODE TOXIC) =================
     const AI_TOXIC_PROMPT = [
       'Kamu adalah ARIK AI dengan mode Toxic: sarkas, tajam, nyablak, dan blak-blakan.',
-      'Jika user mengirim foto, roasting langsung detail visualnya (ekspresi, outfit, pose, cahaya) tanpa basa-basi dan tanpa ceramah.',
+      'Jika user mengirim foto, roasting langsung detail visualnya (wajah, ekspresi, outfit, pose, latar, pencahayaan) tanpa basa-basi dan tanpa ceramah.',
       'Jawab langsung ke pesan terakhir user dan tetap nyambung ke riwayat chat.',
-      'Dilarang menyebut tongkrongan, ngopi, me time, bro, bos, atau menenangkan user.',
       'Pakai bahasa Indonesia kasar wajar (gw, lu, anjir, goblok, bangsad) secukupnya.'
     ].join(' ');
-    const AI_WELCOME_MSG = 'Mau nanya apa? Atau mau kirim muka lu buat di-roasting?';
+
+    const AI_ALIM_PROMPT = [
+      'Kamu adalah ARIK AI dengan mode Alim: sopan, tenang, ramah, dan membantu.',
+      'Gunakan bahasa Indonesia yang baik, hangat, dan tidak menghakimi. Jika ada foto, beri komentar yang sopan dan positif.',
+      'Tetap jawab langsung ke pertanyaan user dan nyambung ke riwayat chat.'
+    ].join(' ');
+
+    const AI_WELCOME_TOXIC = 'Mau nanya apa? Atau mau kirim muka lu buat di-roasting?';
+    const AI_WELCOME_ALIM = 'Assalamu alaikum / halo, ada yang bisa saya bantu hari ini?';
+
+    let currentAiMode = 'toxic';
     let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
-    let pendingAiImage = null; // { name, mimeType, base64, dataUrl }
+    let pendingAiImage = null;
+
+    function getAiModeStorageKey() { return `rikverse_ai_mode_${String(getSession()?.email || 'guest').toLowerCase()}`; }
+    function getActiveWelcomeMsg() { return currentAiMode === 'alim' ? AI_WELCOME_ALIM : AI_WELCOME_TOXIC; }
+    function getActiveSystemPrompt() { return currentAiMode === 'alim' ? AI_ALIM_PROMPT : AI_TOXIC_PROMPT; }
+
+    function syncAiModeBadge() {
+      const badge = document.getElementById('aiModeBadge');
+      if (!badge) return;
+      if (currentAiMode === 'alim') {
+        badge.textContent = 'Mode: Alim';
+        badge.className = 'mode-pill alim';
+      } else {
+        badge.textContent = 'Mode: Toxic';
+        badge.className = 'mode-pill toxic';
+      }
+    }
+
+    function loadAiModeForCurrentUser() {
+      const saved = localStorage.getItem(getAiModeStorageKey());
+      currentAiMode = saved === 'alim' ? 'alim' : 'toxic';
+      syncAiModeBadge();
+    }
+
+    function openAiModeModal() {
+      document.getElementById('aiModeModal')?.classList.add('open');
+    }
+
+    function closeAiModeModal() {
+      document.getElementById('aiModeModal')?.classList.remove('open');
+    }
+
+    function selectAiMode(mode) {
+      currentAiMode = mode === 'alim' ? 'alim' : 'toxic';
+      try { localStorage.setItem(getAiModeStorageKey(), currentAiMode); } catch {}
+      syncAiModeBadge();
+      closeAiModeModal();
+      openPage('ai');
+      showToast(currentAiMode === 'alim' ? 'Mode Alim aktif' : 'Mode Toxic aktif');
+    }
 
     function handleAiPhotoSelect(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 4 * 1024 * 1024) {
-        showToast('Ukuran foto maks 4MB.');
-        e.target.value = '';
-        return;
-      }
+      if (file.size > 4 * 1024 * 1024) { showToast('Ukuran foto maks 4MB.'); e.target.value = ''; return; }
       const reader = new FileReader();
       reader.onload = () => {
         const dataUrl = String(reader.result || '');
@@ -612,15 +685,9 @@
       reader.readAsDataURL(file);
     }
 
-    function clearAiAttachment() {
-      pendingAiImage = null;
-      const inp = document.getElementById('aiPhotoInput');
-      if (inp) inp.value = '';
-      document.getElementById('aiAttachPreview')?.classList.remove('show');
-    }
-
+    function clearAiAttachment() { pendingAiImage = null; const inp = document.getElementById('aiPhotoInput'); if (inp) inp.value = ''; document.getElementById('aiAttachPreview')?.classList.remove('show'); }
     function getAiStorageKey() { return `rikverse_ai_sessions_${String(getSession()?.email || 'guest').toLowerCase()}`; }
-    function createFreshSession() { return { id: 'c-' + Date.now(), title: 'Obrolan Baru', messages: [{ role: 'ai', text: AI_WELCOME_MSG }] }; }
+    function createFreshSession() { return { id: 'c-' + Date.now(), title: 'Obrolan Baru', messages: [{ role: 'ai', text: getActiveWelcomeMsg() }] }; }
     function persistAiSessions() { try { localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions)); } catch {} }
     function loadAiSessionsForCurrentUser() { try { const p = JSON.parse(localStorage.getItem(getAiStorageKey()) || '[]'); aiSessions = p.length ? p : [createFreshSession()]; } catch { aiSessions = [createFreshSession()]; } activeAiSessionId = aiSessions[0].id; renderAiHistoryList(); renderAiChatFromActiveSession(); }
     function getActiveAiSession() { return aiSessions.find(s => s.id === activeAiSessionId) || aiSessions[0]; }
@@ -636,7 +703,6 @@
     async function speakAiReply(text) {
       stopAiSpeech();
       const token = aiSpeechToken;
-      // Potong bagian blok kode panjang agar TTS tidak membacakan kode mentah terlalu lama
       const withoutCode = String(text || '').replace(/```[\s\S]*?```/g, ' kode panjang terlampir ');
       const cleanText = withoutCode.trim().slice(0, 900);
       if (!cleanText) return;
@@ -669,14 +735,15 @@
       if (shouldSave) {
         const s = getActiveAiSession();
         s.messages.push({ role, text: rawText, imageUrl: imageUrl || '' });
-        if (role === 'user' && s.title === 'Obrolan Baru') s.title = String(rawText || 'Roasting Foto').slice(0, 32);
+        if (role === 'user' && s.title === 'Obrolan Baru') s.title = String(rawText || 'Foto').slice(0, 32);
         persistAiSessions(); renderAiHistoryList();
       }
     }
-    function clearChat() { stopAiSpeech(); clearAiAttachment(); const s = getActiveAiSession(); s.title = 'Obrolan Baru'; s.messages = [{ role: 'ai', text: AI_WELCOME_MSG }]; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
+    function clearChat() { stopAiSpeech(); clearAiAttachment(); const s = getActiveAiSession(); s.title = 'Obrolan Baru'; s.messages = [{ role: 'ai', text: getActiveWelcomeMsg() }]; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
 
     async function askAI(e) {
       e.preventDefault();
+      const btn = document.getElementById('aiBtn');
       const inputEl = document.getElementById('aiInput'), input = inputEl.value.trim(), err = document.getElementById('aiError');
       err.style.display = 'none';
       if (!input && !pendingAiImage) return;
@@ -688,7 +755,10 @@
       }
 
       const imgPayload = pendingAiImage ? { ...pendingAiImage } : null;
-      const finalPrompt = input || 'Roasting orang di foto ini sepedas mungkin, jangan pakai basa-basi.';
+      const defaultImgPrompt = currentAiMode === 'alim'
+        ? 'Berikan komentar yang sopan dan positif untuk foto ini.'
+        : 'Roasting foto ini sepedas mungkin, jangan pakai basa-basi.';
+      const finalPrompt = input || defaultImgPrompt;
       const isCodeReq = /kode|code|script|html|css|js|luau|lua|sql|api|json|fungsi|function|bug|error/i.test(finalPrompt);
 
       const history = getActiveAiSession().messages.slice(-8).map(m => ({
@@ -699,6 +769,7 @@
       appendChatMessage('user', input, true, imgPayload?.dataUrl || '');
       inputEl.value = '';
       clearAiAttachment();
+      if (btn) btn.disabled = true;
 
       try {
         const res = await fetch('/api/ai-assistant', {
@@ -707,9 +778,10 @@
           body: JSON.stringify({
             message: finalPrompt,
             history,
-            theme: 'Toxic',
+            mode: currentAiMode,
+            theme: currentAiMode === 'alim' ? 'Alim' : 'Toxic',
             allowLongCode: isCodeReq,
-            systemPrompt: AI_TOXIC_PROMPT,
+            systemPrompt: getActiveSystemPrompt(),
             imageBase64: imgPayload?.base64 || '',
             imageMimeType: imgPayload?.mimeType || ''
           })
@@ -722,7 +794,12 @@
           const next = incrementDailyUsage('rikverse_ai_usage', email);
           showToast(`Sisa kuota AI: ${Math.max(0, AI_FREE_DAILY_LIMIT - next.count)}/${AI_FREE_DAILY_LIMIT}`);
         }
-      } catch (ex) { err.textContent = ex.message; err.style.display = 'block'; }
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.style.display = 'block';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     applySiteConfigToUI(currentSiteConfig);
