@@ -19,7 +19,6 @@ export default async function handler(req, res) {
   let imageBase64 = String(body.imageBase64 || '').trim();
   let imageMimeType = String(body.imageMimeType || '').trim();
 
-  // Fallback jika klien mengirim format data URL di imageBase64 atau body.image
   const rawImage = imageBase64 || String(body.image || '').trim();
   if (rawImage.startsWith('data:')) {
     const match = rawImage.match(/^data:([^;]+);base64,(.+)$/);
@@ -93,7 +92,11 @@ export default async function handler(req, res) {
     parts: userParts
   });
 
-  const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const rawModel = String(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite')
+    .replace(/^models\//, '')
+    .trim();
+  const modelName =
+    rawModel === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : rawModel;
 
   try {
     const upstream = await fetch(
