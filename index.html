@@ -653,9 +653,17 @@
       if (!isSafeHttpUrl(templateUrl)) return showToast('Link template wajib diawali http:// atau https://');
       if (previewUrl && !isSafeHttpUrl(previewUrl)) return showToast('Link preview wajib diawali http:// atau https://');
 
+      const title = document.getElementById('tplTitleInput').value.trim();
       const rawSlots = Number(document.getElementById('tplSlotsInput').value);
+      const baseSlug = String(title || 'template')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 40) || 'template';
+
       const payload = {
-        title: document.getElementById('tplTitleInput').value.trim(),
+        title,
+        slug: `${baseSlug}-${Date.now().toString(36)}`,
         category: document.getElementById('tplCatInput').value || 'CapCut',
         preview_url: previewUrl,
         template_url: templateUrl,
