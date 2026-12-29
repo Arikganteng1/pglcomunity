@@ -1586,6 +1586,8 @@
 
     let aiVibe = 'tongkrongan';
     let currentAiAudio = null;
+    let currentAiAudioUrl = '';
+    let aiSpeechToken = 0;
 
     function toggleAiVibe() {
       aiVibe = aiVibe === 'tongkrongan' ? 'normal' : 'tongkrongan';
@@ -1624,13 +1626,25 @@
     }
 
     function stopAiSpeech() {
+      aiSpeechToken += 1;
+
       if (currentAiAudio) {
         try {
+          currentAiAudio.onended = null;
+          currentAiAudio.onerror = null;
           currentAiAudio.pause();
           currentAiAudio.src = '';
         } catch {}
         currentAiAudio = null;
       }
+
+      if (currentAiAudioUrl) {
+        try {
+          URL.revokeObjectURL(currentAiAudioUrl);
+        } catch {}
+        currentAiAudioUrl = '';
+      }
+
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -1653,14 +1667,18 @@
         .sort((a, b) => b.score - a.score)[0]?.v || null;
     }
 
-    function speakLocalChunks(rawText) {
+    function speakLocalChunks(rawText, token) {
       if (!('speechSynthesis' in window)) return;
+      if (token !== aiSpeechToken) return;
+
       const cleaned = cleanSpeechText(rawText);
       if (!cleaned) return;
 
       const chunks = splitSpeechChunks(cleaned);
       const voice = pickIndonesianVoice();
+
       window.speechSynthesis.cancel();
+      if (token !== aiSpeechToken) return;
 
       chunks.forEach(part => {
         const utter = new SpeechSynthesisUtterance(part);
@@ -1668,6 +1686,9 @@
         utter.lang = voice?.lang || 'id-ID';
         utter.rate = 0.96;
         utter.pitch = 1.04;
+        utter.onstart = () => {
+          if (token !== aiSpeechToken) window.speechSynthesis.cancel();
+        };
         window.speechSynthesis.speak(utter);
       });
     }
@@ -1677,6 +1698,7 @@
       if (!cleaned) return;
 
       stopAiSpeech();
+      const token = aiSpeechToken;
 
       try {
         const res = await fetch('/api/tts', {
@@ -1685,21 +1707,36 @@
           body: JSON.stringify({ text: cleaned })
         });
 
+        if (token !== aiSpeechToken) return;
+
         const contentType = res.headers.get('content-type') || '';
         if (res.ok && contentType.includes('audio/')) {
           const blob = await res.blob();
+          if (token !== aiSpeechToken) return;
+
           const url = URL.createObjectURL(blob);
           const audio = new Audio(url);
           currentAiAudio = audio;
+          currentAiAudioUrl = url;
+
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
 
           audio.onended = () => {
-            URL.revokeObjectURL(url);
-            if (currentAiAudio === audio) currentAiAudio = null;
+            if (currentAiAudio === audio) {
+              URL.revokeObjectURL(url);
+              currentAiAudio = null;
+              currentAiAudioUrl = '';
+            }
           };
           audio.onerror = () => {
-            URL.revokeObjectURL(url);
-            if (currentAiAudio === audio) currentAiAudio = null;
-            speakLocalChunks(rawText);
+            if (currentAiAudio === audio) {
+              URL.revokeObjectURL(url);
+              currentAiAudio = null;
+              currentAiAudioUrl = '';
+            }
+            speakLocalChunks(rawText, token);
           };
 
           await audio.play();
@@ -1707,14 +1744,18 @@
         }
 
         const data = await res.json().catch(() => ({}));
+        if (token !== aiSpeechToken) return;
         console.log('TTS fallback:', data);
-        showToast(data.reason || `TTS HTTP ${res.status}`, 4000);
+        if (!data.silent) {
+          showToast(data.reason || `TTS HTTP ${res.status}`, 4000);
+        }
       } catch (err) {
+        if (token !== aiSpeechToken) return;
         console.log('TTS error:', err);
         showToast(`TTS gagal: ${err.message}`, 4000);
       }
 
-      speakLocalChunks(rawText);
+      speakLocalChunks(rawText, token);
     }
 
     if ('speechSynthesis' in window) {
