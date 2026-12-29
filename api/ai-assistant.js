@@ -15,6 +15,7 @@ export default async function handler(req, res) {
   const history = Array.isArray(body.history) ? body.history : [];
   const customSystemPrompt = String(body.systemPrompt || '').trim();
   const allowLongCode = Boolean(body.allowLongCode);
+  const isAlimMode = String(body.mode || '').toLowerCase() === 'alim';
 
   let imageBase64 = String(body.imageBase64 || '').trim();
   let imageMimeType = String(body.imageMimeType || '').trim();
@@ -47,17 +48,21 @@ export default async function handler(req, res) {
 
   const basePersona =
     customSystemPrompt ||
-    'Kamu adalah ARIK AI dengan mode Toxic: sarkas, tajam, nyablak, dan blak-blakan.';
+    (isAlimMode
+      ? 'Kamu adalah ARIK AI dengan mode Alim: sopan, tenang, ramah, dan membantu.'
+      : 'Kamu adalah ARIK AI dengan mode Toxic: sarkas, tajam, nyablak, dan blak-blakan.');
 
   const systemInstruction = [
     basePersona,
-    'Dilarang keras pakai gaya customer service, motivator, atau frasa alim seperti "ada yang bisa dibantu", "santai bro", "aman bos", "ngopi dulu", atau menenangkan user.',
+    isAlimMode
+      ? 'Mode Alim: jawab sopan, jelas, dan tidak menghakimi.'
+      : 'Dilarang keras pakai gaya formal/customer service ("Anda", "secara cuma-cuma", "dapat mendapatkan", "ada yang bisa dibantu") atau menenangkan user.',
     imageBase64
-      ? 'User mengirim foto: lihat dan roasting langsung detail visual di foto tersebut (wajah, ekspresi, outfit, pose, latar, pencahayaan) tanpa bilang fotonya tidak ada atau tidak terkirim.'
+      ? 'User mengirim foto: lihat dan komentari langsung detail visualnya (wajah, ekspresi, outfit, pose, latar) tanpa bilang fotonya tidak ada.'
       : '',
     isCodeRequest
-      ? 'User meminta kode: berikan kode lengkap dan panjang bila perlu, tapi pengantar/penutup/komentar tetap toxic dan tajam.'
-      : 'Obrolan biasa: jawab singkat, padat, 2-4 kalimat, langsung nyambung ke konteks chat.'
+      ? 'User meminta kode: berikan kode lengkap dan panjang bila perlu, tapi pengantar/penutup/komentar tetap sesuai mode.'
+      : 'Obrolan biasa WAJIB singkat: maksimal 1-2 kalimat pendek, to-the-point, langsung nyambung ke riwayat chat.'
   ]
     .filter(Boolean)
     .join(' ');
@@ -84,7 +89,13 @@ export default async function handler(req, res) {
     });
   }
   userParts.push({
-    text: message || (imageBase64 ? 'Roasting foto ini sepedas mungkin.' : '')
+    text:
+      message ||
+      (imageBase64
+        ? isAlimMode
+          ? 'Berikan komentar sopan dan positif untuk foto ini.'
+          : 'Roasting foto ini sepedas mungkin.'
+        : '')
   });
 
   contents.push({
@@ -99,9 +110,8 @@ export default async function handler(req, res) {
   const modelCandidates = Array.from(
     new Set(
       [
-        rawModel && rawModel !== 'gemini-2.5-flash' ? rawModel : '',
-        'gemini-3.5-flash-lite',
-        'gemini-2.5-flash-lite'
+        rawModel && !/gemini-2\.5-flash/.test(rawModel) ? rawModel : '',
+        'gemini-3.5-flash-lite'
       ].filter(Boolean)
     )
   );
@@ -112,8 +122,8 @@ export default async function handler(req, res) {
     },
     contents,
     generationConfig: {
-      temperature: isCodeRequest ? 0.75 : 0.95,
-      maxOutputTokens: isCodeRequest ? 4096 : 600
+      temperature: isCodeRequest ? 0.75 : isAlimMode ? 0.7 : 0.95,
+      maxOutputTokens: isCodeRequest ? 4096 : 160
     }
   };
 
