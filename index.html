@@ -264,9 +264,11 @@
     .btn-sm { padding: 8px 12px; font-size: 12px; width: auto; }
 
     #pinResult,
-    #ttResult { display: none; margin-top: 16px; }
+    #ttResult,
+    #igResult { display: none; margin-top: 16px; }
     #pinResult video,
-    #ttResult video {
+    #ttResult video,
+    #igResult video {
       width: 100%; border-radius: 10px; border: 1.5px solid var(--border);
       margin-bottom: 12px; max-height: 440px; background: #000;
     }
@@ -618,6 +620,17 @@
             </div>
             <div class="menu-label">tiktok no wm</div>
           </button>
+
+          <button type="button" class="menu-tile" onclick="openPage('ig')">
+            <div class="menu-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1"/>
+              </svg>
+            </div>
+            <div class="menu-label">ig no wm</div>
+          </button>
         </div>
 
         <div class="card">
@@ -625,7 +638,7 @@
           <ul class="info-list">
             <li class="info-item">
               <strong>Status Tools</strong>
-              ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, Photo to URL, dan Video to URL sudah aktif.
+              ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, IG No WM, Photo to URL, dan Video to URL sudah aktif.
             </li>
             <li class="info-item">
               <strong>Penyimpanan URL</strong>
@@ -699,6 +712,20 @@
               Download Video (.MP4)
             </a>
           </div>
+        </div>
+      </section>
+
+      <!-- MENU 3B: INSTAGRAM NO WATERMARK -->
+      <section id="page-ig" class="page">
+        <div class="card">
+          <h2>Instagram Downloader (No WM)</h2>
+          <p class="desc">Tempel link Reels atau postingan publik Instagram untuk mengambil video/foto.</p>
+          <div class="form-group">
+            <input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" />
+          </div>
+          <button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button>
+          <div id="igError" class="error-box"></div>
+          <div id="igResult"></div>
         </div>
       </section>
 
@@ -827,7 +854,7 @@
       brand_mark: 'PGL COMUNITY CREATOR',
       logo_url: '',
       info_status_title: 'Status Tools',
-      info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, Photo to URL, dan Video to URL sudah aktif.',
+      info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, IG No WM, Photo to URL, dan Video to URL sudah aktif.',
       info_storage_title: 'Penyimpanan URL',
       info_storage_body: 'Photo & Video to URL langsung diupload ke Supabase Storage (bucket video).',
       wa_label: 'Buka WhatsApp Channel PGL',
@@ -1366,6 +1393,68 @@
         showTtError(e.message || 'Terjadi kesalahan saat memproses link TikTok.');
       } finally {
         btn.textContent = 'Ambil Video No WM';
+        btn.disabled = false;
+      }
+    }
+
+    // ================= INSTAGRAM NO WATERMARK =================
+    function showIgError(msg) {
+      const err = document.getElementById('igError');
+      err.textContent = msg;
+      err.style.display = 'block';
+    }
+
+    async function downloadInstagram() {
+      const url = document.getElementById('igUrl').value.trim();
+      const btn = document.getElementById('igBtn');
+      const err = document.getElementById('igError');
+      const box = document.getElementById('igResult');
+
+      err.style.display = 'none';
+      box.style.display = 'none';
+      box.innerHTML = '';
+
+      if (!url) return showIgError('Masukkan link Instagram terlebih dahulu.');
+
+      btn.textContent = 'Memproses...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`/api/instagram?url=${encodeURIComponent(url)}`);
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`Respons server bukan JSON (HTTP ${res.status}): ${rawText.slice(0, 120)}`);
+        }
+
+        const list = Array.isArray(data?.media) ? data.media : [];
+        if (!res.ok || list.length === 0) {
+          throw new Error(data?.error || `Gagal mengambil media IG (HTTP ${res.status}).`);
+        }
+
+        box.innerHTML = list.map((item, i) => {
+          if (item.type === 'video') {
+            return `
+              <div style="margin-bottom:12px;">
+                <video src="${item.url}" controls playsinline></video>
+                <a class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" href="${item.url}" target="_blank" rel="noopener noreferrer" download="pgl-ig-${i + 1}.mp4">Download Video #${i + 1}</a>
+              </div>
+            `;
+          }
+          return `
+            <div style="margin-bottom:12px;">
+              <img src="${item.url}" alt="Media IG" style="width:100%;border-radius:10px;border:1.5px solid var(--border);margin-bottom:8px;" />
+              <a class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" href="${item.url}" target="_blank" rel="noopener noreferrer" download="pgl-ig-${i + 1}.jpg">Download Foto #${i + 1}</a>
+            </div>
+          `;
+        }).join('');
+        box.style.display = 'block';
+      } catch (e) {
+        showIgError(e.message || 'Terjadi kesalahan saat memproses link Instagram.');
+      } finally {
+        btn.textContent = 'Ambil Media';
         btn.disabled = false;
       }
     }
