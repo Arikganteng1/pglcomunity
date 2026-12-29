@@ -169,36 +169,6 @@
     .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 
     /* ================= HOME DASHBOARD ================= */
-    .hero-logo {
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .hero-mark {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      min-height: 220px;
-      max-height: 420px;
-      background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
-      color: #93c5fd;
-      font-weight: 900;
-      font-size: 28px;
-      letter-spacing: 1px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .hero-mark img,
-    .hero-mark video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -231,6 +201,41 @@
       color: #e2e8f0;
     }
     .menu-label { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; }
+
+    .hero-logo {
+      background: #0d1017;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+    .hero-mark {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 170px;
+      max-height: 360px;
+      background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
+      color: #93c5fd;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-mark img,
+    .hero-mark video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-card {
+      margin-top: 12px;
+    }
 
     .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #cbd5e1; }
     .info-item {
@@ -730,12 +735,8 @@
     </header>
 
     <main>
-      <!-- HALAMAN AWAL: DASHBOARD MENU -->
+      <!-- HALAMAN AWAL: MENU DI ATAS, LOGO DI BAWAH, PROMOSI PALING BAWAH -->
       <section id="page-home" class="page active">
-        <div class="hero-logo">
-          <div class="hero-mark" id="heroLogoBox">PGL COMUNITY CREATOR</div>
-        </div>
-
         <div class="menu-grid">
           <button type="button" class="menu-tile" onclick="openPage('ai')">
             <div class="menu-icon">
@@ -798,7 +799,13 @@
           </button>
         </div>
 
-        <div class="card">
+        <!-- Logo / media hero tepat di bawah grid menu (video to url) -->
+        <div class="hero-logo">
+          <div class="hero-mark" id="heroLogoBox">PGL COMUNITY CREATOR</div>
+        </div>
+
+        <!-- Kartu Promosi Prem digeser agak ke bawah -->
+        <div class="card promo-card">
           <h2>Promosi Prem &amp; Keuntungannya</h2>
           <ul class="info-list">
             <li class="info-item">
