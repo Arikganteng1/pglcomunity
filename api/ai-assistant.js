@@ -38,10 +38,11 @@ export default async function handler(req, res) {
       ? defaultTongkronganPrompt
       : defaultNormalPrompt);
 
+  // Urutan model: utamakan gemini-3.8-flash, lalu fallback ke 2.5 series
   const models = [
+    'gemini-3.8-flash',
     'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-2.0-flash'
+    'gemini-2.5-flash-lite'
   ];
 
   const isTongkrongan = theme.toLowerCase().includes('tongkrongan');
