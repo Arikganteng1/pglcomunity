@@ -201,6 +201,7 @@
       transition: 0.15s;
     }
     .menu-tile:hover { border-color: #fff; transform: translateY(-1px); }
+    .menu-tile.locked { opacity: 0.78; }
     .menu-icon {
       width: 50px;
       height: 50px;
@@ -303,8 +304,7 @@
 
     #pinResult,
     #ttResult,
-    #igResult,
-    #swapResultBox { display: none; margin-top: 16px; }
+    #igResult { display: none; margin-top: 16px; }
     #pinResult video,
     #ttResult video,
     #igResult video {
@@ -323,22 +323,6 @@
       line-height: 1.45;
       word-break: break-word;
     }
-
-    /* ================= FACE SWAP UI ================= */
-    .swap-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 600px) { .swap-grid { grid-template-columns: 1fr; } }
-    .swap-opts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 600px) { .swap-opts { grid-template-columns: 1fr; } }
 
     /* ================= PROFIL & DEV PANEL ================= */
     .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -526,8 +510,13 @@
 
             <!-- Slide 2 (Geser ke kanan) -->
             <div class="menu-page">
-              <button type="button" class="menu-tile" onclick="openPage('faceswap')">
-                <div class="menu-icon">🎭</div>
+              <button type="button" class="menu-tile locked" onclick="blockFaceSwapEntry(event)" aria-disabled="true">
+                <div class="menu-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                </div>
                 <div class="menu-label">AI Face Swap</div>
               </button>
               <button type="button" class="menu-tile" onclick="showToast('Slot fitur 2 siap diisi')">
@@ -568,7 +557,7 @@
           <ul class="info-list">
             <li class="info-item">
               <strong>Paket Prem — Rp 10.000 / 2 Minggu</strong>
-              Akses ARIK AI &amp; AI Face Swap <strong>tanpa batas harian</strong>. Pembayaran via DANA <code>083165709757</code>.
+              Akses ARIK AI <strong>tanpa batas harian</strong> (member gratis dibatasi 10 chat/hari). Pembayaran via DANA <code>083165709757</code>.
             </li>
             <li class="info-item">
               <strong>Keuntungan User Prem</strong>
@@ -588,72 +577,14 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2: AI FACE SWAP -->
+      <!-- HALAMAN 2: AI FACE SWAP (TERKUNCI DALAM PENGEMBANGAN) -->
       <section id="page-faceswap" class="page">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <h2 style="margin:0;">AI Face Swap</h2>
             <button type="button" class="copy-mini" onclick="openPage('home')">← Kembali</button>
           </div>
-          <p class="desc">Upload <strong>Foto Target</strong> (muka yang mau diubah) dan <strong>Foto Referensi</strong> (wajah sumber), lalu proses lewat <code>/api/face-swap</code>.</p>
-
-          <div class="swap-grid">
-            <div>
-              <label class="upload-drop" for="swapTargetInput">
-                <strong>1. Foto Target</strong>
-                <span>Muka yang mau diubah</span>
-              </label>
-              <input type="file" id="swapTargetInput" accept="image/*" style="display:none;" onchange="handleSwapFile('target', event)" />
-              <img id="swapTargetPreview" class="photo-preview" alt="Preview target" />
-            </div>
-
-            <div>
-              <label class="upload-drop" for="swapSourceInput">
-                <strong>2. Foto Referensi</strong>
-                <span>Wajah sumber</span>
-              </label>
-              <input type="file" id="swapSourceInput" accept="image/*" style="display:none;" onchange="handleSwapFile('source', event)" />
-              <img id="swapSourcePreview" class="photo-preview" alt="Preview referensi" />
-            </div>
-          </div>
-
-          <div class="swap-opts">
-            <div class="form-group" style="margin:0;">
-              <label>Gaya Rambut</label>
-              <select id="swapHairMode">
-                <option value="keep">Pertahankan Target</option>
-                <option value="blend">Blend Natural</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label>Kualitas</label>
-              <select id="swapQuality">
-                <option value="hd">HD Super</option>
-                <option value="standard">Standar</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label>Mode</label>
-              <select id="swapMode">
-                <option value="natural">Natural Swap</option>
-                <option value="strict">Identitas Ketat</option>
-              </select>
-            </div>
-          </div>
-
-          <button type="button" class="btn" id="swapBtn" onclick="runFaceSwap()">Generate Face Swap</button>
-          <div id="swapError" class="error-box"></div>
-
-          <div id="swapResultBox">
-            <h3 style="margin-bottom:8px;">Hasil AI Face Swap</h3>
-            <img id="swapResultImg" class="photo-preview" style="display:block;" alt="Hasil Face Swap" />
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a id="swapDownloadBtn" class="btn" style="flex:1;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer" download="pgl-faceswap.png">
-                Download Hasil
-              </a>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="copySwapResultUrl()">Salin URL</button>
-            </div>
-          </div>
+          <p class="desc">Fitur AI Face Swap sedang dalam pengembangan.</p>
         </div>
       </section>
 
@@ -839,7 +770,7 @@
     const AI_THEME_LOCAL_KEY = 'pgl_ai_theme_url';
     const PREM_USERS_KEY = 'pgl_prem_users';
     const AI_FREE_DAILY_LIMIT = 10;
-    const SWAP_FREE_DAILY_LIMIT = 3;
+    const FACE_SWAP_LOCKED = true;
 
     let currentSiteConfig = {
       id: 'home',
@@ -849,6 +780,12 @@
       wa_label: 'Buka WhatsApp Channel PGL',
       wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H'
     };
+
+    function blockFaceSwapEntry(e) {
+      if (e) e.preventDefault();
+      showToast('AI Face Swap dalam pengembangan');
+      return false;
+    }
 
     function goMenuPage(index) {
       const track = document.getElementById('menuTrack');
@@ -1104,7 +1041,7 @@
       const expiryEl = document.getElementById('profilePremExpiry');
       if (isDev) { badge.textContent = 'Developer (Unlimited)'; badge.className = 'role-badge dev'; expiryEl.textContent = ''; }
       else if (premActive && premRec) { badge.textContent = 'User Prem'; badge.className = 'role-badge prem'; expiryEl.textContent = `Aktif: ${premRec.purchased_at} s/d ${premRec.expires_at}`; }
-      else { badge.textContent = 'Member Gratis'; badge.className = 'role-badge'; expiryEl.textContent = 'AI: 10/hari · Face Swap: 3/hari'; }
+      else { badge.textContent = 'Member Gratis'; badge.className = 'role-badge'; expiryEl.textContent = 'AI: 10/hari · Face Swap: dalam pengembangan'; }
       document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
       if (isDev) {
         const s = document.getElementById('devPremStartInput');
@@ -1153,6 +1090,10 @@
     }
 
     function openPage(id) {
+      if (id === 'faceswap' && FACE_SWAP_LOCKED) {
+        showToast('AI Face Swap dalam pengembangan');
+        return;
+      }
       if (id !== 'ai') { stopAiSpeech(); closeAiDrawer(); }
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + id)?.classList.add('active');
@@ -1179,89 +1120,6 @@
       });
       if (!res.ok) throw new Error(`Upload gagal (HTTP ${res.status})`);
       return `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/${path}`;
-    }
-
-    // ================= AI FACE SWAP =================
-    let swapTargetUrl = '';
-    let swapSourceUrl = '';
-    let swapResultUrl = '';
-
-    async function handleSwapFile(kind, e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const preview = document.getElementById(kind === 'target' ? 'swapTargetPreview' : 'swapSourcePreview');
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = 'block';
-      showToast(`Mengupload foto ${kind}...`);
-      try {
-        const url = await uploadToSupabaseMedia(file, 'faceswap');
-        if (kind === 'target') swapTargetUrl = url;
-        else swapSourceUrl = url;
-        showToast(`Foto ${kind} siap!`);
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    async function runFaceSwap() {
-      const err = document.getElementById('swapError');
-      const btn = document.getElementById('swapBtn');
-      const resBox = document.getElementById('swapResultBox');
-      err.style.display = 'none';
-      resBox.style.display = 'none';
-
-      if (!swapTargetUrl || !swapSourceUrl) {
-        err.textContent = 'Upload Foto Target dan Foto Referensi terlebih dahulu.';
-        err.style.display = 'block';
-        return;
-      }
-
-      const session = getSession();
-      const email = String(session?.email || 'guest').toLowerCase();
-      const unlimited = hasUnlimitedAccess(session);
-      if (!unlimited && getDailyUsage('pgl_swap_usage', email).count >= SWAP_FREE_DAILY_LIMIT) {
-        err.innerHTML = `Kuota harian AI Face Swap (${SWAP_FREE_DAILY_LIMIT}x) habis. <button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem</button>`;
-        err.style.display = 'block';
-        openPremiumModal();
-        return;
-      }
-
-      btn.disabled = true; btn.textContent = 'Memproses...';
-      try {
-        const res = await fetch('/api/face-swap', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            targetUrl: swapTargetUrl,
-            sourceUrl: swapSourceUrl,
-            hairMode: document.getElementById('swapHairMode').value,
-            quality: document.getElementById('swapQuality').value,
-            swapMode: document.getElementById('swapMode').value
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.resultUrl) throw new Error(data.error || 'Gagal memproses Face Swap.');
-
-        swapResultUrl = data.resultUrl;
-        document.getElementById('swapResultImg').src = swapResultUrl;
-        document.getElementById('swapDownloadBtn').href = swapResultUrl;
-        resBox.style.display = 'block';
-
-        if (!unlimited) {
-          const next = incrementDailyUsage('pgl_swap_usage', email);
-          showToast(`Sisa kuota Face Swap: ${Math.max(0, SWAP_FREE_DAILY_LIMIT - next.count)}/${SWAP_FREE_DAILY_LIMIT}`);
-        }
-      } catch (e) {
-        err.textContent = e.message;
-        err.style.display = 'block';
-      } finally {
-        btn.disabled = false; btn.textContent = 'Generate Face Swap';
-      }
-    }
-
-    function copySwapResultUrl() {
-      if (!swapResultUrl) return;
-      navigator.clipboard.writeText(swapResultUrl).then(() => showToast('URL hasil disalin!'));
     }
 
     // ================= DOWNLOADERS & UPLOADERS =================
@@ -1345,6 +1203,52 @@
       if (currentAiAudioUrl) { try { URL.revokeObjectURL(currentAiAudioUrl); } catch {} currentAiAudioUrl = ''; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
+    async function speakAiReply(text) {
+      stopAiSpeech();
+      const token = aiSpeechToken;
+      const cleanText = String(text || '').trim();
+      if (!cleanText) return;
+
+      try {
+        const res = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: cleanText })
+        });
+        if (token !== aiSpeechToken) return;
+
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('audio/')) {
+          const blob = await res.blob();
+          if (token !== aiSpeechToken) return;
+
+          const audioUrl = URL.createObjectURL(blob);
+          currentAiAudioUrl = audioUrl;
+          const audio = new Audio(audioUrl);
+          currentAiAudio = audio;
+
+          audio.onended = () => {
+            if (currentAiAudioUrl === audioUrl) {
+              URL.revokeObjectURL(audioUrl);
+              currentAiAudioUrl = '';
+            }
+            if (currentAiAudio === audio) currentAiAudio = null;
+          };
+
+          await audio.play();
+          return;
+        }
+      } catch {
+        // Fallback ke speechSynthesis lokal
+      }
+
+      if (token !== aiSpeechToken) return;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'id-ID';
+        window.speechSynthesis.speak(utter);
+      }
+    }
     function escapeHtml(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     function appendChatMessage(role, rawText, shouldSave = true) {
       const box = document.getElementById('chatBox');
@@ -1373,6 +1277,7 @@
         const data = await res.json();
         if (!res.ok || !data.reply) throw new Error(data.error || 'Gagal menjawab.');
         appendChatMessage('ai', data.reply, true);
+        speakAiReply(data.reply);
         if (!unlimited) {
           const next = incrementDailyUsage('pgl_ai_usage', email);
           showToast(`Sisa kuota AI: ${Math.max(0, AI_FREE_DAILY_LIMIT - next.count)}/${AI_FREE_DAILY_LIMIT}`);
