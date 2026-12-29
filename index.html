@@ -21,11 +21,11 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100dvh; }
 
-    /* ================= DEV-ONLY STRICT ISOLATION ================= */
-    .dev-only { display: none !important; }
-    body.is-dev .dev-only.show-dev { display: flex !important; }
-    section.dev-only.show-dev { display: block !important; }
-    section.dev-only.ai-full.show-dev { display: flex !important; }
+    /* ================= DEV-ONLY STRICT ISOLATION (NO !important COLLISION) ================= */
+    .dev-only { display: none; }
+    body.is-dev button.dev-only.show-dev { display: flex; }
+    body.is-dev section.dev-only.show-dev:not(.ai-full) { display: block; }
+    body.is-dev section.dev-only.ai-full.show-dev { display: flex; }
 
     /* ================= AUTH SCREEN ================= */
     #authScreen { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -62,15 +62,15 @@
     .btn-logout { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.85); color: #fca5a5; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
 
     main { max-width: 960px; margin: 0 auto; padding: 16px 14px; min-height: calc(100dvh - 128px); }
-    .page { display: none; animation: fadeIn 0.2s ease; }
-    .page.active { display: block; }
+    main .page { display: none; animation: fadeIn 0.2s ease; }
+    main .page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* ================= FULL-SCREEN AI OVERRIDE ================= */
     body.ai-fullscreen header, body.ai-fullscreen nav { display: none; }
     body.ai-fullscreen #appScreen { padding-bottom: 0; }
     body.ai-fullscreen main { max-width: 100%; padding: 0; min-height: 100dvh; height: 100dvh; }
-    .page.ai-full.active { display: flex; flex-direction: column; height: 100dvh; position: relative; overflow: hidden; }
+    main .page.ai-full.active { display: flex; flex-direction: column; height: 100dvh; position: relative; overflow: hidden; }
 
     .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     h2 { font-size: 18px; margin-bottom: 6px; }
@@ -782,13 +782,18 @@
       if (id === 'templates' && TEMPLATE_HUB_LOCKED) { showToast('Template Hub sedang dikunci'); return; }
       if (id === 'dev-coder' && !isDeveloperSession(getSession())) { showToast('Akses ditolak.'); id = 'home'; }
       if (id !== 'ai') { stopAiSpeech(); stopAiVoiceInput(); closeAiDrawer(); }
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id)?.classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id));
-      document.body.classList.toggle('ai-fullscreen', id === 'ai' || id === 'dev-coder');
-      if (id === 'ai') renderAiChatFromActiveSession();
-      if (id === 'dev-coder') renderDevCoderChat();
-      if (id === 'profile') renderProfileUI(getSession());
+
+      const target = document.getElementById('page-' + id) || document.getElementById('page-home');
+      document.querySelectorAll('main .page').forEach(p => p.classList.remove('active'));
+      target.classList.add('active');
+
+      const activeId = target.id.replace('page-', '');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === activeId));
+      document.body.classList.toggle('ai-fullscreen', activeId === 'ai' || activeId === 'dev-coder');
+
+      if (activeId === 'ai') renderAiChatFromActiveSession();
+      if (activeId === 'dev-coder') renderDevCoderChat();
+      if (activeId === 'profile') renderProfileUI(getSession());
     }
     function backFromAi() { stopAiSpeech(); stopAiVoiceInput(); closeAiDrawer(); openPage('home'); }
     let toastTimer = null; function showToast(msg, ms = 2600) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms); }
