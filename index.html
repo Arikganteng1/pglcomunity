@@ -301,7 +301,7 @@
             <h2 style="margin:0;">Template Hub</h2>
             <button type="button" class="copy-mini" onclick="openPage('home')">← Kembali</button>
           </div>
-          <p class="desc">Katalog template CapCut &amp; preset Alight Motion dengan copy caption cepat dan link tujuan.</p>
+          <p class="desc">Katalog template CapCut &amp; preset Alight Motion dengan preview MP4 (mute/unmute), copy caption cepat, dan link tujuan.</p>
           <div style="display:flex;gap:8px;margin-bottom:12px;">
             <select id="tplCategoryFilter" onchange="loadTemplates()">
               <option value="">Semua Kategori</option>
@@ -419,6 +419,7 @@
                   </div>
                   <div class="form-group"><label>Jumlah Slot</label><input type="number" id="tplSlotsInput" min="1" value="1" /></div>
                 </div>
+                <div class="form-group"><label>Link Preview Foto / MP4 (opsional)</label><input type="text" id="tplPreviewInput" placeholder="https://.../preview.mp4" /></div>
                 <div class="form-group"><label>Link Template / Shortlink (https://...)</label><input type="text" id="tplUrlInput" placeholder="https://..." required /></div>
                 <div class="form-group"><label>Catatan BPM / Beat JJ</label><input type="text" id="tplBpmInput" placeholder="128 BPM · flash di beat 2" /></div>
                 <div class="form-group"><label>Caption / Hashtag Siap Copy</label><textarea id="tplCaptionInput" class="tpl-input" rows="2" placeholder="Caption & hashtag..."></textarea></div>
@@ -568,6 +569,15 @@
       loadTemplates();
     }
 
+    function toggleTplMute(btn) {
+      const card = btn.closest('.info-item');
+      const vid = card?.querySelector('video.tpl-video');
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      if (!vid.muted) vid.play().catch(() => {});
+      btn.textContent = vid.muted ? '🔇 Unmute' : '🔊 Mute';
+    }
+
     async function loadTemplates() {
       const listEl = document.getElementById('tplList');
       const errEl = document.getElementById('tplError');
@@ -593,6 +603,16 @@
         listEl.innerHTML = Array.isArray(rows) && rows.length
           ? rows.map((t) => {
               const safeUrl = isSafeHttpUrl(t.template_url) ? escapeHtml(t.template_url) : '';
+              const safePreview = isSafeHttpUrl(t.preview_url) ? escapeHtml(t.preview_url) : '';
+              const isVid = safePreview && isVideoUrl(t.preview_url);
+              const mediaHtml = safePreview
+                ? (isVid
+                    ? `<video class="tpl-video" src="${safePreview}" autoplay loop muted playsinline style="width:100%;max-height:300px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;background:#000;"></video>`
+                    : `<img src="${safePreview}" alt="${escapeHtml(t.title)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;" />`)
+                : '';
+              const muteBtn = isVid
+                ? `<button type="button" class="copy-mini" onclick="toggleTplMute(this)">🔇 Unmute</button>`
+                : '';
               const linkHtml = safeUrl
                 ? `<a class="wa-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Buka Template</a>`
                 : '<span class="prem-meta">Link tidak valid</span>';
@@ -604,9 +624,10 @@
                 : '';
               return `
                 <li class="info-item">
+                  ${mediaHtml}
                   <strong>${escapeHtml(t.title)} · ${escapeHtml(t.category || 'CapCut')}</strong>
                   <div class="prem-meta">Slot: ${Number(t.slots_count || 1)} · ${escapeHtml(t.bpm_note || 'Tanpa catatan BPM')}</div>
-                  <div class="promo-actions">${copyBtn}${linkHtml}${delBtn}</div>
+                  <div class="promo-actions">${muteBtn}${copyBtn}${linkHtml}${delBtn}</div>
                 </li>
               `;
             }).join('')
@@ -628,11 +649,14 @@
       e.preventDefault();
       if (!isDeveloperSession(getSession())) return showToast('Khusus developer.');
       const templateUrl = document.getElementById('tplUrlInput').value.trim();
-      if (!isSafeHttpUrl(templateUrl)) return showToast('Link wajib diawali http:// atau https://');
+      const previewUrl = (document.getElementById('tplPreviewInput')?.value || '').trim();
+      if (!isSafeHttpUrl(templateUrl)) return showToast('Link template wajib diawali http:// atau https://');
+      if (previewUrl && !isSafeHttpUrl(previewUrl)) return showToast('Link preview wajib diawali http:// atau https://');
 
       const payload = {
         title: document.getElementById('tplTitleInput').value.trim(),
         category: document.getElementById('tplCatInput').value,
+        preview_url: previewUrl,
         template_url: templateUrl,
         slots_count: Number(document.getElementById('tplSlotsInput').value || 1),
         bpm_note: document.getElementById('tplBpmInput').value.trim(),
