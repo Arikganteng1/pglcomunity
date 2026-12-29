@@ -441,7 +441,8 @@
       margin-bottom: 10px;
       flex-shrink: 0;
     }
-    .ai-top-left { display: flex; align-items: center; gap: 8px; }
+    .ai-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .ai-top-left .copy-mini { white-space: nowrap; }
     .hamburger-btn {
       width: 36px;
       height: 34px;
@@ -455,6 +456,7 @@
       cursor: pointer;
       font-size: 16px;
       line-height: 1;
+      flex-shrink: 0;
     }
     .hamburger-btn:hover { border-color: var(--accent); }
 
@@ -791,17 +793,17 @@
           </div>
           <button type="button" class="btn btn-sm" style="width:100%;" onclick="startNewChatSession()">+ Chat Baru</button>
           <div class="drawer-list" id="aiHistoryList"></div>
-          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="closeAiDrawer(); openPage('home');">← Kembali ke Home</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="backFromAi()">← Kembali ke Home</button>
         </aside>
 
         <div class="ai-shell">
           <div class="ai-top">
             <div class="ai-top-left">
               <button type="button" class="hamburger-btn" onclick="openAiDrawer()" title="Menu & Riwayat">☰</button>
+              <button type="button" class="copy-mini" onclick="backFromAi()">← Kembali</button>
               <h2 style="margin:0;font-size:16px;">ARIK AI</h2>
             </div>
             <div style="display:flex;gap:6px;">
-              <button type="button" class="copy-mini" id="aiVibeBtn" onclick="toggleAiVibe()">Mode: Tongkrongan</button>
               <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
             </div>
           </div>
@@ -1511,6 +1513,12 @@
       }
     }
 
+    function backFromAi() {
+      stopAiSpeech();
+      closeAiDrawer();
+      openPage('home');
+    }
+
     let toastTimer = null;
     function showToast(msg, durationMs = 2600) {
       const t = document.getElementById('toast');
@@ -1803,7 +1811,6 @@
 
     const AI_WELCOME_MSG = 'Woi, tumben nongol. Mau nanya apaan nih? Gas ketik aja, gak usah sok formal.';
 
-    let aiVibe = 'tongkrongan';
     let currentAiAudio = null;
     let currentAiAudioUrl = '';
     let aiSpeechToken = 0;
@@ -1922,13 +1929,6 @@
       box.innerHTML = '';
       sess.messages.forEach(m => appendChatMessage(m.role, m.text, false));
       box.scrollTop = box.scrollHeight;
-    }
-
-    function toggleAiVibe() {
-      aiVibe = aiVibe === 'tongkrongan' ? 'normal' : 'tongkrongan';
-      document.getElementById('aiVibeBtn').textContent =
-        aiVibe === 'tongkrongan' ? 'Mode: Tongkrongan' : 'Mode: Normal';
-      showToast(aiVibe === 'tongkrongan' ? 'Mode anak tongkrongan aktif' : 'Mode AI normal aktif');
     }
 
     function cleanSpeechText(rawText) {
@@ -2198,10 +2198,11 @@
       btn.disabled = true;
 
       try {
-        const payload =
-          aiVibe === 'tongkrongan'
-            ? { message: input, theme: 'Tongkrongan Toxic', systemPrompt: AI_TOXIC_PROMPT }
-            : { message: input, theme: 'Normal' };
+        const payload = {
+          message: input,
+          theme: 'Tongkrongan Toxic',
+          systemPrompt: AI_TOXIC_PROMPT
+        };
 
         const response = await fetch('/api/ai-assistant', {
           method: 'POST',
