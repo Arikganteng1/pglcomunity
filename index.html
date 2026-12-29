@@ -84,7 +84,8 @@
     }
     input[type="text"],
     input[type="email"],
-    input[type="password"] {
+    input[type="password"],
+    input[type="date"] {
       width: 100%;
       background: #0d1017;
       border: 1px solid var(--border-soft);
@@ -167,7 +168,7 @@
     h3 { font-size: 15px; margin-bottom: 8px; }
     .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 
-    /* ================= HOME DASHBOARD (MEDIA TENGAH FULL) ================= */
+    /* ================= HOME DASHBOARD ================= */
     .hero-logo {
       background: #0d1017;
       border: 1.5px solid var(--border);
@@ -239,10 +240,10 @@
       padding: 12px 14px;
       line-height: 1.5;
     }
-    .info-item strong { color: #fff; display: block; margin-bottom: 2px; font-size: 12px; }
+    .info-item strong { color: #fff; display: block; margin-bottom: 3px; font-size: 12px; }
+    .promo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .wa-link {
       display: inline-block;
-      margin-top: 12px;
       background: rgba(16, 185, 129, 0.14);
       border: 1.5px solid #6ee7b7;
       color: #6ee7b7;
@@ -262,6 +263,9 @@
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-secondary {
       background: #1c2331; border: 1.5px solid var(--border); color: var(--text);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18); border: 1px solid #f87171; color: #fecaca;
     }
     .btn-sm { padding: 8px 12px; font-size: 12px; width: auto; }
 
@@ -287,7 +291,7 @@
       word-break: break-word;
     }
 
-    /* ================= PROFIL & DEV LOGO ================= */
+    /* ================= PROFIL & DEV PANEL ================= */
     .profile-head {
       display: flex;
       align-items: center;
@@ -324,6 +328,11 @@
       border-color: #6ee7b7;
       color: #6ee7b7;
     }
+    .role-badge.prem {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #fcd34d;
+      color: #fde68a;
+    }
     .dev-panel {
       display: none;
       margin-top: 16px;
@@ -358,6 +367,20 @@
       object-fit: cover;
       display: block;
     }
+    .prem-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+    }
+    .prem-meta { color: var(--muted); font-size: 11px; margin-top: 3px; line-height: 1.45; }
+    .prem-status-active { color: #34d399; font-weight: 700; }
+    .prem-status-expired { color: #f87171; font-weight: 700; }
 
     /* ================= PHOTO & VIDEO TO URL ================= */
     .upload-drop {
@@ -615,6 +638,19 @@
       padding: 0 4px;
     }
 
+    /* ================= MODAL DANA PREMIUM ================= */
+    #premiumModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #premiumModal.open { display: flex; }
+
     /* ================= BOTTOM NAV ================= */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
@@ -633,7 +669,7 @@
       background: var(--success); color: #fff; padding: 9px 16px;
       border-radius: 99px; font-size: 12px; font-weight: 600;
       max-width: 90vw; text-align: center;
-      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 50;
+      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 70;
     }
     #toast.show { opacity: 1; }
   </style>
@@ -763,20 +799,27 @@
         </div>
 
         <div class="card">
-          <h2>Information</h2>
+          <h2>Promosi Prem &amp; Keuntungannya</h2>
           <ul class="info-list">
             <li class="info-item">
-              <strong>Status Tools</strong>
-              ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, IG No WM, Photo to URL, dan Video to URL sudah aktif.
+              <strong>Paket Prem — Rp 10.000 / 2 Minggu</strong>
+              Akses ARIK AI <strong>tanpa batas harian</strong> (member gratis dibatasi 10 chat/hari). Pembayaran via DANA <code>083165709757</code>.
             </li>
             <li class="info-item">
-              <strong>Penyimpanan URL</strong>
-              Photo &amp; Video to URL langsung diupload ke Supabase Storage (bucket video) sehingga menghasilkan link pendek publik yang bisa dibuka lintas perangkat.
+              <strong>Keuntungan User Prem</strong>
+              Chat &amp; suara ARIK AI bebas limit, prioritas akses tools downloader/converter, serta masa aktif tercatat jelas (tanggal beli &amp; tanggal berakhir).
+            </li>
+            <li class="info-item">
+              <strong>Cara Konfirmasi Manual</strong>
+              Transfer Rp 10.000 ke DANA <code>083165709757</code>, screenshot bukti transfer, lalu kirim ke WA Dev <code>083179572446</code> untuk diaktifkan.
             </li>
           </ul>
-          <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
-            Buka WhatsApp Channel PGL
-          </a>
+          <div class="promo-actions">
+            <button type="button" class="btn btn-sm" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>
+            <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
+              Buka WhatsApp Channel PGL
+            </a>
+          </div>
         </div>
       </section>
 
@@ -926,6 +969,7 @@
               <div style="font-weight:800;font-size:16px;" id="profileName">-</div>
               <div style="font-size:12px;color:var(--muted);" id="profileEmail">-</div>
               <span class="role-badge" id="profileRoleBadge">Member</span>
+              <div class="prem-meta" id="profilePremExpiry"></div>
             </div>
           </div>
 
@@ -937,22 +981,43 @@
             <button type="submit" class="btn btn-secondary">Simpan Nama Profil</button>
           </form>
 
-          <!-- Khusus Akun Developer: Ganti Media Tengah, Tema Obrolan & Monitoring Device -->
+          <!-- Khusus Akun Developer -->
           <div class="dev-panel" id="devLogoPanel">
-            <h3>Developer — Ubah Media Tengah (Link Foto / MP4)</h3>
-            <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
-
-            <div class="logo-preview-wrap">
-              <div class="logo-preview-box" id="devLogoPreviewBox">PGL COMUNITY CREATOR</div>
-            </div>
-
+            <h3>Developer — Kelola User Prem (2 Minggu / Rp 10.000)</h3>
+            <p class="desc">Tambah, perpanjang, atau hapus status Prem berdasarkan email. Tanggal berakhir otomatis +14 hari (bisa diubah).</p>
             <div class="form-group">
-              <label>Link Foto atau MP4 Media Tengah</label>
-              <input type="text" id="devLogoUrlInput" placeholder="https://.../foto.jpg atau https://.../video.mp4" oninput="syncDevLogoPreview()" />
+              <label>Email User</label>
+              <input type="email" id="devPremEmailInput" placeholder="user@email.com" />
             </div>
-            <div class="form-group">
-              <label>Teks Cadangan (jika link kosong)</label>
-              <input type="text" id="devBrandMarkInput" maxlength="32" placeholder="PGL COMUNITY CREATOR" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="form-group">
+                <label>Tanggal Pembelian</label>
+                <input type="date" id="devPremStartInput" onchange="syncPremEndDefault()" />
+              </div>
+              <div class="form-group">
+                <label>Tanggal Berakhir</label>
+                <input type="date" id="devPremEndInput" />
+              </div>
+            </div>
+            <button type="button" class="btn" onclick="grantOrUpdatePremUser()">Jadikan / Perpanjang User Prem</button>
+            <div id="devPremList" class="info-list" style="margin-top:12px;"></div>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
+              <h3>Developer — Ubah Media Tengah (Link Foto / MP4)</h3>
+              <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
+
+              <div class="logo-preview-wrap">
+                <div class="logo-preview-box" id="devLogoPreviewBox">PGL COMUNITY CREATOR</div>
+              </div>
+
+              <div class="form-group">
+                <label>Link Foto atau MP4 Media Tengah</label>
+                <input type="text" id="devLogoUrlInput" placeholder="https://.../foto.jpg atau https://.../video.mp4" oninput="syncDevLogoPreview()" />
+              </div>
+              <div class="form-group">
+                <label>Teks Cadangan (jika link kosong)</label>
+                <input type="text" id="devBrandMarkInput" maxlength="32" placeholder="PGL COMUNITY CREATOR" />
+              </div>
             </div>
 
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
@@ -997,25 +1062,47 @@
     </nav>
   </div>
 
+  <!-- ================= MODAL UPGRADE PREM (DANA ONLY) ================= -->
+  <div id="premiumModal">
+    <div class="card" style="width:100%;max-width:410px;margin:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Upgrade User Prem (Rp 10.000 / 2 Minggu)</h3>
+        <button type="button" class="copy-mini" onclick="closePremiumModal()">✕</button>
+      </div>
+      <p class="desc" style="margin-bottom:10px;">
+        Transfer ke nomor <strong>DANA</strong> di bawah, lalu screenshot bukti transfer dan kirim ke WhatsApp Dev untuk konfirmasi manual.
+      </p>
+      <div class="info-item" style="margin-bottom:12px;">
+        <strong>Nomor DANA Resmi</strong>
+        <code>083165709757</code>
+        <button type="button" class="copy-mini" style="margin-left:6px;" onclick="copyDanaNumber()">Salin</button><br/>
+        <span style="color:var(--muted);font-size:11px;">WhatsApp Dev: 083179572446 · Masa aktif: 14 hari</span>
+      </div>
+      <a id="waConfirmPremBtn" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">
+        Kirim SS Bukti ke WA Dev
+      </a>
+    </div>
+  </div>
+
   <div id="toast">Berhasil disalin!</div>
 
   <script>
-    // ================= KONFIGURASI SUPABASE =================
+    // ================= KONFIGURASI SUPABASE & PREM =================
     const SUPABASE_URL = 'https://prwgrhozkutuxjrhbvgt.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_U9R7ZAXuCkD8ENcJ48_zyA_YsUgy5n5';
     const MEDIA_BUCKET = 'video';
     const DEV_EMAIL = 'arikstor999@gmail.com';
+    const DANA_NUMBER = '083165709757';
+    const DEV_WA_NUMBER = '6283179572446';
     const AI_THEME_LOCAL_KEY = 'pgl_ai_theme_url';
+    const PREM_USERS_KEY = 'pgl_prem_users';
+    const AI_FREE_DAILY_LIMIT = 10;
 
     let currentSiteConfig = {
       id: 'home',
       brand_mark: 'PGL COMUNITY CREATOR',
       logo_url: '',
       ai_theme_url: '',
-      info_status_title: 'Status Tools',
-      info_status_body: 'ARIK AI, Pinterest HD Downloader (downdpin), TikTok No WM, IG No WM, Photo to URL, dan Video to URL sudah aktif.',
-      info_storage_title: 'Penyimpanan URL',
-      info_storage_body: 'Photo & Video to URL langsung diupload ke Supabase Storage (bucket video).',
       wa_label: 'Buka WhatsApp Channel PGL',
       wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H'
     };
@@ -1069,14 +1156,6 @@
       );
       renderAiBackgroundMedia(currentSiteConfig.ai_theme_url);
 
-      const infoItems = document.querySelectorAll('#page-home .info-item');
-      if (infoItems[0]) {
-        infoItems[0].innerHTML = `<strong>${currentSiteConfig.info_status_title || 'Status Tools'}</strong>${currentSiteConfig.info_status_body || ''}`;
-      }
-      if (infoItems[1]) {
-        infoItems[1].innerHTML = `<strong>${currentSiteConfig.info_storage_title || 'Penyimpanan URL'}</strong>${currentSiteConfig.info_storage_body || ''}`;
-      }
-
       const waEl = document.querySelector('#page-home .wa-link');
       if (waEl) {
         if (currentSiteConfig.wa_label) waEl.textContent = currentSiteConfig.wa_label;
@@ -1112,9 +1191,165 @@
           if (remoteTheme) localStorage.setItem(AI_THEME_LOCAL_KEY, remoteTheme);
           applySiteConfigToUI(row);
         }
+      } catch {}
+    }
+
+    // ================= USER PREM & KUOTA =================
+    function toDateInputValue(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToDateInput(dateStr, days) {
+      const base = dateStr ? new Date(`${dateStr}T00:00:00`) : new Date();
+      base.setDate(base.getDate() + days);
+      return toDateInputValue(base);
+    }
+
+    function syncPremEndDefault() {
+      const startVal = document.getElementById('devPremStartInput')?.value || toDateInputValue(new Date());
+      const endEl = document.getElementById('devPremEndInput');
+      if (endEl) endEl.value = addDaysToDateInput(startVal, 14);
+    }
+
+    function getPremUsers() {
+      try {
+        const list = JSON.parse(localStorage.getItem(PREM_USERS_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
       } catch {
-        // Fallback bawaan tetap dipakai jika gagal fetch
+        return [];
       }
+    }
+
+    function savePremUsers(list) {
+      localStorage.setItem(PREM_USERS_KEY, JSON.stringify(list));
+    }
+
+    function getPremRecord(email) {
+      const target = String(email || '').trim().toLowerCase();
+      if (!target) return null;
+      return getPremUsers().find(u => String(u.email || '').toLowerCase() === target) || null;
+    }
+
+    function isPremActive(email) {
+      const rec = getPremRecord(email);
+      if (!rec || !rec.expires_at) return false;
+      const endTime = new Date(`${rec.expires_at}T23:59:59`).getTime();
+      return Date.now() <= endTime;
+    }
+
+    function hasUnlimitedAi(session) {
+      if (!session?.email) return false;
+      if (isDeveloperSession(session)) return true;
+      return isPremActive(session.email);
+    }
+
+    function grantOrUpdatePremUser() {
+      const session = getSession();
+      if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
+
+      const email = (document.getElementById('devPremEmailInput').value || '').trim().toLowerCase();
+      const purchasedAt = document.getElementById('devPremStartInput').value || toDateInputValue(new Date());
+      const expiresAt = document.getElementById('devPremEndInput').value || addDaysToDateInput(purchasedAt, 14);
+
+      if (!email || !email.includes('@')) {
+        return showToast('Masukkan email user yang valid.');
+      }
+
+      const list = getPremUsers().filter(u => String(u.email || '').toLowerCase() !== email);
+      list.unshift({
+        email,
+        purchased_at: purchasedAt,
+        expires_at: expiresAt,
+        plan: 'Rp 10.000 / 2 Minggu'
+      });
+      savePremUsers(list);
+      renderDevPremList();
+      renderProfileUI(session);
+      showToast(`User Prem aktif: ${email}`);
+    }
+
+    function deletePremUser(email) {
+      const session = getSession();
+      if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
+
+      const target = String(email || '').toLowerCase();
+      const list = getPremUsers().filter(u => String(u.email || '').toLowerCase() !== target);
+      savePremUsers(list);
+      renderDevPremList();
+      renderProfileUI(session);
+      showToast(`Status Prem dihapus: ${target}`);
+    }
+
+    function renderDevPremList() {
+      const box = document.getElementById('devPremList');
+      if (!box) return;
+      const list = getPremUsers();
+      if (!list.length) {
+        box.innerHTML = '<li class="info-item">Belum ada User Prem terdaftar.</li>';
+        return;
+      }
+      box.innerHTML = list.map(u => {
+        const active = isPremActive(u.email);
+        return `
+          <li class="prem-row">
+            <div>
+              <strong>${escapeHtml(u.email)}</strong>
+              <span class="${active ? 'prem-status-active' : 'prem-status-expired'}" style="margin-left:6px;">
+                ${active ? 'AKTIF' : 'EXPIRED'}
+              </span>
+              <div class="prem-meta">
+                Beli: ${escapeHtml(u.purchased_at || '-')} · Berakhir: ${escapeHtml(u.expires_at || '-')}
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePremUser('${escapeHtml(u.email)}')">Hapus</button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getAiUsage(email) {
+      const key = `pgl_ai_usage_${String(email || 'guest').toLowerCase()}`;
+      try {
+        const data = JSON.parse(localStorage.getItem(key) || '{}');
+        if (data.date !== getTodayKey()) return { date: getTodayKey(), count: 0 };
+        return { date: data.date, count: Number(data.count || 0) };
+      } catch {
+        return { date: getTodayKey(), count: 0 };
+      }
+    }
+
+    function incrementAiUsage(email) {
+      const key = `pgl_ai_usage_${String(email || 'guest').toLowerCase()}`;
+      const current = getAiUsage(email);
+      const next = { date: getTodayKey(), count: current.count + 1 };
+      localStorage.setItem(key, JSON.stringify(next));
+      return next;
+    }
+
+    function openPremiumModal() {
+      const session = getSession();
+      const email = session?.email || '-';
+      const msg = encodeURIComponent(
+        `Halo Dev PGL, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}\n(Lampiran SS bukti transfer menyusul)`
+      );
+      document.getElementById('waConfirmPremBtn').href = `https://wa.me/${DEV_WA_NUMBER}?text=${msg}`;
+      document.getElementById('premiumModal').classList.add('open');
+    }
+
+    function closePremiumModal() {
+      document.getElementById('premiumModal').classList.remove('open');
+    }
+
+    function copyDanaNumber() {
+      navigator.clipboard.writeText(DANA_NUMBER).then(() => showToast('Nomor DANA disalin!'));
     }
 
     // ================= LOGIKA DAFTAR & LOGIN =================
@@ -1123,11 +1358,8 @@
     const DEVICE_ID_KEY = 'pgl_device_id';
 
     function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+      catch { return []; }
     }
 
     function saveUsers(users) {
@@ -1135,17 +1367,13 @@
     }
 
     function getSession() {
-      try {
-        return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-      } catch {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+      catch { return null; }
     }
 
     function getActiveUserLabel() {
       const session = getSession();
-      const name = session && String(session.name || '').trim();
-      return name || 'User';
+      return (session && String(session.name || '').trim()) || 'User';
     }
 
     function isDeveloperSession(session) {
@@ -1196,9 +1424,7 @@
           },
           body: JSON.stringify(payload)
         });
-      } catch {
-        // Abaikan jika offline
-      }
+      } catch {}
     }
 
     async function loadDeviceLogs() {
@@ -1304,7 +1530,7 @@
       }
 
       if (userInput === DEV_EMAIL && pass.length >= 6) {
-        const devUser = { name: 'Arik Dev', email: DEV_EMAIL, pass };
+        const devUser = { name: 'RIK DEV', email: DEV_EMAIL, pass };
         const nextUsers = users.filter(u => u.email !== DEV_EMAIL);
         nextUsers.push(devUser);
         saveUsers(nextUsers);
@@ -1321,6 +1547,7 @@
     function handleLogout() {
       stopAiSpeech();
       closeAiDrawer();
+      closePremiumModal();
       localStorage.removeItem(SESSION_KEY);
       document.getElementById('loginForm').reset();
       setAuthMsg('Kamu sudah logout.', 'ok');
@@ -1337,17 +1564,40 @@
     function renderProfileUI(session) {
       if (!session) return;
       const isDev = isDeveloperSession(session);
+      const premRec = getPremRecord(session.email);
+      const premActive = isPremActive(session.email);
+
       document.getElementById('profileName').textContent = session.name;
       document.getElementById('profileEmail').textContent = session.email;
       document.getElementById('profileNameInput').value = session.name;
       document.getElementById('profileAvatar').textContent = (session.name || 'P').slice(0, 1).toUpperCase();
 
       const badge = document.getElementById('profileRoleBadge');
-      badge.textContent = isDev ? 'Developer' : 'Member';
-      badge.className = 'role-badge' + (isDev ? ' dev' : '');
+      const expiryEl = document.getElementById('profilePremExpiry');
+      if (isDev) {
+        badge.textContent = 'Developer (Unlimited)';
+        badge.className = 'role-badge dev';
+        expiryEl.textContent = '';
+      } else if (premActive && premRec) {
+        badge.textContent = 'User Prem';
+        badge.className = 'role-badge prem';
+        expiryEl.textContent = `Aktif: ${premRec.purchased_at} s/d ${premRec.expires_at}`;
+      } else {
+        badge.textContent = 'Member Gratis';
+        badge.className = 'role-badge';
+        expiryEl.textContent = premRec ? `Prem berakhir: ${premRec.expires_at}` : 'Kuota AI: 10 chat/hari';
+      }
 
       document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
-      if (isDev) loadDeviceLogs();
+      if (isDev) {
+        const startEl = document.getElementById('devPremStartInput');
+        if (startEl && !startEl.value) {
+          startEl.value = toDateInputValue(new Date());
+          syncPremEndDefault();
+        }
+        renderDevPremList();
+        loadDeviceLogs();
+      }
       syncChatUserLabels();
     }
 
@@ -1418,11 +1668,7 @@
           Prefer: 'return=representation'
         };
 
-        const bodyPayload = {
-          logo_url: logoUrl,
-          brand_mark: brandMark,
-          ai_theme_url: aiThemeUrl
-        };
+        const bodyPayload = { logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl };
 
         let res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, {
           method: 'PATCH',
@@ -1440,9 +1686,7 @@
           rows = await res.json().catch(() => []);
         }
 
-        if (!res.ok) {
-          throw new Error(rows?.message || `Gagal menyimpan media (HTTP ${res.status})`);
-        }
+        if (!res.ok) throw new Error(rows?.message || `Gagal menyimpan media (HTTP ${res.status})`);
 
         if (!Array.isArray(rows) || rows.length === 0) {
           res = await fetch(`${SUPABASE_URL}/rest/v1/site_config`, {
@@ -1451,9 +1695,7 @@
             body: JSON.stringify({ id: 'home', logo_url: logoUrl, brand_mark: brandMark })
           });
           rows = await res.json().catch(() => []);
-          if (!res.ok) {
-            throw new Error(rows?.message || `Gagal membuat config (HTTP ${res.status})`);
-          }
+          if (!res.ok) throw new Error(rows?.message || `Gagal membuat config (HTTP ${res.status})`);
         }
 
         applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl });
@@ -1509,7 +1751,7 @@
         renderAiChatFromActiveSession();
       } else if (id === 'profile') {
         const session = getSession();
-        if (isDeveloperSession(session)) loadDeviceLogs();
+        if (session) renderProfileUI(session);
       }
     }
 
@@ -1544,10 +1786,7 @@
       err.style.display = 'none';
       resBox.style.display = 'none';
 
-      if (!url) {
-        showPinError('Masukkan link Pinterest terlebih dahulu.');
-        return;
-      }
+      if (!url) return showPinError('Masukkan link Pinterest terlebih dahulu.');
 
       btn.textContent = 'Memproses...';
       btn.disabled = true;
@@ -1555,17 +1794,11 @@
       try {
         const response = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`);
         const rawText = await response.text();
-
         let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`);
-        }
+        try { data = JSON.parse(rawText); }
+        catch { throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`); }
 
-        if (!response.ok || !data.videoUrl) {
-          throw new Error(data.error || `Gagal mengambil video (HTTP ${response.status}).`);
-        }
+        if (!response.ok || !data.videoUrl) throw new Error(data.error || `Gagal mengambil video (HTTP ${response.status}).`);
 
         document.getElementById('pinVideo').src = data.videoUrl;
         document.getElementById('pinDownloadLink').href = data.videoUrl;
@@ -1594,10 +1827,7 @@
       err.style.display = 'none';
       resBox.style.display = 'none';
 
-      if (!url) {
-        showTtError('Masukkan link TikTok terlebih dahulu.');
-        return;
-      }
+      if (!url) return showTtError('Masukkan link TikTok terlebih dahulu.');
 
       btn.textContent = 'Memproses...';
       btn.disabled = true;
@@ -1605,17 +1835,11 @@
       try {
         const response = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
         const rawText = await response.text();
-
         let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`);
-        }
+        try { data = JSON.parse(rawText); }
+        catch { throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`); }
 
-        if (!response.ok || !data.videoUrl) {
-          throw new Error(data.error || `Gagal mengambil video TikTok (HTTP ${response.status}).`);
-        }
+        if (!response.ok || !data.videoUrl) throw new Error(data.error || `Gagal mengambil video TikTok (HTTP ${response.status}).`);
 
         document.getElementById('ttVideo').src = data.videoUrl;
         document.getElementById('ttDownloadLink').href = data.videoUrl;
@@ -1654,16 +1878,11 @@
         const res = await fetch(`/api/instagram?url=${encodeURIComponent(url)}`);
         const rawText = await res.text();
         let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          throw new Error(`Respons server bukan JSON (HTTP ${res.status}): ${rawText.slice(0, 120)}`);
-        }
+        try { data = JSON.parse(rawText); }
+        catch { throw new Error(`Respons server bukan JSON (HTTP ${res.status}): ${rawText.slice(0, 120)}`); }
 
         const list = Array.isArray(data?.media) ? data.media : [];
-        if (!res.ok || list.length === 0) {
-          throw new Error(data?.error || `Gagal mengambil media IG (HTTP ${res.status}).`);
-        }
+        if (!res.ok || list.length === 0) throw new Error(data?.error || `Gagal mengambil media IG (HTTP ${res.status}).`);
 
         box.innerHTML = list.map((item, i) => {
           if (item.type === 'video') {
@@ -1692,9 +1911,7 @@
 
     // ================= SUPABASE UPLOAD (PHOTO & VIDEO TO URL) =================
     async function uploadToSupabaseMedia(file, folder) {
-      const safeName = (file.name || 'file')
-        .toLowerCase()
-        .replace(/[^a-z0-9.\-_]/g, '-');
+      const safeName = (file.name || 'file').toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
       const filePath = `${folder}/pgl-${Date.now()}-${safeName}`;
 
       const res = await fetch(
@@ -1755,10 +1972,7 @@
       const preview = document.getElementById('photoPreview');
       preview.src = '';
       preview.style.display = 'none';
-      if (currentPhotoBlobUrl) {
-        URL.revokeObjectURL(currentPhotoBlobUrl);
-        currentPhotoBlobUrl = '';
-      }
+      if (currentPhotoBlobUrl) { URL.revokeObjectURL(currentPhotoBlobUrl); currentPhotoBlobUrl = ''; }
       document.getElementById('photoUrlOut').value = '';
     }
 
@@ -1798,10 +2012,7 @@
       const preview = document.getElementById('videoPreview');
       preview.src = '';
       preview.style.display = 'none';
-      if (currentVideoBlobUrl) {
-        URL.revokeObjectURL(currentVideoBlobUrl);
-        currentVideoBlobUrl = '';
-      }
+      if (currentVideoBlobUrl) { URL.revokeObjectURL(currentVideoBlobUrl); currentVideoBlobUrl = ''; }
       document.getElementById('videoUrlOut').value = '';
     }
 
@@ -1834,9 +2045,7 @@
     }
 
     function persistAiSessions() {
-      try {
-        localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions));
-      } catch {}
+      try { localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions)); } catch {}
     }
 
     function loadAiSessionsForCurrentUser() {
@@ -1885,10 +2094,7 @@
     }
 
     function selectAiSession(id) {
-      if (id === activeAiSessionId) {
-        closeAiDrawer();
-        return;
-      }
+      if (id === activeAiSessionId) { closeAiDrawer(); return; }
       stopAiSpeech();
       activeAiSessionId = id;
       renderAiHistoryList();
@@ -1899,14 +2105,8 @@
     function deleteAiSession(event, id) {
       event.stopPropagation();
       aiSessions = aiSessions.filter(s => s.id !== id);
-      if (!aiSessions.length) {
-        const fresh = createFreshSession();
-        aiSessions.push(fresh);
-      }
-      if (activeAiSessionId === id) {
-        stopAiSpeech();
-        activeAiSessionId = aiSessions[0].id;
-      }
+      if (!aiSessions.length) aiSessions.push(createFreshSession());
+      if (activeAiSessionId === id) { stopAiSpeech(); activeAiSessionId = aiSessions[0].id; }
       persistAiSessions();
       renderAiHistoryList();
       renderAiChatFromActiveSession();
@@ -1941,11 +2141,7 @@
     }
 
     function splitSpeechChunks(text) {
-      const sentences = text
-        .split(/(?<=[.!?…])\s+|,\s+(?=.{18,})/)
-        .map(s => s.trim())
-        .filter(Boolean);
-
+      const sentences = text.split(/(?<=[.!?…])\s+|,\s+(?=.{18,})/).map(s => s.trim()).filter(Boolean);
       const chunks = [];
       let current = '';
       for (const s of sentences) {
@@ -1962,27 +2158,15 @@
 
     function stopAiSpeech() {
       aiSpeechToken += 1;
-
       if (currentAiAudio) {
-        try {
-          currentAiAudio.onended = null;
-          currentAiAudio.onerror = null;
-          currentAiAudio.pause();
-          currentAiAudio.src = '';
-        } catch {}
+        try { currentAiAudio.onended = null; currentAiAudio.onerror = null; currentAiAudio.pause(); currentAiAudio.src = ''; } catch {}
         currentAiAudio = null;
       }
-
       if (currentAiAudioUrl) {
-        try {
-          URL.revokeObjectURL(currentAiAudioUrl);
-        } catch {}
+        try { URL.revokeObjectURL(currentAiAudioUrl); } catch {}
         currentAiAudioUrl = '';
       }
-
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
     function pickIndonesianVoice() {
@@ -1990,7 +2174,6 @@
       const voices = window.speechSynthesis.getVoices() || [];
       const idVoices = voices.filter(v => /id[-_]/i.test(v.lang) || /indonesian/i.test(v.name));
       const pool = idVoices.length ? idVoices : voices;
-
       return pool
         .map(v => {
           let score = 0;
@@ -2003,27 +2186,20 @@
     }
 
     function speakLocalChunks(rawText, token) {
-      if (!('speechSynthesis' in window)) return;
-      if (token !== aiSpeechToken) return;
-
+      if (!('speechSynthesis' in window) || token !== aiSpeechToken) return;
       const cleaned = cleanSpeechText(rawText);
       if (!cleaned) return;
-
       const chunks = splitSpeechChunks(cleaned);
       const voice = pickIndonesianVoice();
-
       window.speechSynthesis.cancel();
       if (token !== aiSpeechToken) return;
-
       chunks.forEach(part => {
         const utter = new SpeechSynthesisUtterance(part);
         if (voice) utter.voice = voice;
         utter.lang = voice?.lang || 'id-ID';
         utter.rate = 0.96;
         utter.pitch = 1.04;
-        utter.onstart = () => {
-          if (token !== aiSpeechToken) window.speechSynthesis.cancel();
-        };
+        utter.onstart = () => { if (token !== aiSpeechToken) window.speechSynthesis.cancel(); };
         window.speechSynthesis.speak(utter);
       });
     }
@@ -2031,7 +2207,6 @@
     async function speakAiText(rawText) {
       const cleaned = cleanSpeechText(rawText);
       if (!cleaned) return;
-
       stopAiSpeech();
       const token = aiSpeechToken;
 
@@ -2041,55 +2216,36 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: cleaned })
         });
-
         if (token !== aiSpeechToken) return;
 
         const contentType = res.headers.get('content-type') || '';
         if (res.ok && contentType.includes('audio/')) {
           const blob = await res.blob();
           if (token !== aiSpeechToken) return;
-
           const url = URL.createObjectURL(blob);
           const audio = new Audio(url);
           currentAiAudio = audio;
           currentAiAudioUrl = url;
-
-          if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-          }
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
           audio.onended = () => {
-            if (currentAiAudio === audio) {
-              URL.revokeObjectURL(url);
-              currentAiAudio = null;
-              currentAiAudioUrl = '';
-            }
+            if (currentAiAudio === audio) { URL.revokeObjectURL(url); currentAiAudio = null; currentAiAudioUrl = ''; }
           };
           audio.onerror = () => {
-            if (currentAiAudio === audio) {
-              URL.revokeObjectURL(url);
-              currentAiAudio = null;
-              currentAiAudioUrl = '';
-            }
+            if (currentAiAudio === audio) { URL.revokeObjectURL(url); currentAiAudio = null; currentAiAudioUrl = ''; }
             speakLocalChunks(rawText, token);
           };
-
           await audio.play();
           return;
         }
 
         const data = await res.json().catch(() => ({}));
         if (token !== aiSpeechToken) return;
-        console.log('TTS fallback:', data);
-        if (!data.silent) {
-          showToast(data.reason || `TTS HTTP ${res.status}`, 4000);
-        }
+        if (!data.silent) showToast(data.reason || `TTS HTTP ${res.status}`, 4000);
       } catch (err) {
         if (token !== aiSpeechToken) return;
-        console.log('TTS error:', err);
         showToast(`TTS gagal: ${err.message}`, 4000);
       }
-
       speakLocalChunks(rawText, token);
     }
 
@@ -2098,10 +2254,7 @@
     }
 
     function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function formatAiText(text) {
@@ -2112,14 +2265,8 @@
 
       for (const rawLine of lines) {
         const line = rawLine.trim();
-        if (!line) {
-          if (inList) { html += '</ul>'; inList = false; }
-          continue;
-        }
-        const formatted = line
-          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.+?)\*/g, '<em>$1</em>');
-
+        if (!line) { if (inList) { html += '</ul>'; inList = false; } continue; }
+        const formatted = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
         if (line.startsWith('### ')) {
           if (inList) { html += '</ul>'; inList = false; }
           html += `<h4>${formatted.slice(4)}</h4>`;
@@ -2146,15 +2293,11 @@
 
       const bubble = document.createElement('div');
       bubble.className = 'msg-bubble';
-      if (role === 'user') {
-        bubble.textContent = rawText;
-      } else {
-        bubble.innerHTML = formatAiText(rawText);
-      }
+      if (role === 'user') bubble.textContent = rawText;
+      else bubble.innerHTML = formatAiText(rawText);
 
       row.appendChild(label);
       row.appendChild(bubble);
-
       box.appendChild(row);
       box.scrollTop = box.scrollHeight;
 
@@ -2192,29 +2335,46 @@
       err.style.display = 'none';
       if (!input) return;
 
+      const session = getSession();
+      const email = String(session?.email || 'guest').toLowerCase();
+      const unlimited = hasUnlimitedAi(session);
+
+      if (!unlimited) {
+        const usage = getAiUsage(email);
+        if (usage.count >= AI_FREE_DAILY_LIMIT) {
+          err.innerHTML =
+            `Kuota harian ARIK AI (${AI_FREE_DAILY_LIMIT} chat) habis. ` +
+            `<button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>`;
+          err.style.display = 'block';
+          openPremiumModal();
+          return;
+        }
+      }
+
       appendChatMessage('user', input, true);
       inputEl.value = '';
       btn.textContent = '...';
       btn.disabled = true;
 
       try {
-        const payload = {
-          message: input,
-          theme: 'Tongkrongan Toxic',
-          systemPrompt: AI_TOXIC_PROMPT
-        };
-
         const response = await fetch('/api/ai-assistant', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            message: input,
+            theme: 'Tongkrongan Toxic',
+            systemPrompt: AI_TOXIC_PROMPT
+          })
         });
         const data = await response.json();
-        if (!response.ok || !data.reply) {
-          throw new Error(data.error || 'Gagal mendapatkan jawaban AI.');
-        }
+        if (!response.ok || !data.reply) throw new Error(data.error || 'Gagal mendapatkan jawaban AI.');
 
         appendChatMessage('ai', data.reply, true);
+        if (!unlimited) {
+          const next = incrementAiUsage(email);
+          const sisa = Math.max(0, AI_FREE_DAILY_LIMIT - next.count);
+          showToast(`Sisa kuota AI hari ini: ${sisa}/${AI_FREE_DAILY_LIMIT}`);
+        }
         speakAiText(data.reply);
       } catch (error) {
         err.textContent = error.message;
