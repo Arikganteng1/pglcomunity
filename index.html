@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PGL COMUNITY CREATOR</title>
+  <title>RikVerse Creative Platform</title>
   <style>
     :root {
       --bg: #0b0d11;
@@ -40,8 +40,8 @@
     .auth-brand {
       text-align: center;
       font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 0.5px;
+      font-size: 19px;
+      letter-spacing: 0.4px;
       margin-bottom: 6px;
     }
     .auth-brand span { color: var(--accent); }
@@ -118,9 +118,17 @@
       padding: 0 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { font-weight: 800; font-size: 14px; letter-spacing: 0.4px; color: #fff; }
+    .brand {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .brand span { color: var(--accent); }
-    .header-right { display: flex; align-items: center; gap: 6px; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .user-pill {
       font-size: 11px; color: #e2e8f0; border: 1px solid var(--border);
       padding: 4px 10px; border-radius: 99px; max-width: 105px;
@@ -248,8 +256,10 @@
       background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
       color: #93c5fd;
       font-weight: 900;
-      font-size: 26px;
-      letter-spacing: 1px;
+      font-size: 22px;
+      letter-spacing: 0.8px;
+      text-align: center;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -344,6 +354,7 @@
       width: 100%; aspect-ratio: 16 / 10; max-height: 220px; border-radius: 10px;
       overflow: hidden; border: 1px solid var(--border); background: #131720;
       display: flex; align-items: center; justify-content: center; color: #93c5fd; font-weight: 800;
+      text-align: center; padding: 10px;
     }
     .logo-preview-box img, .logo-preview-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .prem-row {
@@ -444,7 +455,7 @@
   <!-- ================= AUTH SCREEN ================= -->
   <section id="authScreen">
     <div class="auth-card">
-      <div class="auth-brand">PGL <span>COMUNITY CREATOR</span></div>
+      <div class="auth-brand">RikVerse <span>Creative Platform</span></div>
       <p class="auth-sub">Silakan daftar atau login terlebih dahulu untuk mengakses tools kreator.</p>
       <div class="auth-tabs">
         <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
@@ -468,7 +479,7 @@
   <!-- ================= MAIN APP ================= -->
   <div id="appScreen">
     <header>
-      <div class="brand">PGL <span>COMUNITY CREATOR</span></div>
+      <div class="brand">RikVerse <span>Creative Platform</span></div>
       <div class="header-right">
         <button type="button" class="user-pill" id="activeUserLabel" onclick="openPage('profile')">User</button>
         <button type="button" class="btn-logout" onclick="handleLogout()">Logout</button>
@@ -549,7 +560,7 @@
         </div>
 
         <div class="hero-logo">
-          <div class="hero-mark" id="heroLogoBox">PGL COMUNITY CREATOR</div>
+          <div class="hero-mark" id="heroLogoBox">RikVerse Creative Platform</div>
         </div>
 
         <div class="card promo-card">
@@ -571,7 +582,7 @@
           <div class="promo-actions">
             <button type="button" class="btn btn-sm" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>
             <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
-              Buka WhatsApp Channel PGL
+              Buka WhatsApp Channel RikVerse
             </a>
           </div>
         </div>
@@ -677,7 +688,7 @@
         <div class="card">
           <h2>Profil Akun</h2>
           <div class="profile-head">
-            <div class="avatar-box" id="profileAvatar">P</div>
+            <div class="avatar-box" id="profileAvatar">R</div>
             <div>
               <div style="font-weight:800;font-size:16px;" id="profileName">-</div>
               <div style="font-size:12px;color:var(--muted);" id="profileEmail">-</div>
@@ -702,9 +713,9 @@
 
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
               <h3>Developer — Media Tengah &amp; Tema AI</h3>
-              <div class="logo-preview-wrap"><div class="logo-preview-box" id="devLogoPreviewBox">PGL COMUNITY CREATOR</div></div>
+              <div class="logo-preview-wrap"><div class="logo-preview-box" id="devLogoPreviewBox">RikVerse Creative Platform</div></div>
               <div class="form-group"><label>Link Foto / MP4 Media Tengah</label><input type="text" id="devLogoUrlInput" oninput="syncDevLogoPreview()" /></div>
-              <div class="form-group"><label>Teks Cadangan</label><input type="text" id="devBrandMarkInput" maxlength="32" /></div>
+              <div class="form-group"><label>Teks Cadangan</label><input type="text" id="devBrandMarkInput" maxlength="40" /></div>
               <div class="logo-preview-wrap"><div class="logo-preview-box" id="devAiThemePreviewBox">Default Dark</div></div>
               <div class="form-group"><label>Link Foto / MP4 Tema ARIK AI</label><input type="text" id="devAiThemeUrlInput" oninput="syncDevAiThemePreview()" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -767,17 +778,17 @@
     const DEV_EMAIL = 'arikstor999@gmail.com';
     const DANA_NUMBER = '083165709757';
     const DEV_WA_NUMBER = '6283179572446';
-    const AI_THEME_LOCAL_KEY = 'pgl_ai_theme_url';
-    const PREM_USERS_KEY = 'pgl_prem_users';
+    const AI_THEME_LOCAL_KEY = 'rikverse_ai_theme_url';
+    const PREM_USERS_KEY = 'rikverse_prem_users';
     const AI_FREE_DAILY_LIMIT = 10;
     const FACE_SWAP_LOCKED = true;
 
     let currentSiteConfig = {
       id: 'home',
-      brand_mark: 'PGL COMUNITY CREATOR',
+      brand_mark: 'RikVerse Creative Platform',
       logo_url: '',
       ai_theme_url: '',
-      wa_label: 'Buka WhatsApp Channel PGL',
+      wa_label: 'Buka WhatsApp Channel RikVerse',
       wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H'
     };
 
@@ -808,10 +819,10 @@
     function renderLogoMedia(container, url, fallbackText) {
       if (!container) return;
       const trimmed = String(url || '').trim();
-      if (!trimmed) { container.textContent = fallbackText || 'PGL COMUNITY CREATOR'; return; }
+      if (!trimmed) { container.textContent = fallbackText || 'RikVerse Creative Platform'; return; }
       container.innerHTML = isVideoUrl(trimmed)
         ? `<video src="${trimmed}" autoplay loop muted playsinline></video>`
-        : `<img src="${trimmed}" alt="Media PGL COMUNITY CREATOR" />`;
+        : `<img src="${trimmed}" alt="Media RikVerse Creative Platform" />`;
     }
 
     function renderAiBackgroundMedia(url) {
@@ -838,7 +849,7 @@
       const m = document.getElementById('devBrandMarkInput');
       const t = document.getElementById('devAiThemeUrlInput');
       if (u) u.value = currentSiteConfig.logo_url || '';
-      if (m) m.value = currentSiteConfig.brand_mark || 'PGL COMUNITY CREATOR';
+      if (m) m.value = currentSiteConfig.brand_mark || 'RikVerse Creative Platform';
       if (t) t.value = currentSiteConfig.ai_theme_url || '';
       syncDevLogoPreview();
       syncDevAiThemePreview();
@@ -943,7 +954,7 @@
 
     function openPremiumModal() {
       const email = getSession()?.email || '-';
-      const msg = encodeURIComponent(`Halo Dev PGL, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}\n(Lampiran SS bukti transfer menyusul)`);
+      const msg = encodeURIComponent(`Halo Dev RikVerse, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}\n(Lampiran SS bukti transfer menyusul)`);
       document.getElementById('waConfirmPremBtn').href = `https://wa.me/${DEV_WA_NUMBER}?text=${msg}`;
       document.getElementById('premiumModal').classList.add('open');
     }
@@ -951,7 +962,7 @@
     function copyDanaNumber() { navigator.clipboard.writeText(DANA_NUMBER).then(() => showToast('Nomor DANA disalin!')); }
 
     // ================= AUTH & DEVICE LOGS =================
-    const USERS_KEY = 'pgl_users', SESSION_KEY = 'pgl_session', DEVICE_ID_KEY = 'pgl_device_id';
+    const USERS_KEY = 'rikverse_users', SESSION_KEY = 'rikverse_session', DEVICE_ID_KEY = 'rikverse_device_id';
     function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
     function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
     function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; } }
@@ -1036,7 +1047,7 @@
       document.getElementById('profileName').textContent = session.name;
       document.getElementById('profileEmail').textContent = session.email;
       document.getElementById('profileNameInput').value = session.name;
-      document.getElementById('profileAvatar').textContent = (session.name || 'P').slice(0, 1).toUpperCase();
+      document.getElementById('profileAvatar').textContent = (session.name || 'R').slice(0, 1).toUpperCase();
       const badge = document.getElementById('profileRoleBadge');
       const expiryEl = document.getElementById('profilePremExpiry');
       if (isDev) { badge.textContent = 'Developer (Unlimited)'; badge.className = 'role-badge dev'; expiryEl.textContent = ''; }
@@ -1065,7 +1076,7 @@
     async function saveSiteLogo() {
       if (!isDeveloperSession(getSession())) return showToast('Khusus developer.');
       const logoUrl = document.getElementById('devLogoUrlInput').value.trim();
-      const brandMark = (document.getElementById('devBrandMarkInput').value || 'PGL COMUNITY CREATOR').trim();
+      const brandMark = (document.getElementById('devBrandMarkInput').value || 'RikVerse Creative Platform').trim();
       const aiThemeUrl = (document.getElementById('devAiThemeUrlInput').value || '').trim();
       localStorage.setItem(AI_THEME_LOCAL_KEY, aiThemeUrl);
       try {
@@ -1112,7 +1123,7 @@
     // ================= SUPABASE UPLOAD =================
     async function uploadToSupabaseMedia(file, folder) {
       const safe = (file.name || 'file').toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
-      const path = `${folder}/pgl-${Date.now()}-${safe}`;
+      const path = `${folder}/rikverse-${Date.now()}-${safe}`;
       const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${MEDIA_BUCKET}/${path}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${SUPABASE_ANON_KEY}`, apikey: SUPABASE_ANON_KEY, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
@@ -1176,7 +1187,7 @@
     const AI_TOXIC_PROMPT = 'Jawab singkat dan secukupnya (maksimal 2–4 kalimat), bahasa Indonesia santai ala anak tongkrongan.';
     const AI_WELCOME_MSG = 'Woi, tumben nongol. Mau nanya apaan nih?';
     let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
-    function getAiStorageKey() { return `pgl_ai_sessions_${String(getSession()?.email || 'guest').toLowerCase()}`; }
+    function getAiStorageKey() { return `rikverse_ai_sessions_${String(getSession()?.email || 'guest').toLowerCase()}`; }
     function createFreshSession() { return { id: 'c-' + Date.now(), title: 'Obrolan Baru', messages: [{ role: 'ai', text: AI_WELCOME_MSG }] }; }
     function persistAiSessions() { try { localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions)); } catch {} }
     function loadAiSessionsForCurrentUser() {
@@ -1267,7 +1278,7 @@
       const inputEl = document.getElementById('aiInput'), input = inputEl.value.trim(), err = document.getElementById('aiError');
       err.style.display = 'none'; if (!input) return;
       const session = getSession(), email = String(session?.email || 'guest').toLowerCase(), unlimited = hasUnlimitedAccess(session);
-      if (!unlimited && getDailyUsage('pgl_ai_usage', email).count >= AI_FREE_DAILY_LIMIT) {
+      if (!unlimited && getDailyUsage('rikverse_ai_usage', email).count >= AI_FREE_DAILY_LIMIT) {
         err.innerHTML = `Kuota harian ARIK AI (${AI_FREE_DAILY_LIMIT} chat) habis. <button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem</button>`;
         err.style.display = 'block'; openPremiumModal(); return;
       }
@@ -1279,7 +1290,7 @@
         appendChatMessage('ai', data.reply, true);
         speakAiReply(data.reply);
         if (!unlimited) {
-          const next = incrementDailyUsage('pgl_ai_usage', email);
+          const next = incrementDailyUsage('rikverse_ai_usage', email);
           showToast(`Sisa kuota AI: ${Math.max(0, AI_FREE_DAILY_LIMIT - next.count)}/${AI_FREE_DAILY_LIMIT}`);
         }
       } catch (ex) { err.textContent = ex.message; err.style.display = 'block'; }
