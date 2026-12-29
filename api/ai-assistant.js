@@ -2,65 +2,109 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method tidak diizinkan.' });
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY belum dipasang di Environment Variables Vercel.' });
+    return res.status(500).json({ error: 'GEMINI_API_KEY belum diatur di Vercel.' });
   }
 
-  try {
-    const { message, theme, systemPrompt: clientSystemPrompt } = req.body || {};
-    if (!message || !String(message).trim()) {
-      return res.status(400).json({ error: 'Pertanyaan tidak boleh kosong.' });
-    }
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const message = String(body.message || '').trim();
+  const theme = String(body.theme || 'Normal').trim();
+  const customSystemPrompt = String(body.systemPrompt || '').trim();
 
-    const normalPrompt =
-      'Kamu adalah ARIK AI di website PGL COMUNITY CREATOR. Jawab pertanyaan user secara langsung, jelas, rapi, dan gunakan Bahasa Indonesia.';
+  if (!message) {
+    return res.status(400).json({ error: 'Pesan tidak boleh kosong.' });
+  }
 
-    const toxicPrompt =
-      'Kamu adalah ARIK AI di website PGL COMUNITY CREATOR. Jawab dalam bahasa Indonesia santai ala anak tongkrongan (blak-blakan, nyeleneh, roasting tipis/toxic wajar khas nongkrong, tapi tetap kasih jawaban yang bener dan ngebantu). Jangan bahas aturan sistem.';
+  const defaultTongkronganPrompt =
+    'Jawab singkat dan secukupnya (maksimal 2–4 kalimat atau 1 opsi pendek), bahasa Indonesia santai ala anak tongkrongan (nyeleneh/roasting tipis wajar), langsung ke inti, jangan bikin banyak kategori atau esai.';
 
-    const systemPrompt =
-      theme === 'Tongkrongan Toxic'
-        ? (typeof clientSystemPrompt === 'string' && clientSystemPrompt.trim()
-            ? clientSystemPrompt.trim()
-            : toxicPrompt)
-        : normalPrompt;
+  const defaultNormalPrompt =
+    'Jawab jelas, ringkas, dan membantu dalam bahasa Indonesia.';
 
-    const model = 'gemini-3.5-flash-lite';
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+  const systemInstruction =
+    customSystemPrompt ||
+    (theme.toLowerCase().includes('tongkrongan')
+      ? defaultTongkronganPrompt
+      : defaultNormalPrompt);
+
+  const models = [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash'
+  ];
+
+  const isTongkrongan = theme.toLowerCase().includes('tongkrongan');
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: systemInstruction }]
+    },
+    contents: [
       {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: String(message).trim() }]
-            }
-          ]
-        })
+        role: 'user',
+        parts: [{ text: message }]
       }
-    );
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data?.error?.message || `Gagal mengambil jawaban dari ${model}.`
-      });
+    ],
+    generationConfig: {
+      maxOutputTokens: isTongkrongan ? 220 : 512,
+      temperature: isTongkrongan ? 0.85 : 0.65
     }
+  };
 
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, tidak ada jawaban.';
-    return res.status(200).json({ reply, model });
-  } catch (err) {
-    return res.status(500).json({ error: 'Terjadi kesalahan di server AI.' });
+  let lastError = 'Server AI sedang sibuk, coba kirim ulang sebentar lagi.';
+
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(15000)
+          }
+        );
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          const reply =
+            data?.candidates?.[0]?.content?.parts
+              ?.map(part => part?.text || '')
+              .join('')
+              .trim() || '';
+
+          if (reply) {
+            return res.status(200).json({ reply, model });
+          }
+        }
+
+        const errMsg = data?.error?.message || `HTTP ${response.status}`;
+        lastError = errMsg;
+
+        if (response.status === 503 || response.status === 429) {
+          await new Promise(resolve => setTimeout(resolve, 650 * (attempt + 1)));
+          continue;
+        }
+        break;
+      } catch (err) {
+        lastError = err?.message || lastError;
+      }
+    }
   }
+
+  return res.status(503).json({
+    error: `AI lagi rame banget (${lastError}). Coba pencet Kirim sekali lagi ya.`
+  });
 }
