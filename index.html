@@ -280,7 +280,7 @@
           </ul>
           <div class="promo-actions">
             <button type="button" class="btn btn-sm" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>
-            <a class="wa-link" href="[https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H](https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H)" target="_blank" rel="noopener noreferrer">Buka WhatsApp Channel RikVerse</a>
+            <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Buka WhatsApp Channel RikVerse</a>
           </div>
         </div>
       </section>
@@ -340,9 +340,9 @@
         </div>
       </section>
 
-      <section id="page-pin" class="page"><div class="card"><h2>Pinterest Video Downloader</h2><div class="form-group"><input type="text" id="pinUrl" placeholder="[https://pin.it/xxxxxxx](https://pin.it/xxxxxxx)" /></div><button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button><div id="pinError" class="error-box"></div><div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div></div></section>
-      <section id="page-tt" class="page"><div class="card"><h2>TikTok Downloader (No WM)</h2><div class="form-group"><input type="text" id="ttUrl" placeholder="[https://vt.tiktok.com/xxxxxxx](https://vt.tiktok.com/xxxxxxx)" /></div><button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button><div id="ttError" class="error-box"></div><div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div></div></section>
-      <section id="page-ig" class="page"><div class="card"><h2>Instagram Downloader (No WM)</h2><div class="form-group"><input type="text" id="igUrl" placeholder="[https://www.instagram.com/reel/xxxxxxx/](https://www.instagram.com/reel/xxxxxxx/)" /></div><button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button><div id="igError" class="error-box"></div><div id="igResult"></div></div></section>
+      <section id="page-pin" class="page"><div class="card"><h2>Pinterest Video Downloader</h2><div class="form-group"><input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" /></div><button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button><div id="pinError" class="error-box"></div><div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div></div></section>
+      <section id="page-tt" class="page"><div class="card"><h2>TikTok Downloader (No WM)</h2><div class="form-group"><input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" /></div><button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button><div id="ttError" class="error-box"></div><div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div></div></section>
+      <section id="page-ig" class="page"><div class="card"><h2>Instagram Downloader (No WM)</h2><div class="form-group"><input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" /></div><button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button><div id="igError" class="error-box"></div><div id="igResult"></div></div></section>
       <section id="page-photo" class="page"><div class="card"><h2>Photo to URL</h2><label class="upload-drop" for="photoInput"><strong>Pilih Foto</strong><span>JPG, PNG, WEBP</span></label><input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoFile(event)" /><img id="photoPreview" class="photo-preview" alt="Preview foto" /><textarea id="photoUrlOut" class="url-output" readonly placeholder="Hasil URL foto..."></textarea><div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyPhotoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearPhotoUrl()">Reset</button></div></div></section>
       <section id="page-video" class="page"><div class="card"><h2>Video to URL</h2><label class="upload-drop" for="videoInput"><strong>Pilih Video</strong><span>MP4, WEBM, MOV</span></label><input type="file" id="videoInput" accept="video/*" style="display:none;" onchange="handleVideoFile(event)" /><video id="videoPreview" class="video-preview" controls playsinline></video><textarea id="videoUrlOut" class="url-output" readonly placeholder="Hasil URL video..."></textarea><div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyVideoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearVideoUrl()">Reset</button></div></div></section>
 
@@ -452,7 +452,7 @@
   <div id="toast">Berhasil disalin!</div>
 
   <script>
-    const SUPABASE_URL = '[https://prwgrhozkutuxjrhbvgt.supabase.co](https://prwgrhozkutuxjrhbvgt.supabase.co)';
+    const SUPABASE_URL = 'https://prwgrhozkutuxjrhbvgt.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_U9R7ZAXuCkD8ENcJ48_zyA_YsUgy5n5';
     const MEDIA_BUCKET = 'video';
     const DEV_EMAIL = 'arikstor999@gmail.com';
@@ -464,10 +464,10 @@
     const FACE_SWAP_LOCKED = true;
 
     const API_BASE = location.hostname.endsWith('github.io')
-      ? '[https://rikverse.vercel.app](https://rikverse.vercel.app)'
+      ? 'https://rikverse.vercel.app'
       : '';
 
-    let currentSiteConfig = { id: 'home', brand_mark: 'RikVerse Creative Platform', logo_url: '', ai_theme_url: '', wa_label: 'Buka WhatsApp Channel RikVerse', wa_url: '[https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H](https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H)' };
+    let currentSiteConfig = { id: 'home', brand_mark: 'RikVerse Creative Platform', logo_url: '', ai_theme_url: '', wa_label: 'Buka WhatsApp Channel RikVerse', wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H' };
 
     function blockFaceSwapEntry(e) { if (e) e.preventDefault(); showToast('AI Face Swap dalam pengembangan'); return false; }
     function goMenuPage(i) { const t = document.getElementById('menuTrack'); if (t) t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
@@ -494,7 +494,9 @@
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home&select=*`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
         if (!res.ok) return;
-        const rows = await res.json();
+        const raw = await res.text();
+        let rows = [];
+        try { rows = JSON.parse(raw); } catch { return; }
         if (rows?.[0]) { const rt = String(rows[0].ai_theme_url ?? rows[0].chat_bg_url ?? '').trim(); if (rt) localStorage.setItem(AI_THEME_LOCAL_KEY, rt); applySiteConfigToUI(rows[0]); }
       } catch {}
     }
@@ -534,7 +536,7 @@
     function openPremiumModal() {
       const email = getSession()?.email || '-';
       const msg = encodeURIComponent(`Halo Dev RikVerse, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}`);
-      document.getElementById('waConfirmPremBtn').href = `[https://wa.me/$](https://wa.me/$){DEV_WA_NUMBER}?text=${msg}`;
+      document.getElementById('waConfirmPremBtn').href = `https://wa.me/${DEV_WA_NUMBER}?text=${msg}`;
       document.getElementById('premiumModal').classList.add('open');
     }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('open'); }
@@ -561,11 +563,29 @@
     async function loadDeviceLogs() {
       if (!isDeveloperSession(getSession())) return;
       const summaryEl = document.getElementById('devDeviceSummary'), listEl = document.getElementById('devDeviceList');
+      if (!summaryEl || !listEl) return;
+      summaryEl.textContent = 'Memuat data device...';
       try {
-        const rows = await (await fetch(`${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } })).json();
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch {
+          throw new Error(`HTTP ${res.status}: ${rawText.slice(0, 90) || 'Respons bukan JSON'}`);
+        }
+        if (!res.ok) {
+          throw new Error(data?.message || data?.error || `HTTP ${res.status}`);
+        }
+        const rows = Array.isArray(data) ? data : [];
         summaryEl.textContent = `Total log: ${rows.length} · Device unik: ${new Set(rows.map(r => r.device_id)).size}`;
-        listEl.innerHTML = rows.length ? rows.map(r => `<li class="info-item"><strong>${escapeHtml(r.user_name)} (${escapeHtml(r.email)})</strong>${escapeHtml(r.device_label)} · <code>${escapeHtml(r.device_id)}</code></li>`).join('') : '<li class="info-item">Belum ada device.</li>';
-      } catch (e) { summaryEl.textContent = `Gagal memuat (${e.message}).`; }
+        listEl.innerHTML = rows.length
+          ? rows.map(r => `<li class="info-item"><strong>${escapeHtml(r.user_name)} (${escapeHtml(r.email)})</strong>${escapeHtml(r.device_label)} · <code>${escapeHtml(r.device_id)}</code></li>`).join('')
+          : '<li class="info-item">Belum ada device.</li>';
+      } catch (e) {
+        summaryEl.textContent = `Gagal memuat (${e.message}).`;
+        listEl.innerHTML = '';
+      }
     }
     function setAuthMsg(t, type) { const el = document.getElementById('authMsg'); el.textContent = t; el.className = 'auth-msg ' + (type || ''); }
     function switchAuthTab(mode) { const l = mode === 'login'; document.getElementById('tabLogin').classList.toggle('active', l); document.getElementById('tabRegister').classList.toggle('active', !l); document.getElementById('loginForm').style.display = l ? 'block' : 'none'; document.getElementById('registerForm').style.display = l ? 'none' : 'block'; setAuthMsg(''); }
@@ -642,7 +662,7 @@
     const AI_WELCOME_ALIM = 'Assalamu alaikum / halo, ada yang bisa saya bantu hari ini?';
 
     let currentAiMode = 'toxic';
-    const aiAutoVoice = true; // Selalu otomatis ON
+    const aiAutoVoice = true;
     let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
     let pendingAiImage = null;
 
