@@ -92,46 +92,76 @@ export default async function handler(req, res) {
     parts: userParts
   });
 
-  const rawModel = String(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite')
+  const rawModel = String(process.env.GEMINI_MODEL || '')
     .replace(/^models\//, '')
     .trim();
-  const modelName =
-    rawModel === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : rawModel;
+
+  const modelCandidates = Array.from(
+    new Set(
+      [
+        rawModel && rawModel !== 'gemini-2.5-flash' ? rawModel : '',
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash-lite'
+      ].filter(Boolean)
+    )
+  );
+
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: systemInstruction }]
+    },
+    contents,
+    generationConfig: {
+      temperature: isCodeRequest ? 0.75 : 0.95,
+      maxOutputTokens: isCodeRequest ? 4096 : 600
+    }
+  };
+
+  let lastError = 'ARIK AI gagal membalas.';
+  let lastStatus = 500;
 
   try {
-    const upstream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: systemInstruction }]
-          },
-          contents,
-          generationConfig: {
-            temperature: isCodeRequest ? 0.75 : 0.95,
-            maxOutputTokens: isCodeRequest ? 4096 : 600
+    for (const modelName of modelCandidates) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const upstream = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
           }
-        })
+        );
+
+        const data = await upstream.json().catch(() => ({}));
+        const reply =
+          data?.candidates?.[0]?.content?.parts
+            ?.map((part) => (typeof part?.text === 'string' ? part.text : ''))
+            .join('')
+            .trim() || '';
+
+        if (upstream.ok && reply) {
+          return res.status(200).json({ reply, modelUsed: modelName });
+        }
+
+        lastStatus = upstream.status || 500;
+        lastError = data?.error?.message || lastError;
+
+        const isTransient =
+          upstream.status === 429 ||
+          upstream.status === 503 ||
+          /high demand|overloaded|temporarily|unavailable/i.test(lastError);
+
+        if (!isTransient) {
+          return res.status(lastStatus).json({ error: lastError });
+        }
+
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 450));
+        }
       }
-    );
-
-    const data = await upstream.json().catch(() => ({}));
-
-    const reply =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((part) => (typeof part?.text === 'string' ? part.text : ''))
-        .join('')
-        .trim() || '';
-
-    if (!upstream.ok || !reply) {
-      return res.status(upstream.ok ? 500 : upstream.status).json({
-        error: data?.error?.message || 'ARIK AI gagal membalas.'
-      });
     }
 
-    return res.status(200).json({ reply });
+    return res.status(lastStatus).json({ error: lastError });
   } catch (err) {
     return res.status(500).json({
       error: err?.message || 'Terjadi kesalahan pada server AI.'
