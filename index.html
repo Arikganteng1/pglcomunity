@@ -280,7 +280,7 @@
           </ul>
           <div class="promo-actions">
             <button type="button" class="btn btn-sm" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>
-            <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Buka WhatsApp Channel RikVerse</a>
+            <a class="wa-link" href="[https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H](https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H)" target="_blank" rel="noopener noreferrer">Buka WhatsApp Channel RikVerse</a>
           </div>
         </div>
       </section>
@@ -317,7 +317,6 @@
               <h2 style="margin:0;font-size:15px;">ARIK AI</h2>
             </div>
             <div class="ai-top-actions">
-              <button type="button" class="copy-mini" id="aiVoiceToggle" onclick="toggleAiAutoVoice()">VO: OFF</button>
               <button type="button" class="mode-pill toxic" id="aiModeBadge" onclick="openAiModeModal()">Toxic</button>
               <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
             </div>
@@ -341,9 +340,9 @@
         </div>
       </section>
 
-      <section id="page-pin" class="page"><div class="card"><h2>Pinterest Video Downloader</h2><div class="form-group"><input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" /></div><button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button><div id="pinError" class="error-box"></div><div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div></div></section>
-      <section id="page-tt" class="page"><div class="card"><h2>TikTok Downloader (No WM)</h2><div class="form-group"><input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" /></div><button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button><div id="ttError" class="error-box"></div><div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div></div></section>
-      <section id="page-ig" class="page"><div class="card"><h2>Instagram Downloader (No WM)</h2><div class="form-group"><input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" /></div><button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button><div id="igError" class="error-box"></div><div id="igResult"></div></div></section>
+      <section id="page-pin" class="page"><div class="card"><h2>Pinterest Video Downloader</h2><div class="form-group"><input type="text" id="pinUrl" placeholder="[https://pin.it/xxxxxxx](https://pin.it/xxxxxxx)" /></div><button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button><div id="pinError" class="error-box"></div><div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div></div></section>
+      <section id="page-tt" class="page"><div class="card"><h2>TikTok Downloader (No WM)</h2><div class="form-group"><input type="text" id="ttUrl" placeholder="[https://vt.tiktok.com/xxxxxxx](https://vt.tiktok.com/xxxxxxx)" /></div><button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button><div id="ttError" class="error-box"></div><div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div></div></section>
+      <section id="page-ig" class="page"><div class="card"><h2>Instagram Downloader (No WM)</h2><div class="form-group"><input type="text" id="igUrl" placeholder="[https://www.instagram.com/reel/xxxxxxx/](https://www.instagram.com/reel/xxxxxxx/)" /></div><button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button><div id="igError" class="error-box"></div><div id="igResult"></div></div></section>
       <section id="page-photo" class="page"><div class="card"><h2>Photo to URL</h2><label class="upload-drop" for="photoInput"><strong>Pilih Foto</strong><span>JPG, PNG, WEBP</span></label><input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoFile(event)" /><img id="photoPreview" class="photo-preview" alt="Preview foto" /><textarea id="photoUrlOut" class="url-output" readonly placeholder="Hasil URL foto..."></textarea><div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyPhotoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearPhotoUrl()">Reset</button></div></div></section>
       <section id="page-video" class="page"><div class="card"><h2>Video to URL</h2><label class="upload-drop" for="videoInput"><strong>Pilih Video</strong><span>MP4, WEBM, MOV</span></label><input type="file" id="videoInput" accept="video/*" style="display:none;" onchange="handleVideoFile(event)" /><video id="videoPreview" class="video-preview" controls playsinline></video><textarea id="videoUrlOut" class="url-output" readonly placeholder="Hasil URL video..."></textarea><div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyVideoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearVideoUrl()">Reset</button></div></div></section>
 
@@ -453,7 +452,7 @@
   <div id="toast">Berhasil disalin!</div>
 
   <script>
-    const SUPABASE_URL = 'https://prwgrhozkutuxjrhbvgt.supabase.co';
+    const SUPABASE_URL = '[https://prwgrhozkutuxjrhbvgt.supabase.co](https://prwgrhozkutuxjrhbvgt.supabase.co)';
     const SUPABASE_ANON_KEY = 'sb_publishable_U9R7ZAXuCkD8ENcJ48_zyA_YsUgy5n5';
     const MEDIA_BUCKET = 'video';
     const DEV_EMAIL = 'arikstor999@gmail.com';
@@ -465,10 +464,10 @@
     const FACE_SWAP_LOCKED = true;
 
     const API_BASE = location.hostname.endsWith('github.io')
-      ? 'https://rikverse.vercel.app'
+      ? '[https://rikverse.vercel.app](https://rikverse.vercel.app)'
       : '';
 
-    let currentSiteConfig = { id: 'home', brand_mark: 'RikVerse Creative Platform', logo_url: '', ai_theme_url: '', wa_label: 'Buka WhatsApp Channel RikVerse', wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H' };
+    let currentSiteConfig = { id: 'home', brand_mark: 'RikVerse Creative Platform', logo_url: '', ai_theme_url: '', wa_label: 'Buka WhatsApp Channel RikVerse', wa_url: '[https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H](https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H)' };
 
     function blockFaceSwapEntry(e) { if (e) e.preventDefault(); showToast('AI Face Swap dalam pengembangan'); return false; }
     function goMenuPage(i) { const t = document.getElementById('menuTrack'); if (t) t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
@@ -535,7 +534,7 @@
     function openPremiumModal() {
       const email = getSession()?.email || '-';
       const msg = encodeURIComponent(`Halo Dev RikVerse, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}`);
-      document.getElementById('waConfirmPremBtn').href = `https://wa.me/${DEV_WA_NUMBER}?text=${msg}`;
+      document.getElementById('waConfirmPremBtn').href = `[https://wa.me/$](https://wa.me/$){DEV_WA_NUMBER}?text=${msg}`;
       document.getElementById('premiumModal').classList.add('open');
     }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('open'); }
@@ -625,7 +624,7 @@
     function copyVideoUrl() { navigator.clipboard.writeText(document.getElementById('videoUrlOut').value).then(() => showToast('Disalin!')); }
     function clearVideoUrl() { document.getElementById('videoUrlOut').value = ''; document.getElementById('videoPreview').style.display = 'none'; }
 
-    // ================= ARIK AI (MODE ALIM / TOXIC + VO + MIC) =================
+    // ================= ARIK AI (MODE ALIM / TOXIC + AUTO VO + MIC) =================
     const AI_TOXIC_PROMPT = [
       'Kamu adalah ARIK AI dengan mode Toxic: sarkas, tajam, nyablak, dan blak-blakan.',
       'Jika user mengirim foto, roasting langsung detail visualnya (wajah, ekspresi, outfit, pose, latar, pencahayaan) tanpa basa-basi dan tanpa ceramah.',
@@ -643,7 +642,7 @@
     const AI_WELCOME_ALIM = 'Assalamu alaikum / halo, ada yang bisa saya bantu hari ini?';
 
     let currentAiMode = 'toxic';
-    let aiAutoVoice = false; // Default mati: tidak otomatis bacain saat balasan masuk
+    const aiAutoVoice = true; // Selalu otomatis ON
     let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
     let pendingAiImage = null;
 
@@ -652,22 +651,8 @@
     let aiVoiceBaseText = '';
 
     function getAiModeStorageKey() { return `rikverse_ai_mode_${String(getSession()?.email || 'guest').toLowerCase()}`; }
-    function getAiVoStorageKey() { return `rikverse_ai_vo_${String(getSession()?.email || 'guest').toLowerCase()}`; }
     function getActiveWelcomeMsg() { return currentAiMode === 'alim' ? AI_WELCOME_ALIM : AI_WELCOME_TOXIC; }
     function getActiveSystemPrompt() { return currentAiMode === 'alim' ? AI_ALIM_PROMPT : AI_TOXIC_PROMPT; }
-
-    function syncAiVoiceButton() {
-      const btn = document.getElementById('aiVoiceToggle');
-      if (btn) btn.textContent = aiAutoVoice ? 'VO: ON' : 'VO: OFF';
-    }
-
-    function toggleAiAutoVoice() {
-      aiAutoVoice = !aiAutoVoice;
-      try { localStorage.setItem(getAiVoStorageKey(), aiAutoVoice ? '1' : '0'); } catch {}
-      syncAiVoiceButton();
-      if (!aiAutoVoice) stopAiSpeech();
-      showToast(aiAutoVoice ? 'Auto voice over aktif' : 'Auto voice over mati');
-    }
 
     function syncAiModeBadge() {
       const badge = document.getElementById('aiModeBadge');
@@ -679,9 +664,7 @@
     function loadAiModeForCurrentUser() {
       const savedMode = localStorage.getItem(getAiModeStorageKey());
       currentAiMode = savedMode === 'alim' ? 'alim' : 'toxic';
-      aiAutoVoice = localStorage.getItem(getAiVoStorageKey()) === '1';
       syncAiModeBadge();
-      syncAiVoiceButton();
     }
 
     function openAiModeModal() { document.getElementById('aiModeModal')?.classList.add('open'); }
