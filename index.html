@@ -85,7 +85,8 @@
     input[type="text"],
     input[type="email"],
     input[type="password"],
-    input[type="date"] {
+    input[type="date"],
+    select {
       width: 100%;
       background: #0d1017;
       border: 1px solid var(--border-soft);
@@ -95,7 +96,7 @@
       font-size: 14px;
       outline: none;
     }
-    input:focus { border-color: #fff; }
+    input:focus, select:focus { border-color: #fff; }
     .auth-msg {
       font-size: 12px;
       margin-top: 10px;
@@ -168,12 +169,23 @@
     h3 { font-size: 15px; margin-bottom: 8px; }
     .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 
-    /* ================= HOME DASHBOARD ================= */
-    .menu-grid {
+    /* ================= HOME DASHBOARD + CAROUSEL ================= */
+    .menu-pager-wrap { margin-bottom: 16px; }
+    .menu-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 12px;
+      scrollbar-width: none;
+    }
+    .menu-track::-webkit-scrollbar { display: none; }
+    .menu-page {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
     }
     .menu-tile {
       background: var(--card);
@@ -201,6 +213,23 @@
       color: #e2e8f0;
     }
     .menu-label { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; }
+    .menu-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .menu-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .menu-dot.active { width: 22px; background: var(--accent); }
 
     .hero-logo {
       background: #0d1017;
@@ -233,9 +262,7 @@
       display: block;
     }
 
-    .promo-card {
-      margin-top: 12px;
-    }
+    .promo-card { margin-top: 12px; }
 
     .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #cbd5e1; }
     .info-item {
@@ -276,7 +303,8 @@
 
     #pinResult,
     #ttResult,
-    #igResult { display: none; margin-top: 16px; }
+    #igResult,
+    #swapResultBox { display: none; margin-top: 16px; }
     #pinResult video,
     #ttResult video,
     #igResult video {
@@ -296,92 +324,47 @@
       word-break: break-word;
     }
 
-    /* ================= PROFIL & DEV PANEL ================= */
-    .profile-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .avatar-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #93c5fd;
-      flex-shrink: 0;
-    }
-    .role-badge {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: rgba(59, 130, 246, 0.18);
-      color: #bfdbfe;
-    }
-    .role-badge.dev {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: #6ee7b7;
-      color: #6ee7b7;
-    }
-    .role-badge.prem {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: #fcd34d;
-      color: #fde68a;
-    }
-    .dev-panel {
-      display: none;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1.5px solid var(--border);
-    }
-    .logo-preview-wrap {
-      background: #0d1017;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+    /* ================= FACE SWAP UI ================= */
+    .swap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 12px;
     }
+    @media (max-width: 600px) { .swap-grid { grid-template-columns: 1fr; } }
+    .swap-opts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .swap-opts { grid-template-columns: 1fr; } }
+
+    /* ================= PROFIL & DEV PANEL ================= */
+    .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .avatar-box {
+      width: 54px; height: 54px; border-radius: 14px; background: #0d1017;
+      border: 1.5px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-weight: 900; font-size: 18px; color: #93c5fd; flex-shrink: 0;
+    }
+    .role-badge {
+      display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700;
+      padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border);
+      background: rgba(59, 130, 246, 0.18); color: #bfdbfe;
+    }
+    .role-badge.dev { background: rgba(16, 185, 129, 0.2); border-color: #6ee7b7; color: #6ee7b7; }
+    .role-badge.prem { background: rgba(245, 158, 11, 0.2); border-color: #fcd34d; color: #fde68a; }
+    .dev-panel { display: none; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid var(--border); }
+    .logo-preview-wrap { background: #0d1017; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
     .logo-preview-box {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      max-height: 220px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #131720;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #93c5fd;
-      font-weight: 800;
+      width: 100%; aspect-ratio: 16 / 10; max-height: 220px; border-radius: 10px;
+      overflow: hidden; border: 1px solid var(--border); background: #131720;
+      display: flex; align-items: center; justify-content: center; color: #93c5fd; font-weight: 800;
     }
-    .logo-preview-box img,
-    .logo-preview-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .logo-preview-box img, .logo-preview-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .prem-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      background: #0d1017;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      background: #0d1017; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 12px;
     }
     .prem-meta { color: var(--muted); font-size: 11px; margin-top: 3px; line-height: 1.45; }
     .prem-status-active { color: #34d399; font-weight: 700; }
@@ -389,291 +372,84 @@
 
     /* ================= PHOTO & VIDEO TO URL ================= */
     .upload-drop {
-      display: block;
-      border: 1.5px dashed var(--border);
-      background: #0d1017;
-      border-radius: 14px;
-      padding: 22px 14px;
-      text-align: center;
-      cursor: pointer;
-      margin-bottom: 14px;
+      display: block; border: 1.5px dashed var(--border); background: #0d1017;
+      border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; margin-bottom: 10px;
     }
-    .upload-drop strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; }
-    .upload-drop span { font-size: 12px; color: var(--muted); }
-    .photo-preview,
-    .video-preview {
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      display: none;
+    .upload-drop strong { display: block; font-size: 13px; color: #fff; margin-bottom: 4px; }
+    .upload-drop span { font-size: 11px; color: var(--muted); }
+    .photo-preview, .video-preview {
+      width: 100%; max-height: 280px; object-fit: contain; background: #0d1017;
+      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; display: none;
     }
     .url-output {
-      width: 100%;
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      color: #dbeafe;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 12px;
-      min-height: 84px;
-      resize: vertical;
-      margin-bottom: 10px;
+      width: 100%; background: #0d1017; border: 1.5px solid var(--border); color: #dbeafe;
+      border-radius: 10px; padding: 12px; font-size: 12px; min-height: 76px; resize: vertical; margin-bottom: 10px;
     }
 
     /* ================= FULL-SCREEN ARIK AI + DRAWER ================= */
-    .ai-bg-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background: var(--bg);
-    }
-    .ai-bg-media img,
-    .ai-bg-media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0.42;
-      filter: saturate(0.95);
-    }
+    .ai-bg-media { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--bg); }
+    .ai-bg-media img, .ai-bg-media video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.42; filter: saturate(0.95); }
     .ai-bg-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background: linear-gradient(180deg, rgba(11,13,17,0.72) 0%, rgba(11,13,17,0.58) 50%, rgba(11,13,17,0.84) 100%);
     }
-    .ai-shell {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: transparent;
-      padding: 12px;
-    }
+    .ai-shell { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; background: transparent; padding: 12px; }
     .ai-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 10px;
-      flex-shrink: 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 10px; flex-shrink: 0;
     }
     .ai-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .ai-top-left .copy-mini { white-space: nowrap; }
     .hamburger-btn {
-      width: 36px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(19, 23, 32, 0.9);
-      border: 1px solid var(--border);
-      color: #f1f5f9;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
+      width: 36px; height: 34px; border-radius: 9px; background: rgba(19, 23, 32, 0.9);
+      border: 1px solid var(--border); color: #f1f5f9; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0;
     }
-    .hamburger-btn:hover { border-color: var(--accent); }
-
-    .chat-box {
-      flex: 1;
-      min-height: 0;
-      background: transparent;
-      padding: 6px 2px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-    .msg-row {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
+    .chat-box { flex: 1; min-height: 0; background: transparent; padding: 6px 2px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 10px; }
+    .msg-row { display: flex; flex-direction: column; width: 100%; }
     .msg-row.user { align-items: flex-end; }
     .msg-row.ai { align-items: flex-start; }
-    .msg-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .msg-bubble {
-      padding: 12px 15px;
-      border-radius: 14px;
-      font-size: 14px;
-      line-height: 1.65;
-      word-break: break-word;
-    }
-    .msg-row.user .msg-bubble {
-      max-width: 82%;
-      background: rgba(35, 43, 61, 0.92);
-      border: 1px solid var(--border);
-      color: #f8fafc;
-      border-bottom-right-radius: 4px;
-    }
-    .msg-row.ai .msg-bubble {
-      width: 100%;
-      background: rgba(19, 23, 32, 0.68);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 13px;
-      color: #e2e8f0;
-    }
-    .msg-bubble strong { color: #fff; }
-    .msg-bubble h4 { font-size: 14px; color: #93c5fd; margin: 10px 0 4px; }
-    .msg-bubble ul { padding-left: 18px; margin: 4px 0; }
-    .msg-bubble li { margin-bottom: 4px; }
-    .copy-mini {
-      background: rgba(19, 23, 32, 0.9);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .copy-mini:hover { border-color: var(--accent); color: #fff; }
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .chat-input-row input[type="text"] {
-      flex: 1; margin: 0; border-radius: 99px; padding: 13px 18px;
-      background: rgba(13, 16, 23, 0.92);
-    }
-    .chat-send-btn {
-      width: auto; padding: 13px 20px; border-radius: 99px; white-space: nowrap;
-    }
+    .msg-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .msg-bubble { padding: 12px 15px; border-radius: 14px; font-size: 14px; line-height: 1.65; word-break: break-word; }
+    .msg-row.user .msg-bubble { max-width: 82%; background: rgba(35, 43, 61, 0.92); border: 1px solid var(--border); color: #f8fafc; border-bottom-right-radius: 4px; }
+    .msg-row.ai .msg-bubble { width: 100%; background: rgba(19, 23, 32, 0.68); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 13px; color: #e2e8f0; }
+    .copy-mini { background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #e2e8f0; font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .chat-input-row { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+    .chat-input-row input[type="text"] { flex: 1; margin: 0; border-radius: 99px; padding: 13px 18px; background: rgba(13, 16, 23, 0.92); }
+    .chat-send-btn { width: auto; padding: 13px 20px; border-radius: 99px; white-space: nowrap; }
 
-    /* Slide Drawer Riwayat Chat */
-    .ai-drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .ai-drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .ai-drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .ai-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .ai-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(300px, 84vw);
-      z-index: 45;
-      background: #10141c;
-      border-right: 1.5px solid var(--border);
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 84vw); z-index: 45;
+      background: #10141c; border-right: 1.5px solid var(--border); padding: 16px 14px;
+      display: flex; flex-direction: column; gap: 12px; transform: translateX(-100%); transition: transform 0.22s ease;
     }
     .ai-drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .drawer-list {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: #0d1017;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 9px 10px;
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .history-item.active {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.16);
-    }
-    .history-title {
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      text-align: left;
-      font-weight: 600;
-    }
-    .history-del {
-      background: transparent;
-      border: none;
-      color: #fca5a5;
-      font-size: 13px;
-      cursor: pointer;
-      padding: 0 4px;
-    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+    .drawer-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .history-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #0d1017; border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; color: var(--text); font-size: 12px; cursor: pointer; }
+    .history-item.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.16); }
+    .history-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; }
+    .history-del { background: transparent; border: none; color: #fca5a5; font-size: 13px; cursor: pointer; padding: 0 4px; }
 
     /* ================= MODAL DANA PREMIUM ================= */
-    #premiumModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.75);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    #premiumModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75); align-items: center; justify-content: center; padding: 16px; }
     #premiumModal.open { display: flex; }
 
     /* ================= BOTTOM NAV ================= */
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      height: 62px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; height: 62px;
       background: #10141c; border-top: 1.5px solid var(--border);
       display: flex; justify-content: space-around; align-items: center; padding: 6px 4px;
     }
-    .nav-item {
-      flex: 1; text-align: center; color: var(--muted); font-size: 10px;
-      font-weight: 600; cursor: pointer; padding: 8px 2px; border-radius: 8px;
-    }
+    .nav-item { flex: 1; text-align: center; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; padding: 8px 2px; border-radius: 8px; }
     .nav-item.active { color: #fff; background: rgba(59, 130, 246, 0.22); border: 1px solid var(--border); }
 
     #toast {
       position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: var(--success); color: #fff; padding: 9px 16px;
-      border-radius: 99px; font-size: 12px; font-weight: 600;
-      max-width: 90vw; text-align: center;
+      background: var(--success); color: #fff; padding: 9px 16px; border-radius: 99px;
+      font-size: 12px; font-weight: 600; max-width: 90vw; text-align: center;
       opacity: 0; pointer-events: none; transition: 0.25s; z-index: 70;
     }
     #toast.show { opacity: 1; }
@@ -681,50 +457,31 @@
 </head>
 <body>
 
-  <!-- ================= HALAMAN LOGIN / DAFTAR ================= -->
+  <!-- ================= AUTH SCREEN ================= -->
   <section id="authScreen">
     <div class="auth-card">
       <div class="auth-brand">PGL <span>COMUNITY CREATOR</span></div>
       <p class="auth-sub">Silakan daftar atau login terlebih dahulu untuk mengakses tools kreator.</p>
-
       <div class="auth-tabs">
         <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
         <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Daftar Akun</button>
       </div>
-
       <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label>Username atau Email</label>
-          <input type="text" id="loginUser" placeholder="Masukkan username / email" required />
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="loginPass" placeholder="Masukkan password" required />
-        </div>
+        <div class="form-group"><label>Username atau Email</label><input type="text" id="loginUser" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" required /></div>
         <button type="submit" class="btn">Masuk ke Web</button>
       </form>
-
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label>Nama / Username</label>
-          <input type="text" id="regName" placeholder="Contoh: ArikCreator" required />
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="regEmail" placeholder="nama@email.com" required />
-        </div>
-        <div class="form-group">
-          <label>Password (min. 6 karakter)</label>
-          <input type="password" id="regPass" placeholder="Buat password" minlength="6" required />
-        </div>
+        <div class="form-group"><label>Nama / Username</label><input type="text" id="regName" required /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" required /></div>
+        <div class="form-group"><label>Password (min. 6 karakter)</label><input type="password" id="regPass" minlength="6" required /></div>
         <button type="submit" class="btn" style="background:var(--success);">Daftar Sekarang</button>
       </form>
-
       <div id="authMsg" class="auth-msg"></div>
     </div>
   </section>
 
-  <!-- ================= HALAMAN UTAMA (SETELAH LOGIN) ================= -->
+  <!-- ================= MAIN APP ================= -->
   <div id="appScreen">
     <header>
       <div class="brand">PGL <span>COMUNITY CREATOR</span></div>
@@ -735,90 +492,91 @@
     </header>
 
     <main>
-      <!-- HALAMAN AWAL: MENU DI ATAS, LOGO DI BAWAH, PROMOSI PALING BAWAH -->
+      <!-- HALAMAN AWAL: CAROUSEL 2 HALAMAN + LOGO + PROMOSI -->
       <section id="page-home" class="page active">
-        <div class="menu-grid">
-          <button type="button" class="menu-tile" onclick="openPage('ai')">
-            <div class="menu-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
-              </svg>
+        <div class="menu-pager-wrap">
+          <div class="menu-track" id="menuTrack" onscroll="syncMenuDots()">
+            <!-- Slide 1 -->
+            <div class="menu-page">
+              <button type="button" class="menu-tile" onclick="openPage('ai')">
+                <div class="menu-icon">✦</div>
+                <div class="menu-label">AI</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="openPage('pin')">
+                <div class="menu-icon">↓</div>
+                <div class="menu-label">downdpin</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="openPage('photo')">
+                <div class="menu-icon">🖼</div>
+                <div class="menu-label">photo to url</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="openPage('video')">
+                <div class="menu-icon">🎬</div>
+                <div class="menu-label">video to url</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="openPage('tt')">
+                <div class="menu-icon">♪</div>
+                <div class="menu-label">tiktok no wm</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="openPage('ig')">
+                <div class="menu-icon">◎</div>
+                <div class="menu-label">ig no wm</div>
+              </button>
             </div>
-            <div class="menu-label">AI</div>
-          </button>
 
-          <button type="button" class="menu-tile" onclick="openPage('pin')">
-            <div class="menu-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v10M8.5 13.5L12 17l3.5-3.5"/>
-              </svg>
+            <!-- Slide 2 (Geser ke kanan) -->
+            <div class="menu-page">
+              <button type="button" class="menu-tile" onclick="openPage('faceswap')">
+                <div class="menu-icon">🎭</div>
+                <div class="menu-label">AI Face Swap</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 2 siap diisi')">
+                <div class="menu-icon">+</div>
+                <div class="menu-label">Fitur Baru 2</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 3 siap diisi')">
+                <div class="menu-icon">+</div>
+                <div class="menu-label">Fitur Baru 3</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 4 siap diisi')">
+                <div class="menu-icon">+</div>
+                <div class="menu-label">Fitur Baru 4</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 5 siap diisi')">
+                <div class="menu-icon">+</div>
+                <div class="menu-label">Fitur Baru 5</div>
+              </button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 6 siap diisi')">
+                <div class="menu-icon">+</div>
+                <div class="menu-label">Fitur Baru 6</div>
+              </button>
             </div>
-            <div class="menu-label">downdpin</div>
-          </button>
+          </div>
 
-          <button type="button" class="menu-tile" onclick="openPage('photo')">
-            <div class="menu-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <circle cx="8.5" cy="9.5" r="1.5"/>
-                <path d="M21 16l-5-5-6 6-2-2-5 5"/>
-              </svg>
-            </div>
-            <div class="menu-label">photo to url</div>
-          </button>
-
-          <button type="button" class="menu-tile" onclick="openPage('video')">
-            <div class="menu-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="5" width="14" height="14" rx="2"/>
-                <path d="M17 9l4-2v10l-4-2V9z"/>
-              </svg>
-            </div>
-            <div class="menu-label">video to url</div>
-          </button>
-
-          <button type="button" class="menu-tile" onclick="openPage('tt')">
-            <div class="menu-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
-              </svg>
-            </div>
-            <div class="menu-label">tiktok no wm</div>
-          </button>
-
-          <button type="button" class="menu-tile" onclick="openPage('ig')">
-            <div class="menu-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1"/>
-              </svg>
-            </div>
-            <div class="menu-label">ig no wm</div>
-          </button>
+          <div class="menu-dots">
+            <button type="button" class="menu-dot active" data-dot="0" onclick="goMenuPage(0)" aria-label="Halaman 1"></button>
+            <button type="button" class="menu-dot" data-dot="1" onclick="goMenuPage(1)" aria-label="Halaman 2"></button>
+          </div>
         </div>
 
-        <!-- Logo / media hero tepat di bawah grid menu (video to url) -->
         <div class="hero-logo">
           <div class="hero-mark" id="heroLogoBox">PGL COMUNITY CREATOR</div>
         </div>
 
-        <!-- Kartu Promosi Prem digeser agak ke bawah -->
         <div class="card promo-card">
           <h2>Promosi Prem &amp; Keuntungannya</h2>
           <ul class="info-list">
             <li class="info-item">
               <strong>Paket Prem — Rp 10.000 / 2 Minggu</strong>
-              Akses ARIK AI <strong>tanpa batas harian</strong> (member gratis dibatasi 10 chat/hari). Pembayaran via DANA <code>083165709757</code>.
+              Akses ARIK AI &amp; AI Face Swap <strong>tanpa batas harian</strong>. Pembayaran via DANA <code>083165709757</code>.
             </li>
             <li class="info-item">
               <strong>Keuntungan User Prem</strong>
-              Chat &amp; suara ARIK AI bebas limit, prioritas akses tools downloader/converter, serta masa aktif tercatat jelas (tanggal beli &amp; tanggal berakhir).
+              Bebas limit harian, prioritas akses tools, serta masa aktif tercatat jelas (tanggal beli &amp; tanggal berakhir).
             </li>
             <li class="info-item">
               <strong>Cara Konfirmasi Manual</strong>
-              Transfer Rp 10.000 ke DANA <code>083165709757</code>, screenshot bukti transfer, lalu kirim ke WA Dev <code>083179572446</code> untuk diaktifkan.
+              Transfer Rp 10.000 ke DANA <code>083165709757</code>, SS bukti, lalu kirim ke WA Dev <code>083179572446</code>.
             </li>
           </ul>
           <div class="promo-actions">
@@ -830,13 +588,81 @@
         </div>
       </section>
 
-      <!-- MENU 1: FULL-SCREEN ARIK AI + DRAWER RIWAYAT -->
+      <!-- HALAMAN 2: AI FACE SWAP -->
+      <section id="page-faceswap" class="page">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h2 style="margin:0;">AI Face Swap</h2>
+            <button type="button" class="copy-mini" onclick="openPage('home')">← Kembali</button>
+          </div>
+          <p class="desc">Upload <strong>Foto Target</strong> (muka yang mau diubah) dan <strong>Foto Referensi</strong> (wajah sumber), lalu proses lewat <code>/api/face-swap</code>.</p>
+
+          <div class="swap-grid">
+            <div>
+              <label class="upload-drop" for="swapTargetInput">
+                <strong>1. Foto Target</strong>
+                <span>Muka yang mau diubah</span>
+              </label>
+              <input type="file" id="swapTargetInput" accept="image/*" style="display:none;" onchange="handleSwapFile('target', event)" />
+              <img id="swapTargetPreview" class="photo-preview" alt="Preview target" />
+            </div>
+
+            <div>
+              <label class="upload-drop" for="swapSourceInput">
+                <strong>2. Foto Referensi</strong>
+                <span>Wajah sumber</span>
+              </label>
+              <input type="file" id="swapSourceInput" accept="image/*" style="display:none;" onchange="handleSwapFile('source', event)" />
+              <img id="swapSourcePreview" class="photo-preview" alt="Preview referensi" />
+            </div>
+          </div>
+
+          <div class="swap-opts">
+            <div class="form-group" style="margin:0;">
+              <label>Gaya Rambut</label>
+              <select id="swapHairMode">
+                <option value="keep">Pertahankan Target</option>
+                <option value="blend">Blend Natural</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Kualitas</label>
+              <select id="swapQuality">
+                <option value="hd">HD Super</option>
+                <option value="standard">Standar</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Mode</label>
+              <select id="swapMode">
+                <option value="natural">Natural Swap</option>
+                <option value="strict">Identitas Ketat</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn" id="swapBtn" onclick="runFaceSwap()">Generate Face Swap</button>
+          <div id="swapError" class="error-box"></div>
+
+          <div id="swapResultBox">
+            <h3 style="margin-bottom:8px;">Hasil AI Face Swap</h3>
+            <img id="swapResultImg" class="photo-preview" style="display:block;" alt="Hasil Face Swap" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="swapDownloadBtn" class="btn" style="flex:1;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer" download="pgl-faceswap.png">
+                Download Hasil
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copySwapResultUrl()">Salin URL</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARIK AI -->
       <section id="page-ai" class="page ai-full">
         <div class="ai-bg-media" id="aiBgMedia"></div>
         <div class="ai-bg-scrim"></div>
-
         <div class="ai-drawer-backdrop" id="aiDrawerBackdrop" onclick="closeAiDrawer()"></div>
-        <aside class="ai-drawer" id="aiDrawer" aria-label="Riwayat Chat ARIK AI">
+        <aside class="ai-drawer" id="aiDrawer">
           <div class="drawer-head">
             <strong style="font-size:14px;">Riwayat Chat</strong>
             <button type="button" class="copy-mini" onclick="closeAiDrawer()">✕</button>
@@ -845,21 +671,16 @@
           <div class="drawer-list" id="aiHistoryList"></div>
           <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="backFromAi()">← Kembali ke Home</button>
         </aside>
-
         <div class="ai-shell">
           <div class="ai-top">
             <div class="ai-top-left">
-              <button type="button" class="hamburger-btn" onclick="openAiDrawer()" title="Menu & Riwayat">☰</button>
+              <button type="button" class="hamburger-btn" onclick="openAiDrawer()">☰</button>
               <button type="button" class="copy-mini" onclick="backFromAi()">← Kembali</button>
               <h2 style="margin:0;font-size:16px;">ARIK AI</h2>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
-            </div>
+            <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
           </div>
-
           <div class="chat-box" id="chatBox"></div>
-
           <form class="chat-input-row" onsubmit="askAI(event)">
             <input type="text" id="aiInput" placeholder="Ketik apa aja, jangan malu-malu..." autocomplete="off" />
             <button type="submit" class="btn chat-send-btn" id="aiBtn">Kirim</button>
@@ -868,105 +689,59 @@
         </div>
       </section>
 
-      <!-- MENU 2: PINTEREST DOWNLOADER -->
+      <!-- PINTEREST / TIKTOK / IG / PHOTO / VIDEO / PROFILE -->
       <section id="page-pin" class="page">
         <div class="card">
           <h2>Pinterest Video Downloader</h2>
-          <p class="desc">Tempel link video Pinterest (pin.it / pinterest.com) untuk ambil video kualitas HD tanpa watermark.</p>
-          <div class="form-group">
-            <input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" />
-          </div>
+          <div class="form-group"><input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" /></div>
           <button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button>
           <div id="pinError" class="error-box"></div>
-
-          <div id="pinResult">
-            <video id="pinVideo" controls playsinline></video>
-            <a id="pinDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-pinterest-hd.mp4" target="_blank" rel="noopener noreferrer">
-              Download Video HD (.MP4)
-            </a>
-          </div>
+          <div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div>
         </div>
       </section>
 
-      <!-- MENU 3: TIKTOK NO WATERMARK -->
       <section id="page-tt" class="page">
         <div class="card">
           <h2>TikTok Downloader (No WM)</h2>
-          <p class="desc">Tempel link TikTok (tiktok.com / vm.tiktok.com / vt.tiktok.com) untuk mengambil video tanpa watermark.</p>
-          <div class="form-group">
-            <input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" />
-          </div>
+          <div class="form-group"><input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" /></div>
           <button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button>
           <div id="ttError" class="error-box"></div>
-
-          <div id="ttResult">
-            <video id="ttVideo" controls playsinline></video>
-            <a id="ttDownloadLink" class="btn" style="display:block; text-align:center; text-decoration:none; background:var(--success);" download="pgl-tiktok-no-wm.mp4" target="_blank" rel="noopener noreferrer">
-              Download Video (.MP4)
-            </a>
-          </div>
+          <div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div>
         </div>
       </section>
 
-      <!-- MENU 3B: INSTAGRAM NO WATERMARK -->
       <section id="page-ig" class="page">
         <div class="card">
           <h2>Instagram Downloader (No WM)</h2>
-          <p class="desc">Tempel link Reels atau postingan publik Instagram untuk mengambil video/foto.</p>
-          <div class="form-group">
-            <input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" />
-          </div>
+          <div class="form-group"><input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" /></div>
           <button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button>
           <div id="igError" class="error-box"></div>
           <div id="igResult"></div>
         </div>
       </section>
 
-      <!-- MENU 4: PHOTO TO URL -->
       <section id="page-photo" class="page">
         <div class="card">
           <h2>Photo to URL</h2>
-          <p class="desc">Pilih foto dari galeri HP untuk mengupload ke Supabase Storage dan mendapatkan URL pendek publik.</p>
-
-          <label class="upload-drop" for="photoInput">
-            <strong>Pilih Foto (JPG, PNG, WEBP)</strong>
-            <span>Ketuk di sini untuk membuka galeri perangkat</span>
-          </label>
+          <label class="upload-drop" for="photoInput"><strong>Pilih Foto</strong><span>JPG, PNG, WEBP</span></label>
           <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoFile(event)" />
-
           <img id="photoPreview" class="photo-preview" alt="Preview foto" />
-          <textarea id="photoUrlOut" class="url-output" readonly placeholder="Hasil URL foto akan muncul di sini..."></textarea>
-
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn" onclick="copyPhotoUrl()">Salin URL</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="clearPhotoUrl()">Reset</button>
-          </div>
+          <textarea id="photoUrlOut" class="url-output" readonly placeholder="Hasil URL foto..."></textarea>
+          <div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyPhotoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearPhotoUrl()">Reset</button></div>
         </div>
       </section>
 
-      <!-- MENU 5: VIDEO TO URL -->
       <section id="page-video" class="page">
         <div class="card">
           <h2>Video to URL</h2>
-          <p class="desc">Pilih video dari galeri HP untuk mengupload ke Supabase Storage dan mendapatkan URL pendek publik.</p>
-
-          <label class="upload-drop" for="videoInput">
-            <strong>Pilih Video (MP4, WEBM, MOV)</strong>
-            <span>Ketuk di sini untuk memilih video dari perangkat</span>
-          </label>
+          <label class="upload-drop" for="videoInput"><strong>Pilih Video</strong><span>MP4, WEBM, MOV</span></label>
           <input type="file" id="videoInput" accept="video/*" style="display:none;" onchange="handleVideoFile(event)" />
-
           <video id="videoPreview" class="video-preview" controls playsinline></video>
-          <textarea id="videoUrlOut" class="url-output" readonly placeholder="Hasil URL video akan muncul di sini..."></textarea>
-
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn" onclick="copyVideoUrl()">Salin URL</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="clearVideoUrl()">Reset</button>
-          </div>
+          <textarea id="videoUrlOut" class="url-output" readonly placeholder="Hasil URL video..."></textarea>
+          <div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyVideoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearVideoUrl()">Reset</button></div>
         </div>
       </section>
 
-      <!-- MENU 6: PROFIL & PANEL DEVELOPER -->
       <section id="page-profile" class="page">
         <div class="card">
           <h2>Profil Akun</h2>
@@ -979,79 +754,42 @@
               <div class="prem-meta" id="profilePremExpiry"></div>
             </div>
           </div>
-
           <form onsubmit="saveProfileName(event)">
-            <div class="form-group">
-              <label>Nama Tampilan</label>
-              <input type="text" id="profileNameInput" required />
-            </div>
+            <div class="form-group"><label>Nama Tampilan</label><input type="text" id="profileNameInput" required /></div>
             <button type="submit" class="btn btn-secondary">Simpan Nama Profil</button>
           </form>
 
-          <!-- Khusus Akun Developer -->
           <div class="dev-panel" id="devLogoPanel">
             <h3>Developer — Kelola User Prem (2 Minggu / Rp 10.000)</h3>
-            <p class="desc">Tambah, perpanjang, atau hapus status Prem berdasarkan email. Tanggal berakhir otomatis +14 hari (bisa diubah).</p>
-            <div class="form-group">
-              <label>Email User</label>
-              <input type="email" id="devPremEmailInput" placeholder="user@email.com" />
-            </div>
+            <div class="form-group"><label>Email User</label><input type="email" id="devPremEmailInput" placeholder="user@email.com" /></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <div class="form-group">
-                <label>Tanggal Pembelian</label>
-                <input type="date" id="devPremStartInput" onchange="syncPremEndDefault()" />
-              </div>
-              <div class="form-group">
-                <label>Tanggal Berakhir</label>
-                <input type="date" id="devPremEndInput" />
-              </div>
+              <div class="form-group"><label>Tanggal Pembelian</label><input type="date" id="devPremStartInput" onchange="syncPremEndDefault()" /></div>
+              <div class="form-group"><label>Tanggal Berakhir</label><input type="date" id="devPremEndInput" /></div>
             </div>
             <button type="button" class="btn" onclick="grantOrUpdatePremUser()">Jadikan / Perpanjang User Prem</button>
             <div id="devPremList" class="info-list" style="margin-top:12px;"></div>
 
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
-              <h3>Developer — Ubah Media Tengah (Link Foto / MP4)</h3>
-              <p class="desc">Khusus <code>arikstor999@gmail.com</code>. Tempel link foto atau <code>.mp4</code> tanpa upload file.</p>
-
-              <div class="logo-preview-wrap">
-                <div class="logo-preview-box" id="devLogoPreviewBox">PGL COMUNITY CREATOR</div>
+              <h3>Developer — Media Tengah &amp; Tema AI</h3>
+              <div class="logo-preview-wrap"><div class="logo-preview-box" id="devLogoPreviewBox">PGL COMUNITY CREATOR</div></div>
+              <div class="form-group"><label>Link Foto / MP4 Media Tengah</label><input type="text" id="devLogoUrlInput" oninput="syncDevLogoPreview()" /></div>
+              <div class="form-group"><label>Teks Cadangan</label><input type="text" id="devBrandMarkInput" maxlength="32" /></div>
+              <div class="logo-preview-wrap"><div class="logo-preview-box" id="devAiThemePreviewBox">Default Dark</div></div>
+              <div class="form-group"><label>Link Foto / MP4 Tema ARIK AI</label><input type="text" id="devAiThemeUrlInput" oninput="syncDevAiThemePreview()" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn" id="saveLogoBtn" onclick="saveSiteLogo()">Simpan Media &amp; Tema</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearSiteLogoLink()">Kosongkan Media</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearAiThemeLink()">Kosongkan Tema</button>
               </div>
-
-              <div class="form-group">
-                <label>Link Foto atau MP4 Media Tengah</label>
-                <input type="text" id="devLogoUrlInput" placeholder="https://.../foto.jpg atau https://.../video.mp4" oninput="syncDevLogoPreview()" />
-              </div>
-              <div class="form-group">
-                <label>Teks Cadangan (jika link kosong)</label>
-                <input type="text" id="devBrandMarkInput" maxlength="32" placeholder="PGL COMUNITY CREATOR" />
-              </div>
+              <div id="devLogoError" class="error-box"></div>
             </div>
 
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
-              <h3>Developer — Tema Obrolan ARIK AI (Link Foto / MP4)</h3>
-              <p class="desc">Background obrolan ARIK AI memakai link foto atau <code>.mp4</code> seperti media tengah.</p>
-              <div class="logo-preview-wrap">
-                <div class="logo-preview-box" id="devAiThemePreviewBox">Default Dark</div>
-              </div>
-              <div class="form-group">
-                <label>Link Foto atau MP4 Tema Obrolan</label>
-                <input type="text" id="devAiThemeUrlInput" placeholder="https://.../bg-chat.jpg atau https://.../bg-chat.mp4" oninput="syncDevAiThemePreview()" />
-              </div>
-            </div>
-
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn" id="saveLogoBtn" onclick="saveSiteLogo()">Simpan Media &amp; Tema</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="clearSiteLogoLink()">Kosongkan Media</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="clearAiThemeLink()">Kosongkan Tema</button>
-            </div>
-            <div id="devLogoError" class="error-box"></div>
-
-            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <h3 style="margin:0;">Monitoring Device Login</h3>
                 <button type="button" class="copy-mini" onclick="loadDeviceLogs()">Refresh</button>
               </div>
-              <div id="devDeviceSummary" class="desc" style="margin-bottom:8px;">Memuat data device...</div>
+              <div id="devDeviceSummary" class="desc">Memuat data device...</div>
               <ul id="devDeviceList" class="info-list"></ul>
             </div>
           </div>
@@ -1069,21 +807,19 @@
     </nav>
   </div>
 
-  <!-- ================= MODAL UPGRADE PREM (DANA ONLY) ================= -->
+  <!-- MODAL UPGRADE PREM -->
   <div id="premiumModal">
     <div class="card" style="width:100%;max-width:410px;margin:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 style="margin:0;">Upgrade User Prem (Rp 10.000 / 2 Minggu)</h3>
         <button type="button" class="copy-mini" onclick="closePremiumModal()">✕</button>
       </div>
-      <p class="desc" style="margin-bottom:10px;">
-        Transfer ke nomor <strong>DANA</strong> di bawah, lalu screenshot bukti transfer dan kirim ke WhatsApp Dev untuk konfirmasi manual.
-      </p>
+      <p class="desc">Transfer ke DANA di bawah, SS bukti, lalu kirim ke WA Dev untuk diaktifkan.</p>
       <div class="info-item" style="margin-bottom:12px;">
         <strong>Nomor DANA Resmi</strong>
         <code>083165709757</code>
         <button type="button" class="copy-mini" style="margin-left:6px;" onclick="copyDanaNumber()">Salin</button><br/>
-        <span style="color:var(--muted);font-size:11px;">WhatsApp Dev: 083179572446 · Masa aktif: 14 hari</span>
+        <span style="color:var(--muted);font-size:11px;">WA Dev: 083179572446 · Masa aktif: 14 hari</span>
       </div>
       <a id="waConfirmPremBtn" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">
         Kirim SS Bukti ke WA Dev
@@ -1094,7 +830,6 @@
   <div id="toast">Berhasil disalin!</div>
 
   <script>
-    // ================= KONFIGURASI SUPABASE & PREM =================
     const SUPABASE_URL = 'https://prwgrhozkutuxjrhbvgt.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_U9R7ZAXuCkD8ENcJ48_zyA_YsUgy5n5';
     const MEDIA_BUCKET = 'video';
@@ -1104,6 +839,7 @@
     const AI_THEME_LOCAL_KEY = 'pgl_ai_theme_url';
     const PREM_USERS_KEY = 'pgl_prem_users';
     const AI_FREE_DAILY_LIMIT = 10;
+    const SWAP_FREE_DAILY_LIMIT = 3;
 
     let currentSiteConfig = {
       id: 'home',
@@ -1114,6 +850,19 @@
       wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H'
     };
 
+    function goMenuPage(index) {
+      const track = document.getElementById('menuTrack');
+      if (!track) return;
+      track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
+    }
+
+    function syncMenuDots() {
+      const track = document.getElementById('menuTrack');
+      if (!track || !track.clientWidth) return;
+      const activeIdx = Math.round(track.scrollLeft / track.clientWidth);
+      document.querySelectorAll('.menu-dot').forEach((dot, i) => dot.classList.toggle('active', i === activeIdx));
+    }
+
     function isVideoUrl(url) {
       const clean = String(url || '').split('?')[0].toLowerCase();
       return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
@@ -1122,368 +871,187 @@
     function renderLogoMedia(container, url, fallbackText) {
       if (!container) return;
       const trimmed = String(url || '').trim();
-      if (!trimmed) {
-        container.textContent = fallbackText || 'PGL COMUNITY CREATOR';
-        return;
-      }
-      if (isVideoUrl(trimmed)) {
-        container.innerHTML = `<video src="${trimmed}" autoplay loop muted playsinline></video>`;
-      } else {
-        container.innerHTML = `<img src="${trimmed}" alt="Media PGL COMUNITY CREATOR" />`;
-      }
+      if (!trimmed) { container.textContent = fallbackText || 'PGL COMUNITY CREATOR'; return; }
+      container.innerHTML = isVideoUrl(trimmed)
+        ? `<video src="${trimmed}" autoplay loop muted playsinline></video>`
+        : `<img src="${trimmed}" alt="Media PGL COMUNITY CREATOR" />`;
     }
 
     function renderAiBackgroundMedia(url) {
       const box = document.getElementById('aiBgMedia');
       if (!box) return;
       const trimmed = String(url || '').trim();
-      if (!trimmed) {
-        box.innerHTML = '';
-        return;
-      }
-      if (isVideoUrl(trimmed)) {
-        box.innerHTML = `<video src="${trimmed}" autoplay loop muted playsinline></video>`;
-      } else {
-        box.innerHTML = `<img src="${trimmed}" alt="Tema Obrolan ARIK AI" />`;
-      }
+      if (!trimmed) { box.innerHTML = ''; return; }
+      box.innerHTML = isVideoUrl(trimmed)
+        ? `<video src="${trimmed}" autoplay loop muted playsinline></video>`
+        : `<img src="${trimmed}" alt="Tema Obrolan ARIK AI" />`;
     }
 
     function applySiteConfigToUI(cfg) {
       const localTheme = localStorage.getItem(AI_THEME_LOCAL_KEY) || '';
-      currentSiteConfig = {
-        ...currentSiteConfig,
-        ...cfg,
-        ai_theme_url: String(cfg?.ai_theme_url ?? cfg?.chat_bg_url ?? localTheme ?? '').trim()
-      };
-
-      renderLogoMedia(
-        document.getElementById('heroLogoBox'),
-        currentSiteConfig.logo_url,
-        currentSiteConfig.brand_mark || 'PGL COMUNITY CREATOR'
-      );
+      currentSiteConfig = { ...currentSiteConfig, ...cfg, ai_theme_url: String(cfg?.ai_theme_url ?? cfg?.chat_bg_url ?? localTheme ?? '').trim() };
+      renderLogoMedia(document.getElementById('heroLogoBox'), currentSiteConfig.logo_url, currentSiteConfig.brand_mark);
       renderAiBackgroundMedia(currentSiteConfig.ai_theme_url);
-
       const waEl = document.querySelector('#page-home .wa-link');
       if (waEl) {
         if (currentSiteConfig.wa_label) waEl.textContent = currentSiteConfig.wa_label;
         if (currentSiteConfig.wa_url) waEl.href = currentSiteConfig.wa_url;
       }
-
-      const urlInput = document.getElementById('devLogoUrlInput');
-      const markInput = document.getElementById('devBrandMarkInput');
-      const aiThemeInput = document.getElementById('devAiThemeUrlInput');
-      if (urlInput) urlInput.value = currentSiteConfig.logo_url || '';
-      if (markInput) markInput.value = currentSiteConfig.brand_mark || 'PGL COMUNITY CREATOR';
-      if (aiThemeInput) aiThemeInput.value = currentSiteConfig.ai_theme_url || '';
+      const u = document.getElementById('devLogoUrlInput');
+      const m = document.getElementById('devBrandMarkInput');
+      const t = document.getElementById('devAiThemeUrlInput');
+      if (u) u.value = currentSiteConfig.logo_url || '';
+      if (m) m.value = currentSiteConfig.brand_mark || 'PGL COMUNITY CREATOR';
+      if (t) t.value = currentSiteConfig.ai_theme_url || '';
       syncDevLogoPreview();
       syncDevAiThemePreview();
     }
 
     async function loadSiteConfig() {
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/site_config?id=eq.home&select=*`,
-          {
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-            }
-          }
-        );
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home&select=*`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
         if (!res.ok) return;
         const rows = await res.json();
-        if (rows && rows[0]) {
-          const row = rows[0];
-          const remoteTheme = String(row.ai_theme_url ?? row.chat_bg_url ?? '').trim();
+        if (rows?.[0]) {
+          const remoteTheme = String(rows[0].ai_theme_url ?? rows[0].chat_bg_url ?? '').trim();
           if (remoteTheme) localStorage.setItem(AI_THEME_LOCAL_KEY, remoteTheme);
-          applySiteConfigToUI(row);
+          applySiteConfigToUI(rows[0]);
         }
       } catch {}
     }
 
-    // ================= USER PREM & KUOTA =================
-    function toDateInputValue(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    // ================= PREM & KUOTA =================
+    function toDateInputValue(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
     function addDaysToDateInput(dateStr, days) {
       const base = dateStr ? new Date(`${dateStr}T00:00:00`) : new Date();
       base.setDate(base.getDate() + days);
       return toDateInputValue(base);
     }
-
     function syncPremEndDefault() {
-      const startVal = document.getElementById('devPremStartInput')?.value || toDateInputValue(new Date());
-      const endEl = document.getElementById('devPremEndInput');
-      if (endEl) endEl.value = addDaysToDateInput(startVal, 14);
+      const s = document.getElementById('devPremStartInput')?.value || toDateInputValue(new Date());
+      const e = document.getElementById('devPremEndInput');
+      if (e) e.value = addDaysToDateInput(s, 14);
     }
-
     function getPremUsers() {
-      try {
-        const list = JSON.parse(localStorage.getItem(PREM_USERS_KEY) || '[]');
-        return Array.isArray(list) ? list : [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(PREM_USERS_KEY) || '[]'); } catch { return []; }
     }
-
-    function savePremUsers(list) {
-      localStorage.setItem(PREM_USERS_KEY, JSON.stringify(list));
-    }
-
+    function savePremUsers(list) { localStorage.setItem(PREM_USERS_KEY, JSON.stringify(list)); }
     function getPremRecord(email) {
-      const target = String(email || '').trim().toLowerCase();
-      if (!target) return null;
-      return getPremUsers().find(u => String(u.email || '').toLowerCase() === target) || null;
+      const t = String(email || '').trim().toLowerCase();
+      return getPremUsers().find(u => String(u.email || '').toLowerCase() === t) || null;
     }
-
     function isPremActive(email) {
       const rec = getPremRecord(email);
-      if (!rec || !rec.expires_at) return false;
-      const endTime = new Date(`${rec.expires_at}T23:59:59`).getTime();
-      return Date.now() <= endTime;
+      if (!rec?.expires_at) return false;
+      return Date.now() <= new Date(`${rec.expires_at}T23:59:59`).getTime();
     }
-
-    function hasUnlimitedAi(session) {
+    function hasUnlimitedAccess(session) {
       if (!session?.email) return false;
-      if (isDeveloperSession(session)) return true;
-      return isPremActive(session.email);
+      return isDeveloperSession(session) || isPremActive(session.email);
     }
-
     function grantOrUpdatePremUser() {
       const session = getSession();
       if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
-
       const email = (document.getElementById('devPremEmailInput').value || '').trim().toLowerCase();
+      if (!email || !email.includes('@')) return showToast('Masukkan email valid.');
       const purchasedAt = document.getElementById('devPremStartInput').value || toDateInputValue(new Date());
       const expiresAt = document.getElementById('devPremEndInput').value || addDaysToDateInput(purchasedAt, 14);
-
-      if (!email || !email.includes('@')) {
-        return showToast('Masukkan email user yang valid.');
-      }
-
       const list = getPremUsers().filter(u => String(u.email || '').toLowerCase() !== email);
-      list.unshift({
-        email,
-        purchased_at: purchasedAt,
-        expires_at: expiresAt,
-        plan: 'Rp 10.000 / 2 Minggu'
-      });
+      list.unshift({ email, purchased_at: purchasedAt, expires_at: expiresAt });
       savePremUsers(list);
       renderDevPremList();
       renderProfileUI(session);
       showToast(`User Prem aktif: ${email}`);
     }
-
     function deletePremUser(email) {
       const session = getSession();
       if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
-
       const target = String(email || '').toLowerCase();
-      const list = getPremUsers().filter(u => String(u.email || '').toLowerCase() !== target);
-      savePremUsers(list);
+      savePremUsers(getPremUsers().filter(u => String(u.email || '').toLowerCase() !== target));
       renderDevPremList();
       renderProfileUI(session);
       showToast(`Status Prem dihapus: ${target}`);
     }
-
     function renderDevPremList() {
       const box = document.getElementById('devPremList');
       if (!box) return;
       const list = getPremUsers();
-      if (!list.length) {
-        box.innerHTML = '<li class="info-item">Belum ada User Prem terdaftar.</li>';
-        return;
-      }
+      if (!list.length) { box.innerHTML = '<li class="info-item">Belum ada User Prem terdaftar.</li>'; return; }
       box.innerHTML = list.map(u => {
         const active = isPremActive(u.email);
-        return `
-          <li class="prem-row">
-            <div>
-              <strong>${escapeHtml(u.email)}</strong>
-              <span class="${active ? 'prem-status-active' : 'prem-status-expired'}" style="margin-left:6px;">
-                ${active ? 'AKTIF' : 'EXPIRED'}
-              </span>
-              <div class="prem-meta">
-                Beli: ${escapeHtml(u.purchased_at || '-')} · Berakhir: ${escapeHtml(u.expires_at || '-')}
-              </div>
-            </div>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deletePremUser('${escapeHtml(u.email)}')">Hapus</button>
-          </li>
-        `;
+        return `<li class="prem-row"><div><strong>${escapeHtml(u.email)}</strong> <span class="${active ? 'prem-status-active' : 'prem-status-expired'}">${active ? 'AKTIF' : 'EXPIRED'}</span><div class="prem-meta">Beli: ${escapeHtml(u.purchased_at)} · Berakhir: ${escapeHtml(u.expires_at)}</div></div><button type="button" class="btn btn-danger btn-sm" onclick="deletePremUser('${escapeHtml(u.email)}')">Hapus</button></li>`;
       }).join('');
     }
-
     function getTodayKey() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
-
-    function getAiUsage(email) {
-      const key = `pgl_ai_usage_${String(email || 'guest').toLowerCase()}`;
+    function getDailyUsage(prefix, email) {
+      const key = `${prefix}_${String(email || 'guest').toLowerCase()}`;
       try {
-        const data = JSON.parse(localStorage.getItem(key) || '{}');
-        if (data.date !== getTodayKey()) return { date: getTodayKey(), count: 0 };
-        return { date: data.date, count: Number(data.count || 0) };
-      } catch {
-        return { date: getTodayKey(), count: 0 };
-      }
+        const d = JSON.parse(localStorage.getItem(key) || '{}');
+        return d.date === getTodayKey() ? { date: d.date, count: Number(d.count || 0) } : { date: getTodayKey(), count: 0 };
+      } catch { return { date: getTodayKey(), count: 0 }; }
     }
-
-    function incrementAiUsage(email) {
-      const key = `pgl_ai_usage_${String(email || 'guest').toLowerCase()}`;
-      const current = getAiUsage(email);
-      const next = { date: getTodayKey(), count: current.count + 1 };
+    function incrementDailyUsage(prefix, email) {
+      const key = `${prefix}_${String(email || 'guest').toLowerCase()}`;
+      const next = { date: getTodayKey(), count: getDailyUsage(prefix, email).count + 1 };
       localStorage.setItem(key, JSON.stringify(next));
       return next;
     }
 
     function openPremiumModal() {
-      const session = getSession();
-      const email = session?.email || '-';
-      const msg = encodeURIComponent(
-        `Halo Dev PGL, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}\n(Lampiran SS bukti transfer menyusul)`
-      );
+      const email = getSession()?.email || '-';
+      const msg = encodeURIComponent(`Halo Dev PGL, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}\n(Lampiran SS bukti transfer menyusul)`);
       document.getElementById('waConfirmPremBtn').href = `https://wa.me/${DEV_WA_NUMBER}?text=${msg}`;
       document.getElementById('premiumModal').classList.add('open');
     }
+    function closePremiumModal() { document.getElementById('premiumModal').classList.remove('open'); }
+    function copyDanaNumber() { navigator.clipboard.writeText(DANA_NUMBER).then(() => showToast('Nomor DANA disalin!')); }
 
-    function closePremiumModal() {
-      document.getElementById('premiumModal').classList.remove('open');
-    }
-
-    function copyDanaNumber() {
-      navigator.clipboard.writeText(DANA_NUMBER).then(() => showToast('Nomor DANA disalin!'));
-    }
-
-    // ================= LOGIKA DAFTAR & LOGIN =================
-    const USERS_KEY = 'pgl_users';
-    const SESSION_KEY = 'pgl_session';
-    const DEVICE_ID_KEY = 'pgl_device_id';
-
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-
-    function getSession() {
-      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
-      catch { return null; }
-    }
-
-    function getActiveUserLabel() {
-      const session = getSession();
-      return (session && String(session.name || '').trim()) || 'User';
-    }
-
-    function isDeveloperSession(session) {
-      return !!(session && String(session.email || '').toLowerCase() === DEV_EMAIL);
-    }
-
+    // ================= AUTH & DEVICE LOGS =================
+    const USERS_KEY = 'pgl_users', SESSION_KEY = 'pgl_session', DEVICE_ID_KEY = 'pgl_device_id';
+    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+    function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; } }
+    function getActiveUserLabel() { return (getSession()?.name || 'User').trim() || 'User'; }
+    function isDeveloperSession(s) { return !!(s && String(s.email || '').toLowerCase() === DEV_EMAIL); }
     function getOrCreateDeviceId() {
       let id = localStorage.getItem(DEVICE_ID_KEY);
-      if (!id) {
-        id = 'dev-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
-        localStorage.setItem(DEVICE_ID_KEY, id);
-      }
+      if (!id) { id = 'dev-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36); localStorage.setItem(DEVICE_ID_KEY, id); }
       return id;
     }
-
     function getDeviceLabel() {
       const ua = navigator.userAgent || '';
-      const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Unknown';
       const isMobile = /android|iphone|ipad|mobile/i.test(ua);
-      const browser = /edg/i.test(ua) ? 'Edge'
-        : /opr|opera/i.test(ua) ? 'Opera'
-        : /chrome|crios/i.test(ua) ? 'Chrome'
-        : /firefox|fxios/i.test(ua) ? 'Firefox'
-        : /safari/i.test(ua) ? 'Safari'
-        : 'Browser';
-      return `${isMobile ? 'HP' : 'Desktop'} · ${platform} · ${browser}`;
+      return `${isMobile ? 'HP' : 'Desktop'} · ${navigator.platform || 'Unknown'}`;
     }
-
     async function recordDeviceLogin(session) {
-      if (!session || !session.email) return;
-      const payload = {
-        device_id: getOrCreateDeviceId(),
-        email: String(session.email).toLowerCase(),
-        user_name: session.name || 'User',
-        device_label: getDeviceLabel(),
-        user_agent: (navigator.userAgent || '').slice(0, 240),
-        last_login: new Date().toISOString()
-      };
-
+      if (!session?.email) return;
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/device_logs?on_conflict=email,device_id`, {
           method: 'POST',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=minimal'
-          },
-          body: JSON.stringify(payload)
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ device_id: getOrCreateDeviceId(), email: session.email.toLowerCase(), user_name: session.name || 'User', device_label: getDeviceLabel(), user_agent: (navigator.userAgent || '').slice(0, 240), last_login: new Date().toISOString() })
         });
       } catch {}
     }
-
     async function loadDeviceLogs() {
-      const session = getSession();
-      if (!isDeveloperSession(session)) return;
-
+      if (!isDeveloperSession(getSession())) return;
       const summaryEl = document.getElementById('devDeviceSummary');
       const listEl = document.getElementById('devDeviceList');
-      summaryEl.textContent = 'Memuat data device...';
-
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`,
-          {
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-            }
-          }
-        );
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
         const rows = await res.json();
-
-        const uniqueDevices = new Set(rows.map(r => r.device_id));
-        summaryEl.textContent = `Total log: ${rows.length} · Device unik: ${uniqueDevices.size}`;
-
-        if (!rows.length) {
-          listEl.innerHTML = '<li class="info-item">Belum ada device yang tercatat.</li>';
-          return;
-        }
-
-        listEl.innerHTML = rows.map(r => {
-          const waktu = new Date(r.last_login).toLocaleString('id-ID');
-          return `
-            <li class="info-item">
-              <strong>${escapeHtml(r.user_name)} (${escapeHtml(r.email)})</strong>
-              ${escapeHtml(r.device_label)} · ID: <code>${escapeHtml(r.device_id)}</code><br/>
-              <span style="color:var(--muted);font-size:11px;">Login terakhir: ${escapeHtml(waktu)}</span>
-            </li>
-          `;
-        }).join('');
-      } catch (err) {
-        summaryEl.textContent = `Gagal memuat device logs (${err.message}).`;
-      }
+        summaryEl.textContent = `Total log: ${rows.length} · Device unik: ${new Set(rows.map(r => r.device_id)).size}`;
+        listEl.innerHTML = rows.length ? rows.map(r => `<li class="info-item"><strong>${escapeHtml(r.user_name)} (${escapeHtml(r.email)})</strong>${escapeHtml(r.device_label)} · <code>${escapeHtml(r.device_id)}</code></li>`).join('') : '<li class="info-item">Belum ada device.</li>';
+      } catch (e) { summaryEl.textContent = `Gagal memuat (${e.message}).`; }
     }
-
-    function setAuthMsg(text, type) {
-      const el = document.getElementById('authMsg');
-      el.textContent = text;
-      el.className = 'auth-msg ' + (type || '');
-    }
-
+    function setAuthMsg(t, type) { const el = document.getElementById('authMsg'); el.textContent = t; el.className = 'auth-msg ' + (type || ''); }
     function switchAuthTab(mode) {
       const isLogin = mode === 'login';
       document.getElementById('tabLogin').classList.toggle('active', isLogin);
@@ -1492,907 +1060,326 @@
       document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
       setAuthMsg('');
     }
-
     function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value;
-
-      const users = getUsers();
-      const idx = users.findIndex(u => u.email === email);
-      if (idx !== -1) {
-        users[idx] = { name, email, pass };
-        saveUsers(users);
-        setAuthMsg('Akun diperbarui! Silakan login.', 'ok');
-      } else {
-        users.push({ name, email, pass });
-        saveUsers(users);
-        setAuthMsg('Pendaftaran berhasil! Silakan login dengan akunmu.', 'ok');
-      }
-
-      document.getElementById('registerForm').reset();
-      setTimeout(() => {
-        switchAuthTab('login');
-        document.getElementById('loginUser').value = email;
-      }, 700);
+      const users = getUsers().filter(u => u.email !== email);
+      users.push({ name, email, pass });
+      saveUsers(users);
+      setAuthMsg('Pendaftaran berhasil! Silakan login.', 'ok');
+      setTimeout(() => { switchAuthTab('login'); document.getElementById('loginUser').value = email; }, 600);
     }
-
     function handleLogin(e) {
       e.preventDefault();
-      const userInput = document.getElementById('loginUser').value.trim().toLowerCase();
+      const uIn = document.getElementById('loginUser').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value;
-
-      const users = getUsers();
-      const found = users.find(
-        u => (u.email === userInput || u.name.toLowerCase() === userInput) && u.pass === pass
-      );
-
-      if (found) {
-        const session = { name: found.name, email: found.email };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        recordDeviceLogin(session);
-        checkSession();
-        return;
+      let found = getUsers().find(u => (u.email === uIn || u.name.toLowerCase() === uIn) && u.pass === pass);
+      if (!found && uIn === DEV_EMAIL && pass.length >= 6) {
+        found = { name: 'RIK DEV', email: DEV_EMAIL, pass };
+        saveUsers([...getUsers().filter(u => u.email !== DEV_EMAIL), found]);
       }
-
-      if (userInput === DEV_EMAIL && pass.length >= 6) {
-        const devUser = { name: 'RIK DEV', email: DEV_EMAIL, pass };
-        const nextUsers = users.filter(u => u.email !== DEV_EMAIL);
-        nextUsers.push(devUser);
-        saveUsers(nextUsers);
-        const session = { name: devUser.name, email: DEV_EMAIL };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        recordDeviceLogin(session);
-        checkSession();
-        return;
-      }
-
-      setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
-    }
-
-    function handleLogout() {
-      stopAiSpeech();
-      closeAiDrawer();
-      closePremiumModal();
-      localStorage.removeItem(SESSION_KEY);
-      document.getElementById('loginForm').reset();
-      setAuthMsg('Kamu sudah logout.', 'ok');
+      if (!found) return setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
+      const session = { name: found.name, email: found.email };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      recordDeviceLogin(session);
       checkSession();
     }
-
-    function syncChatUserLabels() {
-      const userLabel = getActiveUserLabel();
-      document.querySelectorAll('#chatBox .msg-row.user .msg-label').forEach(el => {
-        el.textContent = userLabel;
-      });
+    function handleLogout() {
+      stopAiSpeech(); closeAiDrawer(); closePremiumModal();
+      localStorage.removeItem(SESSION_KEY);
+      checkSession();
     }
-
     function renderProfileUI(session) {
       if (!session) return;
       const isDev = isDeveloperSession(session);
       const premRec = getPremRecord(session.email);
       const premActive = isPremActive(session.email);
-
       document.getElementById('profileName').textContent = session.name;
       document.getElementById('profileEmail').textContent = session.email;
       document.getElementById('profileNameInput').value = session.name;
       document.getElementById('profileAvatar').textContent = (session.name || 'P').slice(0, 1).toUpperCase();
-
       const badge = document.getElementById('profileRoleBadge');
       const expiryEl = document.getElementById('profilePremExpiry');
-      if (isDev) {
-        badge.textContent = 'Developer (Unlimited)';
-        badge.className = 'role-badge dev';
-        expiryEl.textContent = '';
-      } else if (premActive && premRec) {
-        badge.textContent = 'User Prem';
-        badge.className = 'role-badge prem';
-        expiryEl.textContent = `Aktif: ${premRec.purchased_at} s/d ${premRec.expires_at}`;
-      } else {
-        badge.textContent = 'Member Gratis';
-        badge.className = 'role-badge';
-        expiryEl.textContent = premRec ? `Prem berakhir: ${premRec.expires_at}` : 'Kuota AI: 10 chat/hari';
-      }
-
+      if (isDev) { badge.textContent = 'Developer (Unlimited)'; badge.className = 'role-badge dev'; expiryEl.textContent = ''; }
+      else if (premActive && premRec) { badge.textContent = 'User Prem'; badge.className = 'role-badge prem'; expiryEl.textContent = `Aktif: ${premRec.purchased_at} s/d ${premRec.expires_at}`; }
+      else { badge.textContent = 'Member Gratis'; badge.className = 'role-badge'; expiryEl.textContent = 'AI: 10/hari · Face Swap: 3/hari'; }
       document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
       if (isDev) {
-        const startEl = document.getElementById('devPremStartInput');
-        if (startEl && !startEl.value) {
-          startEl.value = toDateInputValue(new Date());
-          syncPremEndDefault();
-        }
-        renderDevPremList();
-        loadDeviceLogs();
+        const s = document.getElementById('devPremStartInput');
+        if (s && !s.value) { s.value = toDateInputValue(new Date()); syncPremEndDefault(); }
+        renderDevPremList(); loadDeviceLogs();
       }
-      syncChatUserLabels();
     }
-
     function saveProfileName(e) {
       e.preventDefault();
-      const session = getSession();
-      if (!session) return;
-      const newName = document.getElementById('profileNameInput').value.trim();
-      if (!newName) return;
-
-      session.name = newName;
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-
-      const users = getUsers().map(u =>
-        u.email === session.email ? { ...u, name: newName } : u
-      );
-      saveUsers(users);
-
-      document.getElementById('activeUserLabel').textContent = newName;
-      renderProfileUI(session);
-      recordDeviceLogin(session);
-      showToast('Nama profil disimpan!');
+      const session = getSession(); if (!session) return;
+      const name = document.getElementById('profileNameInput').value.trim(); if (!name) return;
+      session.name = name; localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      saveUsers(getUsers().map(u => u.email === session.email ? { ...u, name } : u));
+      document.getElementById('activeUserLabel').textContent = name;
+      renderProfileUI(session); showToast('Nama profil disimpan!');
     }
-
-    function syncDevLogoPreview() {
-      const url = (document.getElementById('devLogoUrlInput').value || '').trim();
-      const mark = (document.getElementById('devBrandMarkInput').value || 'PGL COMUNITY CREATOR').trim();
-      renderLogoMedia(document.getElementById('devLogoPreviewBox'), url, mark);
-    }
-
-    function syncDevAiThemePreview() {
-      const url = (document.getElementById('devAiThemeUrlInput').value || '').trim();
-      renderLogoMedia(document.getElementById('devAiThemePreviewBox'), url, 'Default Dark');
-    }
-
-    function clearSiteLogoLink() {
-      document.getElementById('devLogoUrlInput').value = '';
-      syncDevLogoPreview();
-    }
-
-    function clearAiThemeLink() {
-      document.getElementById('devAiThemeUrlInput').value = '';
-      syncDevAiThemePreview();
-    }
-
+    function syncDevLogoPreview() { renderLogoMedia(document.getElementById('devLogoPreviewBox'), document.getElementById('devLogoUrlInput').value.trim(), document.getElementById('devBrandMarkInput').value.trim()); }
+    function syncDevAiThemePreview() { renderLogoMedia(document.getElementById('devAiThemePreviewBox'), document.getElementById('devAiThemeUrlInput').value.trim(), 'Default Dark'); }
+    function clearSiteLogoLink() { document.getElementById('devLogoUrlInput').value = ''; syncDevLogoPreview(); }
+    function clearAiThemeLink() { document.getElementById('devAiThemeUrlInput').value = ''; syncDevAiThemePreview(); }
     async function saveSiteLogo() {
-      const session = getSession();
-      if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
-
-      const btn = document.getElementById('saveLogoBtn');
-      const err = document.getElementById('devLogoError');
-      err.style.display = 'none';
-
+      if (!isDeveloperSession(getSession())) return showToast('Khusus developer.');
       const logoUrl = document.getElementById('devLogoUrlInput').value.trim();
       const brandMark = (document.getElementById('devBrandMarkInput').value || 'PGL COMUNITY CREATOR').trim();
       const aiThemeUrl = (document.getElementById('devAiThemeUrlInput').value || '').trim();
-
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
+      localStorage.setItem(AI_THEME_LOCAL_KEY, aiThemeUrl);
       try {
-        localStorage.setItem(AI_THEME_LOCAL_KEY, aiThemeUrl);
-
-        const headers = {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          'Content-Type': 'application/json',
-          Prefer: 'return=representation'
-        };
-
-        const bodyPayload = { logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl };
-
-        let res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, {
+        await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, {
           method: 'PATCH',
-          headers,
-          body: JSON.stringify(bodyPayload)
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ logo_url: logoUrl, brand_mark: brandMark })
         });
-
-        let rows = await res.json().catch(() => []);
-        if (!res.ok && String(rows?.message || '').toLowerCase().includes('ai_theme_url')) {
-          res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, {
-            method: 'PATCH',
-            headers,
-            body: JSON.stringify({ logo_url: logoUrl, brand_mark: brandMark })
-          });
-          rows = await res.json().catch(() => []);
-        }
-
-        if (!res.ok) throw new Error(rows?.message || `Gagal menyimpan media (HTTP ${res.status})`);
-
-        if (!Array.isArray(rows) || rows.length === 0) {
-          res = await fetch(`${SUPABASE_URL}/rest/v1/site_config`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ id: 'home', logo_url: logoUrl, brand_mark: brandMark })
-          });
-          rows = await res.json().catch(() => []);
-          if (!res.ok) throw new Error(rows?.message || `Gagal membuat config (HTTP ${res.status})`);
-        }
-
-        applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl });
-        showToast('Media tengah & tema obrolan tersimpan!');
-      } catch (error) {
-        err.textContent = error.message;
-        err.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Media & Tema';
-      }
+      } catch {}
+      applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl });
+      showToast('Media & tema tersimpan!');
     }
 
     function checkSession() {
       const session = getSession();
-      const authScreen = document.getElementById('authScreen');
-      const appScreen = document.getElementById('appScreen');
-
+      document.getElementById('authScreen').style.display = session ? 'none' : 'flex';
+      document.getElementById('appScreen').style.display = session ? 'block' : 'none';
       if (session) {
-        authScreen.style.display = 'none';
-        appScreen.style.display = 'block';
         document.getElementById('activeUserLabel').textContent = session.name;
-        renderProfileUI(session);
-        loadAiSessionsForCurrentUser();
-        recordDeviceLogin(session);
-        openPage('home');
-        loadSiteConfig();
-      } else {
-        document.body.classList.remove('ai-fullscreen');
-        authScreen.style.display = 'flex';
-        appScreen.style.display = 'none';
-      }
+        renderProfileUI(session); loadAiSessionsForCurrentUser(); recordDeviceLogin(session); openPage('home'); loadSiteConfig();
+      } else { document.body.classList.remove('ai-fullscreen'); }
     }
 
-    // ================= NAVIGASI & TOAST =================
     function openPage(id) {
-      if (id !== 'ai') {
-        stopAiSpeech();
-        closeAiDrawer();
-      }
-
+      if (id !== 'ai') { stopAiSpeech(); closeAiDrawer(); }
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById('page-' + id);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-item').forEach(n => {
-        n.classList.toggle('active', n.dataset.page === id);
-      });
-
+      document.getElementById('page-' + id)?.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id));
       document.body.classList.toggle('ai-fullscreen', id === 'ai');
-
-      if (id === 'ai') {
-        renderAiChatFromActiveSession();
-      } else if (id === 'profile') {
-        const session = getSession();
-        if (session) renderProfileUI(session);
-      }
+      if (id === 'ai') renderAiChatFromActiveSession();
+      if (id === 'profile') renderProfileUI(getSession());
     }
-
-    function backFromAi() {
-      stopAiSpeech();
-      closeAiDrawer();
-      openPage('home');
-    }
-
+    function backFromAi() { stopAiSpeech(); closeAiDrawer(); openPage('home'); }
     let toastTimer = null;
-    function showToast(msg, durationMs = 2600) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), durationMs);
+    function showToast(msg, ms = 2600) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
     }
 
-    // ================= PINTEREST HD =================
-    function showPinError(msg) {
-      const err = document.getElementById('pinError');
-      err.textContent = msg;
-      err.style.display = 'block';
-    }
-
-    async function downloadPinterest() {
-      const url = document.getElementById('pinUrl').value.trim();
-      const btn = document.getElementById('pinBtn');
-      const err = document.getElementById('pinError');
-      const resBox = document.getElementById('pinResult');
-
-      err.style.display = 'none';
-      resBox.style.display = 'none';
-
-      if (!url) return showPinError('Masukkan link Pinterest terlebih dahulu.');
-
-      btn.textContent = 'Memproses...';
-      btn.disabled = true;
-
-      try {
-        const response = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`);
-        const rawText = await response.text();
-        let data = {};
-        try { data = JSON.parse(rawText); }
-        catch { throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`); }
-
-        if (!response.ok || !data.videoUrl) throw new Error(data.error || `Gagal mengambil video (HTTP ${response.status}).`);
-
-        document.getElementById('pinVideo').src = data.videoUrl;
-        document.getElementById('pinDownloadLink').href = data.videoUrl;
-        resBox.style.display = 'block';
-      } catch (e) {
-        showPinError(e.message || 'Terjadi kesalahan saat memproses link.');
-      } finally {
-        btn.textContent = 'Ambil Video HD';
-        btn.disabled = false;
-      }
-    }
-
-    // ================= TIKTOK NO WATERMARK =================
-    function showTtError(msg) {
-      const err = document.getElementById('ttError');
-      err.textContent = msg;
-      err.style.display = 'block';
-    }
-
-    async function downloadTikTok() {
-      const url = document.getElementById('ttUrl').value.trim();
-      const btn = document.getElementById('ttBtn');
-      const err = document.getElementById('ttError');
-      const resBox = document.getElementById('ttResult');
-
-      err.style.display = 'none';
-      resBox.style.display = 'none';
-
-      if (!url) return showTtError('Masukkan link TikTok terlebih dahulu.');
-
-      btn.textContent = 'Memproses...';
-      btn.disabled = true;
-
-      try {
-        const response = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
-        const rawText = await response.text();
-        let data = {};
-        try { data = JSON.parse(rawText); }
-        catch { throw new Error(`Respons server bukan JSON (HTTP ${response.status}): ${rawText.slice(0, 120)}`); }
-
-        if (!response.ok || !data.videoUrl) throw new Error(data.error || `Gagal mengambil video TikTok (HTTP ${response.status}).`);
-
-        document.getElementById('ttVideo').src = data.videoUrl;
-        document.getElementById('ttDownloadLink').href = data.videoUrl;
-        resBox.style.display = 'block';
-      } catch (e) {
-        showTtError(e.message || 'Terjadi kesalahan saat memproses link TikTok.');
-      } finally {
-        btn.textContent = 'Ambil Video No WM';
-        btn.disabled = false;
-      }
-    }
-
-    // ================= INSTAGRAM NO WATERMARK =================
-    function showIgError(msg) {
-      const err = document.getElementById('igError');
-      err.textContent = msg;
-      err.style.display = 'block';
-    }
-
-    async function downloadInstagram() {
-      const url = document.getElementById('igUrl').value.trim();
-      const btn = document.getElementById('igBtn');
-      const err = document.getElementById('igError');
-      const box = document.getElementById('igResult');
-
-      err.style.display = 'none';
-      box.style.display = 'none';
-      box.innerHTML = '';
-
-      if (!url) return showIgError('Masukkan link Instagram terlebih dahulu.');
-
-      btn.textContent = 'Memproses...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch(`/api/instagram?url=${encodeURIComponent(url)}`);
-        const rawText = await res.text();
-        let data = {};
-        try { data = JSON.parse(rawText); }
-        catch { throw new Error(`Respons server bukan JSON (HTTP ${res.status}): ${rawText.slice(0, 120)}`); }
-
-        const list = Array.isArray(data?.media) ? data.media : [];
-        if (!res.ok || list.length === 0) throw new Error(data?.error || `Gagal mengambil media IG (HTTP ${res.status}).`);
-
-        box.innerHTML = list.map((item, i) => {
-          if (item.type === 'video') {
-            return `
-              <div style="margin-bottom:12px;">
-                <video src="${item.url}" controls playsinline></video>
-                <a class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" href="${item.url}" target="_blank" rel="noopener noreferrer" download="pgl-ig-${i + 1}.mp4">Download Video #${i + 1}</a>
-              </div>
-            `;
-          }
-          return `
-            <div style="margin-bottom:12px;">
-              <img src="${item.url}" alt="Media IG" style="width:100%;border-radius:10px;border:1.5px solid var(--border);margin-bottom:8px;" />
-              <a class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" href="${item.url}" target="_blank" rel="noopener noreferrer" download="pgl-ig-${i + 1}.jpg">Download Foto #${i + 1}</a>
-            </div>
-          `;
-        }).join('');
-        box.style.display = 'block';
-      } catch (e) {
-        showIgError(e.message || 'Terjadi kesalahan saat memproses link Instagram.');
-      } finally {
-        btn.textContent = 'Ambil Media';
-        btn.disabled = false;
-      }
-    }
-
-    // ================= SUPABASE UPLOAD (PHOTO & VIDEO TO URL) =================
+    // ================= SUPABASE UPLOAD =================
     async function uploadToSupabaseMedia(file, folder) {
-      const safeName = (file.name || 'file').toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
-      const filePath = `${folder}/pgl-${Date.now()}-${safeName}`;
-
-      const res = await fetch(
-        `${SUPABASE_URL}/storage/v1/object/${MEDIA_BUCKET}/${filePath}`,
-        {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'apikey': SUPABASE_ANON_KEY,
-            'Content-Type': file.type || 'application/octet-stream',
-            'x-upsert': 'true'
-          },
-          body: file
-        }
-      );
-
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error(errText || `Upload gagal (HTTP ${res.status})`);
-      }
-
-      return `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/${filePath}`;
-    }
-
-    let currentPhotoBlobUrl = '';
-
-    async function handlePhotoFile(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const preview = document.getElementById('photoPreview');
-      const out = document.getElementById('photoUrlOut');
-
-      if (currentPhotoBlobUrl) URL.revokeObjectURL(currentPhotoBlobUrl);
-      currentPhotoBlobUrl = URL.createObjectURL(file);
-      preview.src = currentPhotoBlobUrl;
-      preview.style.display = 'block';
-      out.value = 'Mengupload foto ke Supabase...';
-
-      try {
-        const publicUrl = await uploadToSupabaseMedia(file, 'photos');
-        out.value = publicUrl;
-        showToast('URL foto pendek siap disalin!');
-      } catch (err) {
-        out.value = currentPhotoBlobUrl;
-        showToast(`Gagal upload: ${err.message}`);
-      }
-    }
-
-    function copyPhotoUrl() {
-      const val = document.getElementById('photoUrlOut').value.trim();
-      if (!val || val.startsWith('Mengupload')) return showToast('Tunggu atau pilih foto dulu!');
-      navigator.clipboard.writeText(val).then(() => showToast('URL foto disalin!'));
-    }
-
-    function clearPhotoUrl() {
-      document.getElementById('photoInput').value = '';
-      const preview = document.getElementById('photoPreview');
-      preview.src = '';
-      preview.style.display = 'none';
-      if (currentPhotoBlobUrl) { URL.revokeObjectURL(currentPhotoBlobUrl); currentPhotoBlobUrl = ''; }
-      document.getElementById('photoUrlOut').value = '';
-    }
-
-    let currentVideoBlobUrl = '';
-
-    async function handleVideoFile(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const preview = document.getElementById('videoPreview');
-      const out = document.getElementById('videoUrlOut');
-
-      if (currentVideoBlobUrl) URL.revokeObjectURL(currentVideoBlobUrl);
-      currentVideoBlobUrl = URL.createObjectURL(file);
-      preview.src = currentVideoBlobUrl;
-      preview.style.display = 'block';
-      out.value = 'Mengupload video ke Supabase...';
-
-      try {
-        const publicUrl = await uploadToSupabaseMedia(file, 'videos');
-        out.value = publicUrl;
-        showToast('URL video pendek siap disalin!');
-      } catch (err) {
-        out.value = currentVideoBlobUrl;
-        showToast(`Gagal upload: ${err.message}`);
-      }
-    }
-
-    function copyVideoUrl() {
-      const val = document.getElementById('videoUrlOut').value.trim();
-      if (!val || val.startsWith('Mengupload')) return showToast('Tunggu atau pilih video dulu!');
-      navigator.clipboard.writeText(val).then(() => showToast('URL video disalin!'));
-    }
-
-    function clearVideoUrl() {
-      document.getElementById('videoInput').value = '';
-      const preview = document.getElementById('videoPreview');
-      preview.src = '';
-      preview.style.display = 'none';
-      if (currentVideoBlobUrl) { URL.revokeObjectURL(currentVideoBlobUrl); currentVideoBlobUrl = ''; }
-      document.getElementById('videoUrlOut').value = '';
-    }
-
-    // ================= FULL-SCREEN ARIK AI + RIWAYAT CHAT =================
-    const AI_TOXIC_PROMPT =
-      'Jawab singkat dan secukupnya (maksimal 2–4 kalimat atau 1 opsi pendek), bahasa Indonesia santai ala anak tongkrongan (nyeleneh/roasting tipis wajar), langsung ke inti, jangan bikin banyak kategori atau esai.';
-
-    const AI_WELCOME_MSG = 'Woi, tumben nongol. Mau nanya apaan nih? Gas ketik aja, gak usah sok formal.';
-
-    let currentAiAudio = null;
-    let currentAiAudioUrl = '';
-    let aiSpeechToken = 0;
-
-    let aiSessions = [];
-    let activeAiSessionId = '';
-
-    function getAiStorageKey() {
-      const session = getSession();
-      const email = String(session?.email || 'guest').toLowerCase();
-      return `pgl_ai_sessions_${email}`;
-    }
-
-    function createFreshSession() {
-      return {
-        id: 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        title: 'Obrolan Baru',
-        updatedAt: Date.now(),
-        messages: [{ role: 'ai', text: AI_WELCOME_MSG }]
-      };
-    }
-
-    function persistAiSessions() {
-      try { localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions)); } catch {}
-    }
-
-    function loadAiSessionsForCurrentUser() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(getAiStorageKey()) || '[]');
-        aiSessions = Array.isArray(parsed) && parsed.length ? parsed : [createFreshSession()];
-      } catch {
-        aiSessions = [createFreshSession()];
-      }
-      activeAiSessionId = aiSessions[0].id;
-      renderAiHistoryList();
-      renderAiChatFromActiveSession();
-    }
-
-    function getActiveAiSession() {
-      let found = aiSessions.find(s => s.id === activeAiSessionId);
-      if (!found) {
-        found = aiSessions[0] || createFreshSession();
-        if (!aiSessions.length) aiSessions.push(found);
-        activeAiSessionId = found.id;
-      }
-      return found;
-    }
-
-    function openAiDrawer() {
-      renderAiHistoryList();
-      document.getElementById('aiDrawerBackdrop').classList.add('open');
-      document.getElementById('aiDrawer').classList.add('open');
-    }
-
-    function closeAiDrawer() {
-      document.getElementById('aiDrawerBackdrop').classList.remove('open');
-      document.getElementById('aiDrawer').classList.remove('open');
-    }
-
-    function startNewChatSession() {
-      stopAiSpeech();
-      const fresh = createFreshSession();
-      aiSessions.unshift(fresh);
-      activeAiSessionId = fresh.id;
-      persistAiSessions();
-      renderAiHistoryList();
-      renderAiChatFromActiveSession();
-      closeAiDrawer();
-      showToast('Sesi chat baru dibuat');
-    }
-
-    function selectAiSession(id) {
-      if (id === activeAiSessionId) { closeAiDrawer(); return; }
-      stopAiSpeech();
-      activeAiSessionId = id;
-      renderAiHistoryList();
-      renderAiChatFromActiveSession();
-      closeAiDrawer();
-    }
-
-    function deleteAiSession(event, id) {
-      event.stopPropagation();
-      aiSessions = aiSessions.filter(s => s.id !== id);
-      if (!aiSessions.length) aiSessions.push(createFreshSession());
-      if (activeAiSessionId === id) { stopAiSpeech(); activeAiSessionId = aiSessions[0].id; }
-      persistAiSessions();
-      renderAiHistoryList();
-      renderAiChatFromActiveSession();
-    }
-
-    function renderAiHistoryList() {
-      const list = document.getElementById('aiHistoryList');
-      if (!list) return;
-      list.innerHTML = aiSessions.map(s => `
-        <div class="history-item ${s.id === activeAiSessionId ? 'active' : ''}" onclick="selectAiSession('${s.id}')">
-          <span class="history-title">${escapeHtml(s.title || 'Obrolan Baru')}</span>
-          <button type="button" class="history-del" title="Hapus riwayat" onclick="deleteAiSession(event, '${s.id}')">✕</button>
-        </div>
-      `).join('');
-    }
-
-    function renderAiChatFromActiveSession() {
-      const sess = getActiveAiSession();
-      const box = document.getElementById('chatBox');
-      box.innerHTML = '';
-      sess.messages.forEach(m => appendChatMessage(m.role, m.text, false));
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function cleanSpeechText(rawText) {
-      return String(rawText || '')
-        .replace(/```[\s\S]*?```/g, ' potongan kode ')
-        .replace(/https?:\/\/\S+/g, ' tautan ')
-        .replace(/[*#_`~>-]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function splitSpeechChunks(text) {
-      const sentences = text.split(/(?<=[.!?…])\s+|,\s+(?=.{18,})/).map(s => s.trim()).filter(Boolean);
-      const chunks = [];
-      let current = '';
-      for (const s of sentences) {
-        if ((current + ' ' + s).trim().length > 180 && current) {
-          chunks.push(current.trim());
-          current = s;
-        } else {
-          current = current ? `${current} ${s}` : s;
-        }
-      }
-      if (current.trim()) chunks.push(current.trim());
-      return chunks;
-    }
-
-    function stopAiSpeech() {
-      aiSpeechToken += 1;
-      if (currentAiAudio) {
-        try { currentAiAudio.onended = null; currentAiAudio.onerror = null; currentAiAudio.pause(); currentAiAudio.src = ''; } catch {}
-        currentAiAudio = null;
-      }
-      if (currentAiAudioUrl) {
-        try { URL.revokeObjectURL(currentAiAudioUrl); } catch {}
-        currentAiAudioUrl = '';
-      }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
-
-    function pickIndonesianVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const idVoices = voices.filter(v => /id[-_]/i.test(v.lang) || /indonesian/i.test(v.name));
-      const pool = idVoices.length ? idVoices : voices;
-      return pool
-        .map(v => {
-          let score = 0;
-          if (/id[-_]/i.test(v.lang)) score += 30;
-          if (/google|natural|neural|premium|enhanced|online/i.test(v.name)) score += 20;
-          if (!v.localService) score += 10;
-          return { v, score };
-        })
-        .sort((a, b) => b.score - a.score)[0]?.v || null;
-    }
-
-    function speakLocalChunks(rawText, token) {
-      if (!('speechSynthesis' in window) || token !== aiSpeechToken) return;
-      const cleaned = cleanSpeechText(rawText);
-      if (!cleaned) return;
-      const chunks = splitSpeechChunks(cleaned);
-      const voice = pickIndonesianVoice();
-      window.speechSynthesis.cancel();
-      if (token !== aiSpeechToken) return;
-      chunks.forEach(part => {
-        const utter = new SpeechSynthesisUtterance(part);
-        if (voice) utter.voice = voice;
-        utter.lang = voice?.lang || 'id-ID';
-        utter.rate = 0.96;
-        utter.pitch = 1.04;
-        utter.onstart = () => { if (token !== aiSpeechToken) window.speechSynthesis.cancel(); };
-        window.speechSynthesis.speak(utter);
+      const safe = (file.name || 'file').toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
+      const path = `${folder}/pgl-${Date.now()}-${safe}`;
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${MEDIA_BUCKET}/${path}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${SUPABASE_ANON_KEY}`, apikey: SUPABASE_ANON_KEY, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
+        body: file
       });
+      if (!res.ok) throw new Error(`Upload gagal (HTTP ${res.status})`);
+      return `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/${path}`;
     }
 
-    async function speakAiText(rawText) {
-      const cleaned = cleanSpeechText(rawText);
-      if (!cleaned) return;
-      stopAiSpeech();
-      const token = aiSpeechToken;
+    // ================= AI FACE SWAP =================
+    let swapTargetUrl = '';
+    let swapSourceUrl = '';
+    let swapResultUrl = '';
 
+    async function handleSwapFile(kind, e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const preview = document.getElementById(kind === 'target' ? 'swapTargetPreview' : 'swapSourcePreview');
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+      showToast(`Mengupload foto ${kind}...`);
       try {
-        const res = await fetch('/api/tts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: cleaned })
-        });
-        if (token !== aiSpeechToken) return;
-
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('audio/')) {
-          const blob = await res.blob();
-          if (token !== aiSpeechToken) return;
-          const url = URL.createObjectURL(blob);
-          const audio = new Audio(url);
-          currentAiAudio = audio;
-          currentAiAudioUrl = url;
-          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-
-          audio.onended = () => {
-            if (currentAiAudio === audio) { URL.revokeObjectURL(url); currentAiAudio = null; currentAiAudioUrl = ''; }
-          };
-          audio.onerror = () => {
-            if (currentAiAudio === audio) { URL.revokeObjectURL(url); currentAiAudio = null; currentAiAudioUrl = ''; }
-            speakLocalChunks(rawText, token);
-          };
-          await audio.play();
-          return;
-        }
-
-        const data = await res.json().catch(() => ({}));
-        if (token !== aiSpeechToken) return;
-        if (!data.silent) showToast(data.reason || `TTS HTTP ${res.status}`, 4000);
+        const url = await uploadToSupabaseMedia(file, 'faceswap');
+        if (kind === 'target') swapTargetUrl = url;
+        else swapSourceUrl = url;
+        showToast(`Foto ${kind} siap!`);
       } catch (err) {
-        if (token !== aiSpeechToken) return;
-        showToast(`TTS gagal: ${err.message}`, 4000);
-      }
-      speakLocalChunks(rawText, token);
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => pickIndonesianVoice();
-    }
-
-    function escapeHtml(text) {
-      return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function formatAiText(text) {
-      const safe = escapeHtml(text);
-      const lines = safe.split('\n');
-      let html = '';
-      let inList = false;
-
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) { if (inList) { html += '</ul>'; inList = false; } continue; }
-        const formatted = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
-        if (line.startsWith('### ')) {
-          if (inList) { html += '</ul>'; inList = false; }
-          html += `<h4>${formatted.slice(4)}</h4>`;
-        } else if (line.startsWith('* ') || line.startsWith('- ')) {
-          if (!inList) { html += '<ul>'; inList = true; }
-          html += `<li>${formatted.slice(2)}</li>`;
-        } else {
-          if (inList) { html += '</ul>'; inList = false; }
-          html += `<p style="margin-bottom:4px;">${formatted}</p>`;
-        }
-      }
-      if (inList) html += '</ul>';
-      return html;
-    }
-
-    function appendChatMessage(role, rawText, shouldSave = true) {
-      const box = document.getElementById('chatBox');
-      const row = document.createElement('div');
-      row.className = `msg-row ${role}`;
-
-      const label = document.createElement('div');
-      label.className = 'msg-label';
-      label.textContent = role === 'user' ? getActiveUserLabel() : 'ARIK AI';
-
-      const bubble = document.createElement('div');
-      bubble.className = 'msg-bubble';
-      if (role === 'user') bubble.textContent = rawText;
-      else bubble.innerHTML = formatAiText(rawText);
-
-      row.appendChild(label);
-      row.appendChild(bubble);
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
-
-      if (shouldSave) {
-        const sess = getActiveAiSession();
-        sess.messages.push({ role, text: rawText });
-        sess.updatedAt = Date.now();
-        if (role === 'user' && (!sess.title || sess.title === 'Obrolan Baru')) {
-          sess.title = String(rawText).slice(0, 32);
-        }
-        aiSessions = [sess, ...aiSessions.filter(s => s.id !== sess.id)];
-        persistAiSessions();
-        renderAiHistoryList();
+        showToast(err.message);
       }
     }
 
-    function clearChat() {
-      stopAiSpeech();
-      const sess = getActiveAiSession();
-      sess.title = 'Obrolan Baru';
-      sess.messages = [{ role: 'ai', text: AI_WELCOME_MSG }];
-      sess.updatedAt = Date.now();
-      persistAiSessions();
-      renderAiHistoryList();
-      renderAiChatFromActiveSession();
-    }
-
-    async function askAI(e) {
-      if (e) e.preventDefault();
-      const inputEl = document.getElementById('aiInput');
-      const input = inputEl.value.trim();
-      const btn = document.getElementById('aiBtn');
-      const err = document.getElementById('aiError');
-
+    async function runFaceSwap() {
+      const err = document.getElementById('swapError');
+      const btn = document.getElementById('swapBtn');
+      const resBox = document.getElementById('swapResultBox');
       err.style.display = 'none';
-      if (!input) return;
+      resBox.style.display = 'none';
+
+      if (!swapTargetUrl || !swapSourceUrl) {
+        err.textContent = 'Upload Foto Target dan Foto Referensi terlebih dahulu.';
+        err.style.display = 'block';
+        return;
+      }
 
       const session = getSession();
       const email = String(session?.email || 'guest').toLowerCase();
-      const unlimited = hasUnlimitedAi(session);
-
-      if (!unlimited) {
-        const usage = getAiUsage(email);
-        if (usage.count >= AI_FREE_DAILY_LIMIT) {
-          err.innerHTML =
-            `Kuota harian ARIK AI (${AI_FREE_DAILY_LIMIT} chat) habis. ` +
-            `<button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>`;
-          err.style.display = 'block';
-          openPremiumModal();
-          return;
-        }
+      const unlimited = hasUnlimitedAccess(session);
+      if (!unlimited && getDailyUsage('pgl_swap_usage', email).count >= SWAP_FREE_DAILY_LIMIT) {
+        err.innerHTML = `Kuota harian AI Face Swap (${SWAP_FREE_DAILY_LIMIT}x) habis. <button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem</button>`;
+        err.style.display = 'block';
+        openPremiumModal();
+        return;
       }
 
-      appendChatMessage('user', input, true);
-      inputEl.value = '';
-      btn.textContent = '...';
-      btn.disabled = true;
-
+      btn.disabled = true; btn.textContent = 'Memproses...';
       try {
-        const response = await fetch('/api/ai-assistant', {
+        const res = await fetch('/api/face-swap', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            message: input,
-            theme: 'Tongkrongan Toxic',
-            systemPrompt: AI_TOXIC_PROMPT
+            targetUrl: swapTargetUrl,
+            sourceUrl: swapSourceUrl,
+            hairMode: document.getElementById('swapHairMode').value,
+            quality: document.getElementById('swapQuality').value,
+            swapMode: document.getElementById('swapMode').value
           })
         });
-        const data = await response.json();
-        if (!response.ok || !data.reply) throw new Error(data.error || 'Gagal mendapatkan jawaban AI.');
+        const data = await res.json();
+        if (!res.ok || !data.resultUrl) throw new Error(data.error || 'Gagal memproses Face Swap.');
 
-        appendChatMessage('ai', data.reply, true);
+        swapResultUrl = data.resultUrl;
+        document.getElementById('swapResultImg').src = swapResultUrl;
+        document.getElementById('swapDownloadBtn').href = swapResultUrl;
+        resBox.style.display = 'block';
+
         if (!unlimited) {
-          const next = incrementAiUsage(email);
-          const sisa = Math.max(0, AI_FREE_DAILY_LIMIT - next.count);
-          showToast(`Sisa kuota AI hari ini: ${sisa}/${AI_FREE_DAILY_LIMIT}`);
+          const next = incrementDailyUsage('pgl_swap_usage', email);
+          showToast(`Sisa kuota Face Swap: ${Math.max(0, SWAP_FREE_DAILY_LIMIT - next.count)}/${SWAP_FREE_DAILY_LIMIT}`);
         }
-        speakAiText(data.reply);
-      } catch (error) {
-        err.textContent = error.message;
+      } catch (e) {
+        err.textContent = e.message;
         err.style.display = 'block';
       } finally {
-        btn.textContent = 'Kirim';
-        btn.disabled = false;
+        btn.disabled = false; btn.textContent = 'Generate Face Swap';
       }
     }
 
-    // Inisialisasi awal
+    function copySwapResultUrl() {
+      if (!swapResultUrl) return;
+      navigator.clipboard.writeText(swapResultUrl).then(() => showToast('URL hasil disalin!'));
+    }
+
+    // ================= DOWNLOADERS & UPLOADERS =================
+    async function downloadPinterest() {
+      const url = document.getElementById('pinUrl').value.trim();
+      const err = document.getElementById('pinError'); err.style.display = 'none';
+      if (!url) { err.textContent = 'Masukkan link Pinterest.'; err.style.display = 'block'; return; }
+      const res = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.videoUrl) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; }
+      document.getElementById('pinVideo').src = data.videoUrl;
+      document.getElementById('pinDownloadLink').href = data.videoUrl;
+      document.getElementById('pinResult').style.display = 'block';
+    }
+    async function downloadTikTok() {
+      const url = document.getElementById('ttUrl').value.trim();
+      const err = document.getElementById('ttError'); err.style.display = 'none';
+      if (!url) { err.textContent = 'Masukkan link TikTok.'; err.style.display = 'block'; return; }
+      const res = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.videoUrl) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; }
+      document.getElementById('ttVideo').src = data.videoUrl;
+      document.getElementById('ttDownloadLink').href = data.videoUrl;
+      document.getElementById('ttResult').style.display = 'block';
+    }
+    async function downloadInstagram() {
+      const url = document.getElementById('igUrl').value.trim();
+      const err = document.getElementById('igError'); err.style.display = 'none';
+      if (!url) { err.textContent = 'Masukkan link IG.'; err.style.display = 'block'; return; }
+      const res = await fetch(`/api/instagram?url=${encodeURIComponent(url)}`);
+      const data = await res.json().catch(() => ({}));
+      const list = Array.isArray(data?.media) ? data.media : [];
+      if (!res.ok || !list.length) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; }
+      const box = document.getElementById('igResult');
+      box.innerHTML = list.map(m => m.type === 'video' ? `<video src="${m.url}" controls playsinline></video>` : `<img src="${m.url}" style="width:100%;border-radius:10px;margin-bottom:8px;" />`).join('');
+      box.style.display = 'block';
+    }
+    async function handlePhotoFile(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const p = document.getElementById('photoPreview'); p.src = URL.createObjectURL(f); p.style.display = 'block';
+      document.getElementById('photoUrlOut').value = await uploadToSupabaseMedia(f, 'photos');
+    }
+    function copyPhotoUrl() { navigator.clipboard.writeText(document.getElementById('photoUrlOut').value).then(() => showToast('Disalin!')); }
+    function clearPhotoUrl() { document.getElementById('photoUrlOut').value = ''; document.getElementById('photoPreview').style.display = 'none'; }
+    async function handleVideoFile(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const p = document.getElementById('videoPreview'); p.src = URL.createObjectURL(f); p.style.display = 'block';
+      document.getElementById('videoUrlOut').value = await uploadToSupabaseMedia(f, 'videos');
+    }
+    function copyVideoUrl() { navigator.clipboard.writeText(document.getElementById('videoUrlOut').value).then(() => showToast('Disalin!')); }
+    function clearVideoUrl() { document.getElementById('videoUrlOut').value = ''; document.getElementById('videoPreview').style.display = 'none'; }
+
+    // ================= ARIK AI =================
+    const AI_TOXIC_PROMPT = 'Jawab singkat dan secukupnya (maksimal 2–4 kalimat), bahasa Indonesia santai ala anak tongkrongan.';
+    const AI_WELCOME_MSG = 'Woi, tumben nongol. Mau nanya apaan nih?';
+    let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
+    function getAiStorageKey() { return `pgl_ai_sessions_${String(getSession()?.email || 'guest').toLowerCase()}`; }
+    function createFreshSession() { return { id: 'c-' + Date.now(), title: 'Obrolan Baru', messages: [{ role: 'ai', text: AI_WELCOME_MSG }] }; }
+    function persistAiSessions() { try { localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions)); } catch {} }
+    function loadAiSessionsForCurrentUser() {
+      try { const p = JSON.parse(localStorage.getItem(getAiStorageKey()) || '[]'); aiSessions = p.length ? p : [createFreshSession()]; } catch { aiSessions = [createFreshSession()]; }
+      activeAiSessionId = aiSessions[0].id; renderAiHistoryList(); renderAiChatFromActiveSession();
+    }
+    function getActiveAiSession() { return aiSessions.find(s => s.id === activeAiSessionId) || aiSessions[0]; }
+    function openAiDrawer() { renderAiHistoryList(); document.getElementById('aiDrawerBackdrop').classList.add('open'); document.getElementById('aiDrawer').classList.add('open'); }
+    function closeAiDrawer() { document.getElementById('aiDrawerBackdrop').classList.remove('open'); document.getElementById('aiDrawer').classList.remove('open'); }
+    function startNewChatSession() { const f = createFreshSession(); aiSessions.unshift(f); activeAiSessionId = f.id; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); closeAiDrawer(); }
+    function selectAiSession(id) { activeAiSessionId = id; renderAiHistoryList(); renderAiChatFromActiveSession(); closeAiDrawer(); }
+    function deleteAiSession(e, id) { e.stopPropagation(); aiSessions = aiSessions.filter(s => s.id !== id); if (!aiSessions.length) aiSessions.push(createFreshSession()); activeAiSessionId = aiSessions[0].id; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
+    function renderAiHistoryList() {
+      document.getElementById('aiHistoryList').innerHTML = aiSessions.map(s => `<div class="history-item ${s.id === activeAiSessionId ? 'active' : ''}" onclick="selectAiSession('${s.id}')"><span class="history-title">${escapeHtml(s.title)}</span><button type="button" class="history-del" onclick="deleteAiSession(event,'${s.id}')">✕</button></div>`).join('');
+    }
+    function renderAiChatFromActiveSession() {
+      const box = document.getElementById('chatBox'); box.innerHTML = '';
+      getActiveAiSession().messages.forEach(m => appendChatMessage(m.role, m.text, false));
+      box.scrollTop = box.scrollHeight;
+    }
+    function stopAiSpeech() {
+      aiSpeechToken += 1;
+      if (currentAiAudio) { try { currentAiAudio.pause(); } catch {} currentAiAudio = null; }
+      if (currentAiAudioUrl) { try { URL.revokeObjectURL(currentAiAudioUrl); } catch {} currentAiAudioUrl = ''; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+    function escapeHtml(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function appendChatMessage(role, rawText, shouldSave = true) {
+      const box = document.getElementById('chatBox');
+      const row = document.createElement('div'); row.className = `msg-row ${role}`;
+      row.innerHTML = `<div class="msg-label">${role === 'user' ? escapeHtml(getActiveUserLabel()) : 'ARIK AI'}</div><div class="msg-bubble">${escapeHtml(rawText)}</div>`;
+      box.appendChild(row); box.scrollTop = box.scrollHeight;
+      if (shouldSave) {
+        const s = getActiveAiSession(); s.messages.push({ role, text: rawText });
+        if (role === 'user' && s.title === 'Obrolan Baru') s.title = String(rawText).slice(0, 32);
+        persistAiSessions(); renderAiHistoryList();
+      }
+    }
+    function clearChat() { stopAiSpeech(); const s = getActiveAiSession(); s.title = 'Obrolan Baru'; s.messages = [{ role: 'ai', text: AI_WELCOME_MSG }]; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
+    async function askAI(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('aiInput'), input = inputEl.value.trim(), err = document.getElementById('aiError');
+      err.style.display = 'none'; if (!input) return;
+      const session = getSession(), email = String(session?.email || 'guest').toLowerCase(), unlimited = hasUnlimitedAccess(session);
+      if (!unlimited && getDailyUsage('pgl_ai_usage', email).count >= AI_FREE_DAILY_LIMIT) {
+        err.innerHTML = `Kuota harian ARIK AI (${AI_FREE_DAILY_LIMIT} chat) habis. <button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem</button>`;
+        err.style.display = 'block'; openPremiumModal(); return;
+      }
+      appendChatMessage('user', input, true); inputEl.value = '';
+      try {
+        const res = await fetch('/api/ai-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: input, theme: 'Tongkrongan Toxic', systemPrompt: AI_TOXIC_PROMPT }) });
+        const data = await res.json();
+        if (!res.ok || !data.reply) throw new Error(data.error || 'Gagal menjawab.');
+        appendChatMessage('ai', data.reply, true);
+        if (!unlimited) {
+          const next = incrementDailyUsage('pgl_ai_usage', email);
+          showToast(`Sisa kuota AI: ${Math.max(0, AI_FREE_DAILY_LIMIT - next.count)}/${AI_FREE_DAILY_LIMIT}`);
+        }
+      } catch (ex) { err.textContent = ex.message; err.style.display = 'block'; }
+    }
+
     applySiteConfigToUI(currentSiteConfig);
     checkSession();
   </script>
