@@ -22,126 +22,38 @@
     body { background: var(--bg); color: var(--text); min-height: 100dvh; }
 
     /* ================= AUTH SCREEN ================= */
-    #authScreen {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 22px;
-    }
-    .auth-brand {
-      text-align: center;
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: 0.4px;
-      margin-bottom: 6px;
-    }
+    #authScreen { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { width: 100%; max-width: 420px; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 26px 22px; }
+    .auth-brand { text-align: center; font-weight: 800; font-size: 19px; letter-spacing: 0.4px; margin-bottom: 6px; }
     .auth-brand span { color: var(--accent); }
-    .auth-sub {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-    .auth-tabs {
-      display: flex;
-      gap: 6px;
-      background: #0d1017;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      margin-bottom: 18px;
-    }
-    .auth-tab {
-      flex: 1;
-      padding: 9px;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .auth-tab.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .auth-sub { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .auth-tabs { display: flex; gap: 6px; background: #0d1017; padding: 4px; border-radius: 10px; border: 1px solid var(--border-soft); margin-bottom: 18px; }
+    .auth-tab { flex: 1; padding: 9px; border: none; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .auth-tab.active { background: var(--accent); color: #fff; }
     .form-group { margin-bottom: 13px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="date"],
-    select {
-      width: 100%;
-      background: #0d1017;
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
+    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
+      width: 100%; background: #0d1017; border: 1px solid var(--border-soft); color: var(--text);
+      padding: 12px 14px; border-radius: 10px; font-size: 14px; outline: none;
     }
     input:focus, select:focus { border-color: #fff; }
-    .auth-msg {
-      font-size: 12px;
-      margin-top: 10px;
-      text-align: center;
-      min-height: 16px;
-    }
+    .auth-msg { font-size: 12px; margin-top: 10px; text-align: center; min-height: 16px; }
     .auth-msg.err { color: #f87171; }
     .auth-msg.ok { color: #34d399; }
 
     /* ================= MAIN APP ================= */
     #appScreen { display: none; min-height: 100dvh; padding-bottom: 72px; }
-
     header {
-      position: sticky; top: 0; z-index: 20;
-      height: 56px;
-      background: rgba(11, 13, 17, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--border);
-      padding: 0 14px;
+      position: sticky; top: 0; z-index: 20; height: 56px;
+      background: rgba(11, 13, 17, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border); padding: 0 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.3px;
-      color: #fff;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .brand { font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .brand span { color: var(--accent); }
     .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .user-pill {
-      font-size: 11px; color: #e2e8f0; border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 99px; max-width: 105px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      cursor: pointer; background: transparent;
-    }
-    .btn-logout {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.85);
-      color: #fca5a5;
-      font-size: 11px; font-weight: 600;
-      padding: 5px 10px; border-radius: 8px; cursor: pointer;
-    }
+    .user-pill { font-size: 11px; color: #e2e8f0; border: 1px solid var(--border); padding: 4px 10px; border-radius: 99px; max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; background: transparent; }
+    .btn-logout { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.85); color: #fca5a5; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
 
     main { max-width: 960px; margin: 0 auto; padding: 16px 14px; min-height: calc(100dvh - 128px); }
     .page { display: none; animation: fadeIn 0.2s ease; }
@@ -149,277 +61,115 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* ================= FULL-SCREEN AI OVERRIDE ================= */
-    body.ai-fullscreen header,
-    body.ai-fullscreen nav { display: none; }
+    body.ai-fullscreen header, body.ai-fullscreen nav { display: none; }
     body.ai-fullscreen #appScreen { padding-bottom: 0; }
-    body.ai-fullscreen main {
-      max-width: 100%;
-      padding: 0;
-      min-height: 100dvh;
-      height: 100dvh;
-    }
-    .page.ai-full.active {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      position: relative;
-      overflow: hidden;
-    }
+    body.ai-fullscreen main { max-width: 100%; padding: 0; min-height: 100dvh; height: 100dvh; }
+    .page.ai-full.active { display: flex; flex-direction: column; height: 100dvh; position: relative; overflow: hidden; }
 
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     h2 { font-size: 18px; margin-bottom: 6px; }
     h3 { font-size: 15px; margin-bottom: 8px; }
     .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 
     /* ================= HOME DASHBOARD + CAROUSEL ================= */
     .menu-pager-wrap { margin-bottom: 16px; }
-    .menu-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      gap: 12px;
-      scrollbar-width: none;
-    }
+    .menu-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 12px; scrollbar-width: none; }
     .menu-track::-webkit-scrollbar { display: none; }
-    .menu-page {
-      flex: 0 0 100%;
-      scroll-snap-align: start;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .menu-tile {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.15s;
-    }
+    .menu-page { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .menu-tile { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 9px; color: var(--text); cursor: pointer; transition: 0.15s; }
     .menu-tile:hover { border-color: #fff; transform: translateY(-1px); }
     .menu-tile.locked { opacity: 0.78; }
-    .menu-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e2e8f0;
-    }
+    .menu-icon { width: 50px; height: 50px; border-radius: 14px; background: #0d1017; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; color: #e2e8f0; }
     .menu-label { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; }
-    .menu-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .menu-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 99px;
-      border: none;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      transition: 0.2s;
-    }
+    .menu-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+    .menu-dot { width: 8px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.28); cursor: pointer; transition: 0.2s; }
     .menu-dot.active { width: 22px; background: var(--accent); }
 
-    .hero-logo {
-      background: #0d1017;
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-top: 6px;
-      margin-bottom: 24px;
-    }
-    .hero-mark {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 170px;
-      max-height: 360px;
-      background: linear-gradient(160deg, #151b28 0%, #0e121a 100%);
-      color: #93c5fd;
-      font-weight: 900;
-      font-size: 22px;
-      letter-spacing: 0.8px;
-      text-align: center;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .hero-mark img,
-    .hero-mark video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .hero-logo { background: #0d1017; border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; margin-top: 6px; margin-bottom: 24px; }
+    .hero-mark { width: 100%; aspect-ratio: 16 / 9; min-height: 170px; max-height: 360px; background: linear-gradient(160deg, #151b28 0%, #0e121a 100%); color: #93c5fd; font-weight: 900; font-size: 22px; letter-spacing: 0.8px; text-align: center; padding: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-mark img, .hero-mark video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .promo-card { margin-top: 12px; }
-
     .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #cbd5e1; }
-    .info-item {
-      background: #0d1017;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      line-height: 1.5;
-    }
+    .info-item { background: #0d1017; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; line-height: 1.5; }
     .info-item strong { color: #fff; display: block; margin-bottom: 3px; font-size: 12px; }
     .promo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .wa-link {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1.5px solid #6ee7b7;
-      color: #6ee7b7;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
-    }
+    .wa-link { display: inline-block; background: rgba(16, 185, 129, 0.14); border: 1.5px solid #6ee7b7; color: #6ee7b7; text-decoration: none; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 10px; }
 
-    .btn {
-      width: 100%; background: var(--accent); color: #fff; border: 1px solid rgba(255,255,255,0.45);
-      padding: 12px 16px; border-radius: 10px; font-weight: 600; font-size: 14px;
-      cursor: pointer; transition: 0.2s;
-    }
+    .btn { width: 100%; background: var(--accent); color: #fff; border: 1px solid rgba(255,255,255,0.45); padding: 12px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn:hover { background: var(--accent-hover); border-color: #fff; }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-secondary {
-      background: #1c2331; border: 1.5px solid var(--border); color: var(--text);
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18); border: 1px solid #f87171; color: #fecaca;
-    }
+    .btn-secondary { background: #1c2331; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border: 1px solid #f87171; color: #fecaca; }
     .btn-sm { padding: 8px 12px; font-size: 12px; width: auto; }
 
-    #pinResult,
-    #ttResult,
-    #igResult { display: none; margin-top: 16px; }
-    #pinResult video,
-    #ttResult video,
-    #igResult video {
-      width: 100%; border-radius: 10px; border: 1.5px solid var(--border);
-      margin-bottom: 12px; max-height: 440px; background: #000;
-    }
-    .error-box {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid #f87171;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      margin-top: 8px;
-      display: none;
-      line-height: 1.45;
-      word-break: break-word;
-    }
+    #pinResult, #ttResult, #igResult { display: none; margin-top: 16px; }
+    #pinResult video, #ttResult video, #igResult video { width: 100%; border-radius: 10px; border: 1.5px solid var(--border); margin-bottom: 12px; max-height: 440px; background: #000; }
+    .error-box { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border: 1px solid #f87171; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 8px; display: none; line-height: 1.45; word-break: break-word; }
 
     /* ================= PROFIL & DEV PANEL ================= */
     .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .avatar-box {
-      width: 54px; height: 54px; border-radius: 14px; background: #0d1017;
-      border: 1.5px solid var(--border); display: flex; align-items: center;
-      justify-content: center; font-weight: 900; font-size: 18px; color: #93c5fd; flex-shrink: 0;
-    }
-    .role-badge {
-      display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700;
-      padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border);
-      background: rgba(59, 130, 246, 0.18); color: #bfdbfe;
-    }
+    .avatar-box { width: 54px; height: 54px; border-radius: 14px; background: #0d1017; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #93c5fd; flex-shrink: 0; }
+    .role-badge { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border); background: rgba(59, 130, 246, 0.18); color: #bfdbfe; }
     .role-badge.dev { background: rgba(16, 185, 129, 0.2); border-color: #6ee7b7; color: #6ee7b7; }
     .role-badge.prem { background: rgba(245, 158, 11, 0.2); border-color: #fcd34d; color: #fde68a; }
     .dev-panel { display: none; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid var(--border); }
     .logo-preview-wrap { background: #0d1017; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
-    .logo-preview-box {
-      width: 100%; aspect-ratio: 16 / 10; max-height: 220px; border-radius: 10px;
-      overflow: hidden; border: 1px solid var(--border); background: #131720;
-      display: flex; align-items: center; justify-content: center; color: #93c5fd; font-weight: 800;
-      text-align: center; padding: 10px;
-    }
+    .logo-preview-box { width: 100%; aspect-ratio: 16 / 10; max-height: 220px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #131720; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-weight: 800; text-align: center; padding: 10px; }
     .logo-preview-box img, .logo-preview-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .prem-row {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-      background: #0d1017; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 12px;
-    }
+    .prem-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; background: #0d1017; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 12px; }
     .prem-meta { color: var(--muted); font-size: 11px; margin-top: 3px; line-height: 1.45; }
     .prem-status-active { color: #34d399; font-weight: 700; }
     .prem-status-expired { color: #f87171; font-weight: 700; }
 
     /* ================= PHOTO & VIDEO TO URL ================= */
-    .upload-drop {
-      display: block; border: 1.5px dashed var(--border); background: #0d1017;
-      border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; margin-bottom: 10px;
-    }
+    .upload-drop { display: block; border: 1.5px dashed var(--border); background: #0d1017; border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; margin-bottom: 10px; }
     .upload-drop strong { display: block; font-size: 13px; color: #fff; margin-bottom: 4px; }
     .upload-drop span { font-size: 11px; color: var(--muted); }
-    .photo-preview, .video-preview {
-      width: 100%; max-height: 280px; object-fit: contain; background: #0d1017;
-      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; display: none;
-    }
-    .url-output {
-      width: 100%; background: #0d1017; border: 1.5px solid var(--border); color: #dbeafe;
-      border-radius: 10px; padding: 12px; font-size: 12px; min-height: 76px; resize: vertical; margin-bottom: 10px;
-    }
+    .photo-preview, .video-preview { width: 100%; max-height: 280px; object-fit: contain; background: #0d1017; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; display: none; }
+    .url-output { width: 100%; background: #0d1017; border: 1.5px solid var(--border); color: #dbeafe; border-radius: 10px; padding: 12px; font-size: 12px; min-height: 76px; resize: vertical; margin-bottom: 10px; }
 
     /* ================= FULL-SCREEN ARIK AI + DRAWER ================= */
     .ai-bg-media { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--bg); }
     .ai-bg-media img, .ai-bg-media video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.42; filter: saturate(0.95); }
-    .ai-bg-scrim {
-      position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, rgba(11,13,17,0.72) 0%, rgba(11,13,17,0.58) 50%, rgba(11,13,17,0.84) 100%);
-    }
+    .ai-bg-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(11,13,17,0.72) 0%, rgba(11,13,17,0.58) 50%, rgba(11,13,17,0.84) 100%); }
     .ai-shell { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; background: transparent; padding: 12px; }
-    .ai-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 10px; flex-shrink: 0;
-    }
+    .ai-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 10px; flex-shrink: 0; }
     .ai-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .ai-top-left .copy-mini { white-space: nowrap; }
-    .hamburger-btn {
-      width: 36px; height: 34px; border-radius: 9px; background: rgba(19, 23, 32, 0.9);
-      border: 1px solid var(--border); color: #f1f5f9; display: inline-flex;
-      align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0;
-    }
+    .hamburger-btn { width: 36px; height: 34px; border-radius: 9px; background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0; }
     .chat-box { flex: 1; min-height: 0; background: transparent; padding: 6px 2px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 10px; }
     .msg-row { display: flex; flex-direction: column; width: 100%; }
     .msg-row.user { align-items: flex-end; }
     .msg-row.ai { align-items: flex-start; }
     .msg-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
-    .msg-bubble { padding: 12px 15px; border-radius: 14px; font-size: 14px; line-height: 1.65; word-break: break-word; }
+    .msg-bubble { padding: 12px 15px; border-radius: 14px; font-size: 14px; line-height: 1.65; word-break: break-word; white-space: pre-wrap; }
     .msg-row.user .msg-bubble { max-width: 82%; background: rgba(35, 43, 61, 0.92); border: 1px solid var(--border); color: #f8fafc; border-bottom-right-radius: 4px; }
     .msg-row.ai .msg-bubble { width: 100%; background: rgba(19, 23, 32, 0.68); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 13px; color: #e2e8f0; }
+    .msg-img { max-width: 240px; max-height: 240px; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 6px; object-fit: cover; }
     .copy-mini { background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #e2e8f0; font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+
+    .ai-attach-preview {
+      display: none; align-items: center; gap: 10px;
+      background: rgba(19, 23, 32, 0.92); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; flex-shrink: 0;
+    }
+    .ai-attach-preview.show { display: flex; }
+    .ai-attach-preview img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-soft); }
+    .ai-attach-meta { flex: 1; font-size: 12px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     .chat-input-row { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+    .ai-plus-btn {
+      width: 44px; height: 44px; border-radius: 99px;
+      background: rgba(19, 23, 32, 0.95); border: 1.5px solid var(--border);
+      color: #fff; font-size: 22px; line-height: 1; cursor: pointer; flex-shrink: 0;
+    }
     .chat-input-row input[type="text"] { flex: 1; margin: 0; border-radius: 99px; padding: 13px 18px; background: rgba(13, 16, 23, 0.92); }
     .chat-send-btn { width: auto; padding: 13px 20px; border-radius: 99px; white-space: nowrap; }
 
     .ai-drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .ai-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-    .ai-drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 84vw); z-index: 45;
-      background: #10141c; border-right: 1.5px solid var(--border); padding: 16px 14px;
-      display: flex; flex-direction: column; gap: 12px; transform: translateX(-100%); transition: transform 0.22s ease;
-    }
+    .ai-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 84vw); z-index: 45; background: #10141c; border-right: 1.5px solid var(--border); padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; transform: translateX(-100%); transition: transform 0.22s ease; }
     .ai-drawer.open { transform: translateX(0); }
     .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
     .drawer-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
@@ -428,25 +178,14 @@
     .history-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; }
     .history-del { background: transparent; border: none; color: #fca5a5; font-size: 13px; cursor: pointer; padding: 0 4px; }
 
-    /* ================= MODAL DANA PREMIUM ================= */
     #premiumModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75); align-items: center; justify-content: center; padding: 16px; }
     #premiumModal.open { display: flex; }
 
-    /* ================= BOTTOM NAV ================= */
-    nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; height: 62px;
-      background: #10141c; border-top: 1.5px solid var(--border);
-      display: flex; justify-content: space-around; align-items: center; padding: 6px 4px;
-    }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; height: 62px; background: #10141c; border-top: 1.5px solid var(--border); display: flex; justify-content: space-around; align-items: center; padding: 6px 4px; }
     .nav-item { flex: 1; text-align: center; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; padding: 8px 2px; border-radius: 8px; }
     .nav-item.active { color: #fff; background: rgba(59, 130, 246, 0.22); border: 1px solid var(--border); }
 
-    #toast {
-      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: var(--success); color: #fff; padding: 9px 16px; border-radius: 99px;
-      font-size: 12px; font-weight: 600; max-width: 90vw; text-align: center;
-      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 70;
-    }
+    #toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: var(--success); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; max-width: 90vw; text-align: center; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 70; }
     #toast.show { opacity: 1; }
   </style>
 </head>
@@ -487,108 +226,51 @@
     </header>
 
     <main>
-      <!-- HALAMAN AWAL: CAROUSEL 2 HALAMAN + LOGO + PROMOSI -->
       <section id="page-home" class="page active">
         <div class="menu-pager-wrap">
           <div class="menu-track" id="menuTrack" onscroll="syncMenuDots()">
-            <!-- Slide 1 -->
             <div class="menu-page">
-              <button type="button" class="menu-tile" onclick="openPage('ai')">
-                <div class="menu-icon">✦</div>
-                <div class="menu-label">AI</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="openPage('pin')">
-                <div class="menu-icon">↓</div>
-                <div class="menu-label">downdpin</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="openPage('photo')">
-                <div class="menu-icon">🖼</div>
-                <div class="menu-label">photo to url</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="openPage('video')">
-                <div class="menu-icon">🎬</div>
-                <div class="menu-label">video to url</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="openPage('tt')">
-                <div class="menu-icon">♪</div>
-                <div class="menu-label">tiktok no wm</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="openPage('ig')">
-                <div class="menu-icon">◎</div>
-                <div class="menu-label">ig no wm</div>
-              </button>
+              <button type="button" class="menu-tile" onclick="openPage('ai')"><div class="menu-icon">✦</div><div class="menu-label">AI</div></button>
+              <button type="button" class="menu-tile" onclick="openPage('pin')"><div class="menu-icon">↓</div><div class="menu-label">downdpin</div></button>
+              <button type="button" class="menu-tile" onclick="openPage('photo')"><div class="menu-icon">🖼</div><div class="menu-label">photo to url</div></button>
+              <button type="button" class="menu-tile" onclick="openPage('video')"><div class="menu-icon">🎬</div><div class="menu-label">video to url</div></button>
+              <button type="button" class="menu-tile" onclick="openPage('tt')"><div class="menu-icon">♪</div><div class="menu-label">tiktok no wm</div></button>
+              <button type="button" class="menu-tile" onclick="openPage('ig')"><div class="menu-icon">◎</div><div class="menu-label">ig no wm</div></button>
             </div>
-
-            <!-- Slide 2 (Geser ke kanan) -->
             <div class="menu-page">
               <button type="button" class="menu-tile locked" onclick="blockFaceSwapEntry(event)" aria-disabled="true">
-                <div class="menu-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="5" y="11" width="14" height="10" rx="2"/>
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-                  </svg>
-                </div>
+                <div class="menu-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
                 <div class="menu-label">AI Face Swap</div>
               </button>
-              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 2 siap diisi')">
-                <div class="menu-icon">+</div>
-                <div class="menu-label">Fitur Baru 2</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 3 siap diisi')">
-                <div class="menu-icon">+</div>
-                <div class="menu-label">Fitur Baru 3</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 4 siap diisi')">
-                <div class="menu-icon">+</div>
-                <div class="menu-label">Fitur Baru 4</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 5 siap diisi')">
-                <div class="menu-icon">+</div>
-                <div class="menu-label">Fitur Baru 5</div>
-              </button>
-              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 6 siap diisi')">
-                <div class="menu-icon">+</div>
-                <div class="menu-label">Fitur Baru 6</div>
-              </button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 2 siap diisi')"><div class="menu-icon">+</div><div class="menu-label">Fitur Baru 2</div></button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 3 siap diisi')"><div class="menu-icon">+</div><div class="menu-label">Fitur Baru 3</div></button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 4 siap diisi')"><div class="menu-icon">+</div><div class="menu-label">Fitur Baru 4</div></button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 5 siap diisi')"><div class="menu-icon">+</div><div class="menu-label">Fitur Baru 5</div></button>
+              <button type="button" class="menu-tile" onclick="showToast('Slot fitur 6 siap diisi')"><div class="menu-icon">+</div><div class="menu-label">Fitur Baru 6</div></button>
             </div>
           </div>
-
           <div class="menu-dots">
             <button type="button" class="menu-dot active" data-dot="0" onclick="goMenuPage(0)" aria-label="Halaman 1"></button>
             <button type="button" class="menu-dot" data-dot="1" onclick="goMenuPage(1)" aria-label="Halaman 2"></button>
           </div>
         </div>
 
-        <div class="hero-logo">
-          <div class="hero-mark" id="heroLogoBox">RikVerse Creative Platform</div>
-        </div>
+        <div class="hero-logo"><div class="hero-mark" id="heroLogoBox">RikVerse Creative Platform</div></div>
 
         <div class="card promo-card">
           <h2>Promosi Prem &amp; Keuntungannya</h2>
           <ul class="info-list">
-            <li class="info-item">
-              <strong>Paket Prem — Rp 10.000 / 2 Minggu</strong>
-              Akses ARIK AI <strong>tanpa batas harian</strong> (member gratis dibatasi 10 chat/hari). Pembayaran via DANA <code>083165709757</code>.
-            </li>
-            <li class="info-item">
-              <strong>Keuntungan User Prem</strong>
-              Bebas limit harian, prioritas akses tools, serta masa aktif tercatat jelas (tanggal beli &amp; tanggal berakhir).
-            </li>
-            <li class="info-item">
-              <strong>Cara Konfirmasi Manual</strong>
-              Transfer Rp 10.000 ke DANA <code>083165709757</code>, SS bukti, lalu kirim ke WA Dev <code>083179572446</code>.
-            </li>
+            <li class="info-item"><strong>Paket Prem — Rp 10.000 / 2 Minggu</strong>Akses ARIK AI <strong>tanpa batas harian</strong> (member gratis dibatasi 10 chat/hari). Pembayaran via DANA <code>083165709757</code>.</li>
+            <li class="info-item"><strong>Keuntungan User Prem</strong>Bebas limit harian, prioritas akses tools, serta masa aktif tercatat jelas (tanggal beli &amp; tanggal berakhir).</li>
+            <li class="info-item"><strong>Cara Konfirmasi Manual</strong>Transfer Rp 10.000 ke DANA <code>083165709757</code>, SS bukti, lalu kirim ke WA Dev <code>083179572446</code>.</li>
           </ul>
           <div class="promo-actions">
             <button type="button" class="btn btn-sm" onclick="openPremiumModal()">Upgrade Prem (Rp 10rb / 2 Minggu)</button>
-            <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">
-              Buka WhatsApp Channel RikVerse
-            </a>
+            <a class="wa-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Buka WhatsApp Channel RikVerse</a>
           </div>
         </div>
       </section>
 
-      <!-- HALAMAN 2: AI FACE SWAP (TERKUNCI DALAM PENGEMBANGAN) -->
       <section id="page-faceswap" class="page">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
@@ -623,66 +305,28 @@
             <button type="button" class="copy-mini" onclick="clearChat()">Hapus</button>
           </div>
           <div class="chat-box" id="chatBox"></div>
+
+          <div class="ai-attach-preview" id="aiAttachPreview">
+            <img id="aiAttachThumb" alt="Preview foto" />
+            <div class="ai-attach-meta" id="aiAttachName">foto.jpg</div>
+            <button type="button" class="copy-mini" onclick="clearAiAttachment()">Batal</button>
+          </div>
+
+          <input type="file" id="aiPhotoInput" accept="image/*" style="display:none;" onchange="handleAiPhotoSelect(event)" />
           <form class="chat-input-row" onsubmit="askAI(event)">
-            <input type="text" id="aiInput" placeholder="Ketik apa aja, jangan muter-muter..." autocomplete="off" />
+            <button type="button" class="ai-plus-btn" onclick="document.getElementById('aiPhotoInput').click()" title="Kirim foto untuk di-roasting">+</button>
+            <input type="text" id="aiInput" placeholder="Ketik pesan atau kirim foto buat di-roasting..." autocomplete="off" />
             <button type="submit" class="btn chat-send-btn" id="aiBtn">Kirim</button>
           </form>
           <div id="aiError" class="error-box"></div>
         </div>
       </section>
 
-      <!-- PINTEREST / TIKTOK / IG / PHOTO / VIDEO / PROFILE -->
-      <section id="page-pin" class="page">
-        <div class="card">
-          <h2>Pinterest Video Downloader</h2>
-          <div class="form-group"><input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" /></div>
-          <button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button>
-          <div id="pinError" class="error-box"></div>
-          <div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div>
-        </div>
-      </section>
-
-      <section id="page-tt" class="page">
-        <div class="card">
-          <h2>TikTok Downloader (No WM)</h2>
-          <div class="form-group"><input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" /></div>
-          <button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button>
-          <div id="ttError" class="error-box"></div>
-          <div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div>
-        </div>
-      </section>
-
-      <section id="page-ig" class="page">
-        <div class="card">
-          <h2>Instagram Downloader (No WM)</h2>
-          <div class="form-group"><input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" /></div>
-          <button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button>
-          <div id="igError" class="error-box"></div>
-          <div id="igResult"></div>
-        </div>
-      </section>
-
-      <section id="page-photo" class="page">
-        <div class="card">
-          <h2>Photo to URL</h2>
-          <label class="upload-drop" for="photoInput"><strong>Pilih Foto</strong><span>JPG, PNG, WEBP</span></label>
-          <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoFile(event)" />
-          <img id="photoPreview" class="photo-preview" alt="Preview foto" />
-          <textarea id="photoUrlOut" class="url-output" readonly placeholder="Hasil URL foto..."></textarea>
-          <div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyPhotoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearPhotoUrl()">Reset</button></div>
-        </div>
-      </section>
-
-      <section id="page-video" class="page">
-        <div class="card">
-          <h2>Video to URL</h2>
-          <label class="upload-drop" for="videoInput"><strong>Pilih Video</strong><span>MP4, WEBM, MOV</span></label>
-          <input type="file" id="videoInput" accept="video/*" style="display:none;" onchange="handleVideoFile(event)" />
-          <video id="videoPreview" class="video-preview" controls playsinline></video>
-          <textarea id="videoUrlOut" class="url-output" readonly placeholder="Hasil URL video..."></textarea>
-          <div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyVideoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearVideoUrl()">Reset</button></div>
-        </div>
-      </section>
+      <section id="page-pin" class="page"><div class="card"><h2>Pinterest Video Downloader</h2><div class="form-group"><input type="text" id="pinUrl" placeholder="https://pin.it/xxxxxxx" /></div><button type="button" class="btn" onclick="downloadPinterest()" id="pinBtn">Ambil Video HD</button><div id="pinError" class="error-box"></div><div id="pinResult"><video id="pinVideo" controls playsinline></video><a id="pinDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video HD (.MP4)</a></div></div></section>
+      <section id="page-tt" class="page"><div class="card"><h2>TikTok Downloader (No WM)</h2><div class="form-group"><input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/xxxxxxx" /></div><button type="button" class="btn" onclick="downloadTikTok()" id="ttBtn">Ambil Video No WM</button><div id="ttError" class="error-box"></div><div id="ttResult"><video id="ttVideo" controls playsinline></video><a id="ttDownloadLink" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Download Video (.MP4)</a></div></div></section>
+      <section id="page-ig" class="page"><div class="card"><h2>Instagram Downloader (No WM)</h2><div class="form-group"><input type="text" id="igUrl" placeholder="https://www.instagram.com/reel/xxxxxxx/" /></div><button type="button" class="btn" onclick="downloadInstagram()" id="igBtn">Ambil Media</button><div id="igError" class="error-box"></div><div id="igResult"></div></div></section>
+      <section id="page-photo" class="page"><div class="card"><h2>Photo to URL</h2><label class="upload-drop" for="photoInput"><strong>Pilih Foto</strong><span>JPG, PNG, WEBP</span></label><input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoFile(event)" /><img id="photoPreview" class="photo-preview" alt="Preview foto" /><textarea id="photoUrlOut" class="url-output" readonly placeholder="Hasil URL foto..."></textarea><div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyPhotoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearPhotoUrl()">Reset</button></div></div></section>
+      <section id="page-video" class="page"><div class="card"><h2>Video to URL</h2><label class="upload-drop" for="videoInput"><strong>Pilih Video</strong><span>MP4, WEBM, MOV</span></label><input type="file" id="videoInput" accept="video/*" style="display:none;" onchange="handleVideoFile(event)" /><video id="videoPreview" class="video-preview" controls playsinline></video><textarea id="videoUrlOut" class="url-output" readonly placeholder="Hasil URL video..."></textarea><div style="display:flex;gap:8px;"><button type="button" class="btn" onclick="copyVideoUrl()">Salin URL</button><button type="button" class="btn btn-secondary btn-sm" onclick="clearVideoUrl()">Reset</button></div></div></section>
 
       <section id="page-profile" class="page">
         <div class="card">
@@ -749,7 +393,6 @@
     </nav>
   </div>
 
-  <!-- MODAL UPGRADE PREM -->
   <div id="premiumModal">
     <div class="card" style="width:100%;max-width:410px;margin:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -758,14 +401,11 @@
       </div>
       <p class="desc">Transfer ke DANA di bawah, SS bukti, lalu kirim ke WA Dev untuk diaktifkan.</p>
       <div class="info-item" style="margin-bottom:12px;">
-        <strong>Nomor DANA Resmi</strong>
-        <code>083165709757</code>
+        <strong>Nomor DANA Resmi</strong><code>083165709757</code>
         <button type="button" class="copy-mini" style="margin-left:6px;" onclick="copyDanaNumber()">Salin</button><br/>
         <span style="color:var(--muted);font-size:11px;">WA Dev: 083179572446 · Masa aktif: 14 hari</span>
       </div>
-      <a id="waConfirmPremBtn" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">
-        Kirim SS Bukti ke WA Dev
-      </a>
+      <a id="waConfirmPremBtn" class="btn" style="display:block;text-align:center;text-decoration:none;background:var(--success);" target="_blank" rel="noopener noreferrer">Kirim SS Bukti ke WA Dev</a>
     </div>
   </div>
 
@@ -783,57 +423,14 @@
     const AI_FREE_DAILY_LIMIT = 10;
     const FACE_SWAP_LOCKED = true;
 
-    let currentSiteConfig = {
-      id: 'home',
-      brand_mark: 'RikVerse Creative Platform',
-      logo_url: '',
-      ai_theme_url: '',
-      wa_label: 'Buka WhatsApp Channel RikVerse',
-      wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H'
-    };
+    let currentSiteConfig = { id: 'home', brand_mark: 'RikVerse Creative Platform', logo_url: '', ai_theme_url: '', wa_label: 'Buka WhatsApp Channel RikVerse', wa_url: 'https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H' };
 
-    function blockFaceSwapEntry(e) {
-      if (e) e.preventDefault();
-      showToast('AI Face Swap dalam pengembangan');
-      return false;
-    }
-
-    function goMenuPage(index) {
-      const track = document.getElementById('menuTrack');
-      if (!track) return;
-      track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
-    }
-
-    function syncMenuDots() {
-      const track = document.getElementById('menuTrack');
-      if (!track || !track.clientWidth) return;
-      const activeIdx = Math.round(track.scrollLeft / track.clientWidth);
-      document.querySelectorAll('.menu-dot').forEach((dot, i) => dot.classList.toggle('active', i === activeIdx));
-    }
-
-    function isVideoUrl(url) {
-      const clean = String(url || '').split('?')[0].toLowerCase();
-      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
-    }
-
-    function renderLogoMedia(container, url, fallbackText) {
-      if (!container) return;
-      const trimmed = String(url || '').trim();
-      if (!trimmed) { container.textContent = fallbackText || 'RikVerse Creative Platform'; return; }
-      container.innerHTML = isVideoUrl(trimmed)
-        ? `<video src="${trimmed}" autoplay loop muted playsinline></video>`
-        : `<img src="${trimmed}" alt="Media RikVerse Creative Platform" />`;
-    }
-
-    function renderAiBackgroundMedia(url) {
-      const box = document.getElementById('aiBgMedia');
-      if (!box) return;
-      const trimmed = String(url || '').trim();
-      if (!trimmed) { box.innerHTML = ''; return; }
-      box.innerHTML = isVideoUrl(trimmed)
-        ? `<video src="${trimmed}" autoplay loop muted playsinline></video>`
-        : `<img src="${trimmed}" alt="Tema Obrolan ARIK AI" />`;
-    }
+    function blockFaceSwapEntry(e) { if (e) e.preventDefault(); showToast('AI Face Swap dalam pengembangan'); return false; }
+    function goMenuPage(i) { const t = document.getElementById('menuTrack'); if (t) t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
+    function syncMenuDots() { const t = document.getElementById('menuTrack'); if (!t || !t.clientWidth) return; const idx = Math.round(t.scrollLeft / t.clientWidth); document.querySelectorAll('.menu-dot').forEach((d, i) => d.classList.toggle('active', i === idx)); }
+    function isVideoUrl(u) { const c = String(u || '').split('?')[0].toLowerCase(); return c.endsWith('.mp4') || c.endsWith('.webm') || c.endsWith('.mov'); }
+    function renderLogoMedia(el, url, fb) { if (!el) return; const t = String(url || '').trim(); if (!t) { el.textContent = fb || 'RikVerse Creative Platform'; return; } el.innerHTML = isVideoUrl(t) ? `<video src="${t}" autoplay loop muted playsinline></video>` : `<img src="${t}" alt="Media RikVerse Creative Platform" />`; }
+    function renderAiBackgroundMedia(url) { const b = document.getElementById('aiBgMedia'); if (!b) return; const t = String(url || '').trim(); if (!t) { b.innerHTML = ''; return; } b.innerHTML = isVideoUrl(t) ? `<video src="${t}" autoplay loop muted playsinline></video>` : `<img src="${t}" alt="Tema Obrolan ARIK AI" />`; }
 
     function applySiteConfigToUI(cfg) {
       const localTheme = localStorage.getItem(AI_THEME_LOCAL_KEY) || '';
@@ -841,143 +438,72 @@
       renderLogoMedia(document.getElementById('heroLogoBox'), currentSiteConfig.logo_url, currentSiteConfig.brand_mark);
       renderAiBackgroundMedia(currentSiteConfig.ai_theme_url);
       const waEl = document.querySelector('#page-home .wa-link');
-      if (waEl) {
-        if (currentSiteConfig.wa_label) waEl.textContent = currentSiteConfig.wa_label;
-        if (currentSiteConfig.wa_url) waEl.href = currentSiteConfig.wa_url;
-      }
-      const u = document.getElementById('devLogoUrlInput');
-      const m = document.getElementById('devBrandMarkInput');
-      const t = document.getElementById('devAiThemeUrlInput');
+      if (waEl) { if (currentSiteConfig.wa_label) waEl.textContent = currentSiteConfig.wa_label; if (currentSiteConfig.wa_url) waEl.href = currentSiteConfig.wa_url; }
+      const u = document.getElementById('devLogoUrlInput'), m = document.getElementById('devBrandMarkInput'), t = document.getElementById('devAiThemeUrlInput');
       if (u) u.value = currentSiteConfig.logo_url || '';
       if (m) m.value = currentSiteConfig.brand_mark || 'RikVerse Creative Platform';
       if (t) t.value = currentSiteConfig.ai_theme_url || '';
-      syncDevLogoPreview();
-      syncDevAiThemePreview();
+      syncDevLogoPreview(); syncDevAiThemePreview();
     }
 
     async function loadSiteConfig() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home&select=*`, {
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
-        });
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home&select=*`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
         if (!res.ok) return;
         const rows = await res.json();
-        if (rows?.[0]) {
-          const remoteTheme = String(rows[0].ai_theme_url ?? rows[0].chat_bg_url ?? '').trim();
-          if (remoteTheme) localStorage.setItem(AI_THEME_LOCAL_KEY, remoteTheme);
-          applySiteConfigToUI(rows[0]);
-        }
+        if (rows?.[0]) { const rt = String(rows[0].ai_theme_url ?? rows[0].chat_bg_url ?? '').trim(); if (rt) localStorage.setItem(AI_THEME_LOCAL_KEY, rt); applySiteConfigToUI(rows[0]); }
       } catch {}
     }
 
-    // ================= PREM & KUOTA =================
-    function toDateInputValue(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    function addDaysToDateInput(dateStr, days) {
-      const base = dateStr ? new Date(`${dateStr}T00:00:00`) : new Date();
-      base.setDate(base.getDate() + days);
-      return toDateInputValue(base);
-    }
-    function syncPremEndDefault() {
-      const s = document.getElementById('devPremStartInput')?.value || toDateInputValue(new Date());
-      const e = document.getElementById('devPremEndInput');
-      if (e) e.value = addDaysToDateInput(s, 14);
-    }
-    function getPremUsers() {
-      try { return JSON.parse(localStorage.getItem(PREM_USERS_KEY) || '[]'); } catch { return []; }
-    }
-    function savePremUsers(list) { localStorage.setItem(PREM_USERS_KEY, JSON.stringify(list)); }
-    function getPremRecord(email) {
-      const t = String(email || '').trim().toLowerCase();
-      return getPremUsers().find(u => String(u.email || '').toLowerCase() === t) || null;
-    }
-    function isPremActive(email) {
-      const rec = getPremRecord(email);
-      if (!rec?.expires_at) return false;
-      return Date.now() <= new Date(`${rec.expires_at}T23:59:59`).getTime();
-    }
-    function hasUnlimitedAccess(session) {
-      if (!session?.email) return false;
-      return isDeveloperSession(session) || isPremActive(session.email);
-    }
+    function toDateInputValue(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function addDaysToDateInput(s, days) { const b = s ? new Date(`${s}T00:00:00`) : new Date(); b.setDate(b.getDate() + days); return toDateInputValue(b); }
+    function syncPremEndDefault() { const s = document.getElementById('devPremStartInput')?.value || toDateInputValue(new Date()); const e = document.getElementById('devPremEndInput'); if (e) e.value = addDaysToDateInput(s, 14); }
+    function getPremUsers() { try { return JSON.parse(localStorage.getItem(PREM_USERS_KEY) || '[]'); } catch { return []; } }
+    function savePremUsers(l) { localStorage.setItem(PREM_USERS_KEY, JSON.stringify(l)); }
+    function getPremRecord(e) { const t = String(e || '').trim().toLowerCase(); return getPremUsers().find(u => String(u.email || '').toLowerCase() === t) || null; }
+    function isPremActive(e) { const r = getPremRecord(e); return !!(r?.expires_at && Date.now() <= new Date(`${r.expires_at}T23:59:59`).getTime()); }
+    function hasUnlimitedAccess(s) { return !!(s?.email && (isDeveloperSession(s) || isPremActive(s.email))); }
     function grantOrUpdatePremUser() {
-      const session = getSession();
-      if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
+      const s = getSession(); if (!isDeveloperSession(s)) return showToast('Khusus developer.');
       const email = (document.getElementById('devPremEmailInput').value || '').trim().toLowerCase();
       if (!email || !email.includes('@')) return showToast('Masukkan email valid.');
-      const purchasedAt = document.getElementById('devPremStartInput').value || toDateInputValue(new Date());
-      const expiresAt = document.getElementById('devPremEndInput').value || addDaysToDateInput(purchasedAt, 14);
+      const p = document.getElementById('devPremStartInput').value || toDateInputValue(new Date());
+      const e = document.getElementById('devPremEndInput').value || addDaysToDateInput(p, 14);
       const list = getPremUsers().filter(u => String(u.email || '').toLowerCase() !== email);
-      list.unshift({ email, purchased_at: purchasedAt, expires_at: expiresAt });
-      savePremUsers(list);
-      renderDevPremList();
-      renderProfileUI(session);
-      showToast(`User Prem aktif: ${email}`);
+      list.unshift({ email, purchased_at: p, expires_at: e });
+      savePremUsers(list); renderDevPremList(); renderProfileUI(s); showToast(`User Prem aktif: ${email}`);
     }
     function deletePremUser(email) {
-      const session = getSession();
-      if (!isDeveloperSession(session)) return showToast('Khusus akun developer.');
-      const target = String(email || '').toLowerCase();
-      savePremUsers(getPremUsers().filter(u => String(u.email || '').toLowerCase() !== target));
-      renderDevPremList();
-      renderProfileUI(session);
-      showToast(`Status Prem dihapus: ${target}`);
+      const s = getSession(); if (!isDeveloperSession(s)) return showToast('Khusus developer.');
+      savePremUsers(getPremUsers().filter(u => String(u.email || '').toLowerCase() !== String(email || '').toLowerCase()));
+      renderDevPremList(); renderProfileUI(s); showToast(`Status Prem dihapus: ${email}`);
     }
     function renderDevPremList() {
-      const box = document.getElementById('devPremList');
-      if (!box) return;
+      const box = document.getElementById('devPremList'); if (!box) return;
       const list = getPremUsers();
-      if (!list.length) { box.innerHTML = '<li class="info-item">Belum ada User Prem terdaftar.</li>'; return; }
-      box.innerHTML = list.map(u => {
-        const active = isPremActive(u.email);
-        return `<li class="prem-row"><div><strong>${escapeHtml(u.email)}</strong> <span class="${active ? 'prem-status-active' : 'prem-status-expired'}">${active ? 'AKTIF' : 'EXPIRED'}</span><div class="prem-meta">Beli: ${escapeHtml(u.purchased_at)} · Berakhir: ${escapeHtml(u.expires_at)}</div></div><button type="button" class="btn btn-danger btn-sm" onclick="deletePremUser('${escapeHtml(u.email)}')">Hapus</button></li>`;
-      }).join('');
+      box.innerHTML = list.length ? list.map(u => `<li class="prem-row"><div><strong>${escapeHtml(u.email)}</strong> <span class="${isPremActive(u.email) ? 'prem-status-active' : 'prem-status-expired'}">${isPremActive(u.email) ? 'AKTIF' : 'EXPIRED'}</span><div class="prem-meta">Beli: ${escapeHtml(u.purchased_at)} · Berakhir: ${escapeHtml(u.expires_at)}</div></div><button type="button" class="btn btn-danger btn-sm" onclick="deletePremUser('${escapeHtml(u.email)}')">Hapus</button></li>`).join('') : '<li class="info-item">Belum ada User Prem.</li>';
     }
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    }
-    function getDailyUsage(prefix, email) {
-      const key = `${prefix}_${String(email || 'guest').toLowerCase()}`;
-      try {
-        const d = JSON.parse(localStorage.getItem(key) || '{}');
-        return d.date === getTodayKey() ? { date: d.date, count: Number(d.count || 0) } : { date: getTodayKey(), count: 0 };
-      } catch { return { date: getTodayKey(), count: 0 }; }
-    }
-    function incrementDailyUsage(prefix, email) {
-      const key = `${prefix}_${String(email || 'guest').toLowerCase()}`;
-      const next = { date: getTodayKey(), count: getDailyUsage(prefix, email).count + 1 };
-      localStorage.setItem(key, JSON.stringify(next));
-      return next;
-    }
+    function getTodayKey() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
+    function getDailyUsage(prefix, email) { const k = `${prefix}_${String(email || 'guest').toLowerCase()}`; try { const d = JSON.parse(localStorage.getItem(k) || '{}'); return d.date === getTodayKey() ? { date: d.date, count: Number(d.count || 0) } : { date: getTodayKey(), count: 0 }; } catch { return { date: getTodayKey(), count: 0 }; } }
+    function incrementDailyUsage(prefix, email) { const k = `${prefix}_${String(email || 'guest').toLowerCase()}`; const next = { date: getTodayKey(), count: getDailyUsage(prefix, email).count + 1 }; localStorage.setItem(k, JSON.stringify(next)); return next; }
 
     function openPremiumModal() {
       const email = getSession()?.email || '-';
-      const msg = encodeURIComponent(`Halo Dev RikVerse, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}\n(Lampiran SS bukti transfer menyusul)`);
+      const msg = encodeURIComponent(`Halo Dev RikVerse, saya mau konfirmasi bayar User Prem (Rp 10.000 / 2 Minggu) via DANA ${DANA_NUMBER}.\nEmail akun: ${email}`);
       document.getElementById('waConfirmPremBtn').href = `https://wa.me/${DEV_WA_NUMBER}?text=${msg}`;
       document.getElementById('premiumModal').classList.add('open');
     }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('open'); }
     function copyDanaNumber() { navigator.clipboard.writeText(DANA_NUMBER).then(() => showToast('Nomor DANA disalin!')); }
 
-    // ================= AUTH & DEVICE LOGS =================
     const USERS_KEY = 'rikverse_users', SESSION_KEY = 'rikverse_session', DEVICE_ID_KEY = 'rikverse_device_id';
     function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
     function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
     function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; } }
     function getActiveUserLabel() { return (getSession()?.name || 'User').trim() || 'User'; }
     function isDeveloperSession(s) { return !!(s && String(s.email || '').toLowerCase() === DEV_EMAIL); }
-    function getOrCreateDeviceId() {
-      let id = localStorage.getItem(DEVICE_ID_KEY);
-      if (!id) { id = 'dev-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36); localStorage.setItem(DEVICE_ID_KEY, id); }
-      return id;
-    }
-    function getDeviceLabel() {
-      const ua = navigator.userAgent || '';
-      const isMobile = /android|iphone|ipad|mobile/i.test(ua);
-      return `${isMobile ? 'HP' : 'Desktop'} · ${navigator.platform || 'Unknown'}`;
-    }
+    function getOrCreateDeviceId() { let id = localStorage.getItem(DEVICE_ID_KEY); if (!id) { id = 'dev-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36); localStorage.setItem(DEVICE_ID_KEY, id); } return id; }
+    function getDeviceLabel() { const ua = navigator.userAgent || ''; return `${/android|iphone|ipad|mobile/i.test(ua) ? 'HP' : 'Desktop'} · ${navigator.platform || 'Unknown'}`; }
     async function recordDeviceLogin(session) {
       if (!session?.email) return;
       try {
@@ -990,314 +516,203 @@
     }
     async function loadDeviceLogs() {
       if (!isDeveloperSession(getSession())) return;
-      const summaryEl = document.getElementById('devDeviceSummary');
-      const listEl = document.getElementById('devDeviceList');
+      const summaryEl = document.getElementById('devDeviceSummary'), listEl = document.getElementById('devDeviceList');
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
-        const rows = await res.json();
+        const rows = await (await fetch(`${SUPABASE_URL}/rest/v1/device_logs?select=*&order=last_login.desc&limit=50`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } })).json();
         summaryEl.textContent = `Total log: ${rows.length} · Device unik: ${new Set(rows.map(r => r.device_id)).size}`;
         listEl.innerHTML = rows.length ? rows.map(r => `<li class="info-item"><strong>${escapeHtml(r.user_name)} (${escapeHtml(r.email)})</strong>${escapeHtml(r.device_label)} · <code>${escapeHtml(r.device_id)}</code></li>`).join('') : '<li class="info-item">Belum ada device.</li>';
       } catch (e) { summaryEl.textContent = `Gagal memuat (${e.message}).`; }
     }
     function setAuthMsg(t, type) { const el = document.getElementById('authMsg'); el.textContent = t; el.className = 'auth-msg ' + (type || ''); }
-    function switchAuthTab(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
-      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
-      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
-      setAuthMsg('');
-    }
-    function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('regPass').value;
-      const users = getUsers().filter(u => u.email !== email);
-      users.push({ name, email, pass });
-      saveUsers(users);
-      setAuthMsg('Pendaftaran berhasil! Silakan login.', 'ok');
-      setTimeout(() => { switchAuthTab('login'); document.getElementById('loginUser').value = email; }, 600);
-    }
+    function switchAuthTab(mode) { const l = mode === 'login'; document.getElementById('tabLogin').classList.toggle('active', l); document.getElementById('tabRegister').classList.toggle('active', !l); document.getElementById('loginForm').style.display = l ? 'block' : 'none'; document.getElementById('registerForm').style.display = l ? 'none' : 'block'; setAuthMsg(''); }
+    function handleRegister(e) { e.preventDefault(); const name = document.getElementById('regName').value.trim(), email = document.getElementById('regEmail').value.trim().toLowerCase(), pass = document.getElementById('regPass').value; saveUsers([...getUsers().filter(u => u.email !== email), { name, email, pass }]); setAuthMsg('Pendaftaran berhasil! Silakan login.', 'ok'); setTimeout(() => { switchAuthTab('login'); document.getElementById('loginUser').value = email; }, 600); }
     function handleLogin(e) {
       e.preventDefault();
-      const uIn = document.getElementById('loginUser').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPass').value;
+      const uIn = document.getElementById('loginUser').value.trim().toLowerCase(), pass = document.getElementById('loginPass').value;
       let found = getUsers().find(u => (u.email === uIn || u.name.toLowerCase() === uIn) && u.pass === pass);
-      if (!found && uIn === DEV_EMAIL && pass.length >= 6) {
-        found = { name: 'RIK DEV', email: DEV_EMAIL, pass };
-        saveUsers([...getUsers().filter(u => u.email !== DEV_EMAIL), found]);
-      }
+      if (!found && uIn === DEV_EMAIL && pass.length >= 6) { found = { name: 'RIK DEV', email: DEV_EMAIL, pass }; saveUsers([...getUsers().filter(u => u.email !== DEV_EMAIL), found]); }
       if (!found) return setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
-      const session = { name: found.name, email: found.email };
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      recordDeviceLogin(session);
-      checkSession();
+      const s = { name: found.name, email: found.email }; localStorage.setItem(SESSION_KEY, JSON.stringify(s)); recordDeviceLogin(s); checkSession();
     }
-    function handleLogout() {
-      stopAiSpeech(); closeAiDrawer(); closePremiumModal();
-      localStorage.removeItem(SESSION_KEY);
-      checkSession();
-    }
-    function renderProfileUI(session) {
-      if (!session) return;
-      const isDev = isDeveloperSession(session);
-      const premRec = getPremRecord(session.email);
-      const premActive = isPremActive(session.email);
-      document.getElementById('profileName').textContent = session.name;
-      document.getElementById('profileEmail').textContent = session.email;
-      document.getElementById('profileNameInput').value = session.name;
-      document.getElementById('profileAvatar').textContent = (session.name || 'R').slice(0, 1).toUpperCase();
-      const badge = document.getElementById('profileRoleBadge');
-      const expiryEl = document.getElementById('profilePremExpiry');
+    function handleLogout() { stopAiSpeech(); closeAiDrawer(); closePremiumModal(); clearAiAttachment(); localStorage.removeItem(SESSION_KEY); checkSession(); }
+    function renderProfileUI(s) {
+      if (!s) return;
+      const isDev = isDeveloperSession(s), premRec = getPremRecord(s.email), premActive = isPremActive(s.email);
+      document.getElementById('profileName').textContent = s.name; document.getElementById('profileEmail').textContent = s.email; document.getElementById('profileNameInput').value = s.name; document.getElementById('profileAvatar').textContent = (s.name || 'R').slice(0, 1).toUpperCase();
+      const badge = document.getElementById('profileRoleBadge'), expiryEl = document.getElementById('profilePremExpiry');
       if (isDev) { badge.textContent = 'Developer (Unlimited)'; badge.className = 'role-badge dev'; expiryEl.textContent = ''; }
       else if (premActive && premRec) { badge.textContent = 'User Prem'; badge.className = 'role-badge prem'; expiryEl.textContent = `Aktif: ${premRec.purchased_at} s/d ${premRec.expires_at}`; }
       else { badge.textContent = 'Member Gratis'; badge.className = 'role-badge'; expiryEl.textContent = 'AI: 10/hari · Face Swap: dalam pengembangan'; }
       document.getElementById('devLogoPanel').style.display = isDev ? 'block' : 'none';
-      if (isDev) {
-        const s = document.getElementById('devPremStartInput');
-        if (s && !s.value) { s.value = toDateInputValue(new Date()); syncPremEndDefault(); }
-        renderDevPremList(); loadDeviceLogs();
-      }
+      if (isDev) { const st = document.getElementById('devPremStartInput'); if (st && !st.value) { st.value = toDateInputValue(new Date()); syncPremEndDefault(); } renderDevPremList(); loadDeviceLogs(); }
     }
-    function saveProfileName(e) {
-      e.preventDefault();
-      const session = getSession(); if (!session) return;
-      const name = document.getElementById('profileNameInput').value.trim(); if (!name) return;
-      session.name = name; localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      saveUsers(getUsers().map(u => u.email === session.email ? { ...u, name } : u));
-      document.getElementById('activeUserLabel').textContent = name;
-      renderProfileUI(session); showToast('Nama profil disimpan!');
-    }
+    function saveProfileName(e) { e.preventDefault(); const s = getSession(); if (!s) return; const name = document.getElementById('profileNameInput').value.trim(); if (!name) return; s.name = name; localStorage.setItem(SESSION_KEY, JSON.stringify(s)); saveUsers(getUsers().map(u => u.email === s.email ? { ...u, name } : u)); document.getElementById('activeUserLabel').textContent = name; renderProfileUI(s); showToast('Nama profil disimpan!'); }
     function syncDevLogoPreview() { renderLogoMedia(document.getElementById('devLogoPreviewBox'), document.getElementById('devLogoUrlInput').value.trim(), document.getElementById('devBrandMarkInput').value.trim()); }
     function syncDevAiThemePreview() { renderLogoMedia(document.getElementById('devAiThemePreviewBox'), document.getElementById('devAiThemeUrlInput').value.trim(), 'Default Dark'); }
     function clearSiteLogoLink() { document.getElementById('devLogoUrlInput').value = ''; syncDevLogoPreview(); }
     function clearAiThemeLink() { document.getElementById('devAiThemeUrlInput').value = ''; syncDevAiThemePreview(); }
     async function saveSiteLogo() {
       if (!isDeveloperSession(getSession())) return showToast('Khusus developer.');
-      const logoUrl = document.getElementById('devLogoUrlInput').value.trim();
-      const brandMark = (document.getElementById('devBrandMarkInput').value || 'RikVerse Creative Platform').trim();
-      const aiThemeUrl = (document.getElementById('devAiThemeUrlInput').value || '').trim();
+      const logoUrl = document.getElementById('devLogoUrlInput').value.trim(), brandMark = (document.getElementById('devBrandMarkInput').value || 'RikVerse Creative Platform').trim(), aiThemeUrl = (document.getElementById('devAiThemeUrlInput').value || '').trim();
       localStorage.setItem(AI_THEME_LOCAL_KEY, aiThemeUrl);
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, {
-          method: 'PATCH',
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ logo_url: logoUrl, brand_mark: brandMark })
-        });
-      } catch {}
-      applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl });
-      showToast('Media & tema tersimpan!');
+      try { await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.home`, { method: 'PATCH', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ logo_url: logoUrl, brand_mark: brandMark }) }); } catch {}
+      applySiteConfigToUI({ logo_url: logoUrl, brand_mark: brandMark, ai_theme_url: aiThemeUrl }); showToast('Media & tema tersimpan!');
     }
-
-    function checkSession() {
-      const session = getSession();
-      document.getElementById('authScreen').style.display = session ? 'none' : 'flex';
-      document.getElementById('appScreen').style.display = session ? 'block' : 'none';
-      if (session) {
-        document.getElementById('activeUserLabel').textContent = session.name;
-        renderProfileUI(session); loadAiSessionsForCurrentUser(); recordDeviceLogin(session); openPage('home'); loadSiteConfig();
-      } else { document.body.classList.remove('ai-fullscreen'); }
-    }
-
-    function openPage(id) {
-      if (id === 'faceswap' && FACE_SWAP_LOCKED) {
-        showToast('AI Face Swap dalam pengembangan');
-        return;
-      }
-      if (id !== 'ai') { stopAiSpeech(); closeAiDrawer(); }
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id)?.classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id));
-      document.body.classList.toggle('ai-fullscreen', id === 'ai');
-      if (id === 'ai') renderAiChatFromActiveSession();
-      if (id === 'profile') renderProfileUI(getSession());
-    }
+    function checkSession() { const s = getSession(); document.getElementById('authScreen').style.display = s ? 'none' : 'flex'; document.getElementById('appScreen').style.display = s ? 'block' : 'none'; if (s) { document.getElementById('activeUserLabel').textContent = s.name; renderProfileUI(s); loadAiSessionsForCurrentUser(); recordDeviceLogin(s); openPage('home'); loadSiteConfig(); } else { document.body.classList.remove('ai-fullscreen'); } }
+    function openPage(id) { if (id === 'faceswap' && FACE_SWAP_LOCKED) { showToast('AI Face Swap dalam pengembangan'); return; } if (id !== 'ai') { stopAiSpeech(); closeAiDrawer(); } document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById('page-' + id)?.classList.add('active'); document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id)); document.body.classList.toggle('ai-fullscreen', id === 'ai'); if (id === 'ai') renderAiChatFromActiveSession(); if (id === 'profile') renderProfileUI(getSession()); }
     function backFromAi() { stopAiSpeech(); closeAiDrawer(); openPage('home'); }
-    let toastTimer = null;
-    function showToast(msg, ms = 2600) {
-      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
-    }
+    let toastTimer = null; function showToast(msg, ms = 2600) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms); }
 
-    // ================= SUPABASE UPLOAD =================
     async function uploadToSupabaseMedia(file, folder) {
       const safe = (file.name || 'file').toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
       const path = `${folder}/rikverse-${Date.now()}-${safe}`;
-      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${MEDIA_BUCKET}/${path}`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${SUPABASE_ANON_KEY}`, apikey: SUPABASE_ANON_KEY, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
-        body: file
-      });
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${MEDIA_BUCKET}/${path}`, { method: 'POST', headers: { Authorization: `Bearer ${SUPABASE_ANON_KEY}`, apikey: SUPABASE_ANON_KEY, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' }, body: file });
       if (!res.ok) throw new Error(`Upload gagal (HTTP ${res.status})`);
       return `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/${path}`;
     }
-
-    // ================= DOWNLOADERS & UPLOADERS =================
-    async function downloadPinterest() {
-      const url = document.getElementById('pinUrl').value.trim();
-      const err = document.getElementById('pinError'); err.style.display = 'none';
-      if (!url) { err.textContent = 'Masukkan link Pinterest.'; err.style.display = 'block'; return; }
-      const res = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`);
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.videoUrl) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; }
-      document.getElementById('pinVideo').src = data.videoUrl;
-      document.getElementById('pinDownloadLink').href = data.videoUrl;
-      document.getElementById('pinResult').style.display = 'block';
-    }
-    async function downloadTikTok() {
-      const url = document.getElementById('ttUrl').value.trim();
-      const err = document.getElementById('ttError'); err.style.display = 'none';
-      if (!url) { err.textContent = 'Masukkan link TikTok.'; err.style.display = 'block'; return; }
-      const res = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.videoUrl) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; }
-      document.getElementById('ttVideo').src = data.videoUrl;
-      document.getElementById('ttDownloadLink').href = data.videoUrl;
-      document.getElementById('ttResult').style.display = 'block';
-    }
-    async function downloadInstagram() {
-      const url = document.getElementById('igUrl').value.trim();
-      const err = document.getElementById('igError'); err.style.display = 'none';
-      if (!url) { err.textContent = 'Masukkan link IG.'; err.style.display = 'block'; return; }
-      const res = await fetch(`/api/instagram?url=${encodeURIComponent(url)}`);
-      const data = await res.json().catch(() => ({}));
-      const list = Array.isArray(data?.media) ? data.media : [];
-      if (!res.ok || !list.length) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; }
-      const box = document.getElementById('igResult');
-      box.innerHTML = list.map(m => m.type === 'video' ? `<video src="${m.url}" controls playsinline></video>` : `<img src="${m.url}" style="width:100%;border-radius:10px;margin-bottom:8px;" />`).join('');
-      box.style.display = 'block';
-    }
-    async function handlePhotoFile(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      const p = document.getElementById('photoPreview'); p.src = URL.createObjectURL(f); p.style.display = 'block';
-      document.getElementById('photoUrlOut').value = await uploadToSupabaseMedia(f, 'photos');
-    }
+    async function downloadPinterest() { const url = document.getElementById('pinUrl').value.trim(), err = document.getElementById('pinError'); err.style.display = 'none'; if (!url) { err.textContent = 'Masukkan link Pinterest.'; err.style.display = 'block'; return; } const res = await fetch(`/api/pinterest?url=${encodeURIComponent(url)}`), data = await res.json().catch(() => ({})); if (!res.ok || !data.videoUrl) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; } document.getElementById('pinVideo').src = data.videoUrl; document.getElementById('pinDownloadLink').href = data.videoUrl; document.getElementById('pinResult').style.display = 'block'; }
+    async function downloadTikTok() { const url = document.getElementById('ttUrl').value.trim(), err = document.getElementById('ttError'); err.style.display = 'none'; if (!url) { err.textContent = 'Masukkan link TikTok.'; err.style.display = 'block'; return; } const res = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`), data = await res.json().catch(() => ({})); if (!res.ok || !data.videoUrl) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; } document.getElementById('ttVideo').src = data.videoUrl; document.getElementById('ttDownloadLink').href = data.videoUrl; document.getElementById('ttResult').style.display = 'block'; }
+    async function downloadInstagram() { const url = document.getElementById('igUrl').value.trim(), err = document.getElementById('igError'); err.style.display = 'none'; if (!url) { err.textContent = 'Masukkan link IG.'; err.style.display = 'block'; return; } const res = await fetch(`/api/instagram?url=${encodeURIComponent(url)}`), data = await res.json().catch(() => ({})); const list = Array.isArray(data?.media) ? data.media : []; if (!res.ok || !list.length) { err.textContent = data.error || 'Gagal.'; err.style.display = 'block'; return; } const box = document.getElementById('igResult'); box.innerHTML = list.map(m => m.type === 'video' ? `<video src="${m.url}" controls playsinline></video>` : `<img src="${m.url}" style="width:100%;border-radius:10px;margin-bottom:8px;" />`).join(''); box.style.display = 'block'; }
+    async function handlePhotoFile(e) { const f = e.target.files?.[0]; if (!f) return; const p = document.getElementById('photoPreview'); p.src = URL.createObjectURL(f); p.style.display = 'block'; document.getElementById('photoUrlOut').value = await uploadToSupabaseMedia(f, 'photos'); }
     function copyPhotoUrl() { navigator.clipboard.writeText(document.getElementById('photoUrlOut').value).then(() => showToast('Disalin!')); }
     function clearPhotoUrl() { document.getElementById('photoUrlOut').value = ''; document.getElementById('photoPreview').style.display = 'none'; }
-    async function handleVideoFile(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      const p = document.getElementById('videoPreview'); p.src = URL.createObjectURL(f); p.style.display = 'block';
-      document.getElementById('videoUrlOut').value = await uploadToSupabaseMedia(f, 'videos');
-    }
+    async function handleVideoFile(e) { const f = e.target.files?.[0]; if (!f) return; const p = document.getElementById('videoPreview'); p.src = URL.createObjectURL(f); p.style.display = 'block'; document.getElementById('videoUrlOut').value = await uploadToSupabaseMedia(f, 'videos'); }
     function copyVideoUrl() { navigator.clipboard.writeText(document.getElementById('videoUrlOut').value).then(() => showToast('Disalin!')); }
     function clearVideoUrl() { document.getElementById('videoUrlOut').value = ''; document.getElementById('videoPreview').style.display = 'none'; }
 
-    // ================= ARIK AI =================
+    // ================= ARIK AI + FOTO ROAST + KODE PANJANG =================
     const AI_TOXIC_PROMPT = [
       'Kamu adalah ARIK AI dengan mode Toxic: sarkas, tajam, nyablak, dan blak-blakan.',
-      'Jawab langsung ke pesan terakhir user tanpa basa-basi, tanpa ceramah, dan tanpa frasa sopan/motivasi.',
+      'Jika user mengirim foto, roasting langsung detail visualnya (ekspresi, outfit, pose, cahaya) tanpa basa-basi dan tanpa ceramah.',
+      'Jawab langsung ke pesan terakhir user dan tetap nyambung ke riwayat chat.',
       'Dilarang menyebut tongkrongan, ngopi, me time, bro, bos, atau menenangkan user.',
-      'Pakai bahasa Indonesia kasar wajar (gw, lu, anjir, goblok, bangsad) secukupnya agar tetap ngena.',
-      'Maksimal 2-3 kalimat pendek.'
+      'Pakai bahasa Indonesia kasar wajar (gw, lu, anjir, goblok, bangsad) secukupnya.'
     ].join(' ');
-    const AI_WELCOME_MSG = 'Mau nanya apa? Jangan muter-muter.';
+    const AI_WELCOME_MSG = 'Mau nanya apa? Atau mau kirim muka lu buat di-roasting?';
     let aiSessions = [], activeAiSessionId = '', currentAiAudio = null, currentAiAudioUrl = '', aiSpeechToken = 0;
+    let pendingAiImage = null; // { name, mimeType, base64, dataUrl }
+
+    function handleAiPhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('Ukuran foto maks 4MB.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        const base64 = dataUrl.split(',')[1] || '';
+        pendingAiImage = { name: file.name || 'foto.jpg', mimeType: file.type || 'image/jpeg', base64, dataUrl };
+        document.getElementById('aiAttachThumb').src = dataUrl;
+        document.getElementById('aiAttachName').textContent = pendingAiImage.name;
+        document.getElementById('aiAttachPreview').classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAiAttachment() {
+      pendingAiImage = null;
+      const inp = document.getElementById('aiPhotoInput');
+      if (inp) inp.value = '';
+      document.getElementById('aiAttachPreview')?.classList.remove('show');
+    }
+
     function getAiStorageKey() { return `rikverse_ai_sessions_${String(getSession()?.email || 'guest').toLowerCase()}`; }
     function createFreshSession() { return { id: 'c-' + Date.now(), title: 'Obrolan Baru', messages: [{ role: 'ai', text: AI_WELCOME_MSG }] }; }
     function persistAiSessions() { try { localStorage.setItem(getAiStorageKey(), JSON.stringify(aiSessions)); } catch {} }
-    function loadAiSessionsForCurrentUser() {
-      try { const p = JSON.parse(localStorage.getItem(getAiStorageKey()) || '[]'); aiSessions = p.length ? p : [createFreshSession()]; } catch { aiSessions = [createFreshSession()]; }
-      activeAiSessionId = aiSessions[0].id; renderAiHistoryList(); renderAiChatFromActiveSession();
-    }
+    function loadAiSessionsForCurrentUser() { try { const p = JSON.parse(localStorage.getItem(getAiStorageKey()) || '[]'); aiSessions = p.length ? p : [createFreshSession()]; } catch { aiSessions = [createFreshSession()]; } activeAiSessionId = aiSessions[0].id; renderAiHistoryList(); renderAiChatFromActiveSession(); }
     function getActiveAiSession() { return aiSessions.find(s => s.id === activeAiSessionId) || aiSessions[0]; }
     function openAiDrawer() { renderAiHistoryList(); document.getElementById('aiDrawerBackdrop').classList.add('open'); document.getElementById('aiDrawer').classList.add('open'); }
     function closeAiDrawer() { document.getElementById('aiDrawerBackdrop').classList.remove('open'); document.getElementById('aiDrawer').classList.remove('open'); }
-    function startNewChatSession() { const f = createFreshSession(); aiSessions.unshift(f); activeAiSessionId = f.id; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); closeAiDrawer(); }
+    function startNewChatSession() { clearAiAttachment(); const f = createFreshSession(); aiSessions.unshift(f); activeAiSessionId = f.id; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); closeAiDrawer(); }
     function selectAiSession(id) { activeAiSessionId = id; renderAiHistoryList(); renderAiChatFromActiveSession(); closeAiDrawer(); }
     function deleteAiSession(e, id) { e.stopPropagation(); aiSessions = aiSessions.filter(s => s.id !== id); if (!aiSessions.length) aiSessions.push(createFreshSession()); activeAiSessionId = aiSessions[0].id; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
-    function renderAiHistoryList() {
-      document.getElementById('aiHistoryList').innerHTML = aiSessions.map(s => `<div class="history-item ${s.id === activeAiSessionId ? 'active' : ''}" onclick="selectAiSession('${s.id}')"><span class="history-title">${escapeHtml(s.title)}</span><button type="button" class="history-del" onclick="deleteAiSession(event,'${s.id}')">✕</button></div>`).join('');
-    }
-    function renderAiChatFromActiveSession() {
-      const box = document.getElementById('chatBox'); box.innerHTML = '';
-      getActiveAiSession().messages.forEach(m => appendChatMessage(m.role, m.text, false));
-      box.scrollTop = box.scrollHeight;
-    }
-    function stopAiSpeech() {
-      aiSpeechToken += 1;
-      if (currentAiAudio) { try { currentAiAudio.pause(); } catch {} currentAiAudio = null; }
-      if (currentAiAudioUrl) { try { URL.revokeObjectURL(currentAiAudioUrl); } catch {} currentAiAudioUrl = ''; }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
+    function renderAiHistoryList() { document.getElementById('aiHistoryList').innerHTML = aiSessions.map(s => `<div class="history-item ${s.id === activeAiSessionId ? 'active' : ''}" onclick="selectAiSession('${s.id}')"><span class="history-title">${escapeHtml(s.title)}</span><button type="button" class="history-del" onclick="deleteAiSession(event,'${s.id}')">✕</button></div>`).join(''); }
+    function renderAiChatFromActiveSession() { const box = document.getElementById('chatBox'); box.innerHTML = ''; getActiveAiSession().messages.forEach(m => appendChatMessage(m.role, m.text, false, m.imageUrl || '')); box.scrollTop = box.scrollHeight; }
+    function stopAiSpeech() { aiSpeechToken += 1; if (currentAiAudio) { try { currentAiAudio.pause(); } catch {} currentAiAudio = null; } if (currentAiAudioUrl) { try { URL.revokeObjectURL(currentAiAudioUrl); } catch {} currentAiAudioUrl = ''; } if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
     async function speakAiReply(text) {
       stopAiSpeech();
       const token = aiSpeechToken;
-      const cleanText = String(text || '').trim();
+      // Potong bagian blok kode panjang agar TTS tidak membacakan kode mentah terlalu lama
+      const withoutCode = String(text || '').replace(/```[\s\S]*?```/g, ' kode panjang terlampir ');
+      const cleanText = withoutCode.trim().slice(0, 900);
       if (!cleanText) return;
-
       try {
-        const res = await fetch('/api/tts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: cleanText })
-        });
+        const res = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: cleanText }) });
         if (token !== aiSpeechToken) return;
-
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('audio/')) {
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('audio/')) {
           const blob = await res.blob();
           if (token !== aiSpeechToken) return;
-
-          const audioUrl = URL.createObjectURL(blob);
-          currentAiAudioUrl = audioUrl;
-          const audio = new Audio(audioUrl);
-          currentAiAudio = audio;
-
-          audio.onended = () => {
-            if (currentAiAudioUrl === audioUrl) {
-              URL.revokeObjectURL(audioUrl);
-              currentAiAudioUrl = '';
-            }
-            if (currentAiAudio === audio) currentAiAudio = null;
-          };
-
+          const url = URL.createObjectURL(blob); currentAiAudioUrl = url;
+          const audio = new Audio(url); currentAiAudio = audio;
+          audio.onended = () => { if (currentAiAudioUrl === url) { URL.revokeObjectURL(url); currentAiAudioUrl = ''; } if (currentAiAudio === audio) currentAiAudio = null; };
           await audio.play();
           return;
         }
-      } catch {
-        // Fallback ke speechSynthesis lokal
-      }
-
+      } catch {}
       if (token !== aiSpeechToken) return;
-      if ('speechSynthesis' in window) {
-        const utter = new SpeechSynthesisUtterance(cleanText);
-        utter.lang = 'id-ID';
-        window.speechSynthesis.speak(utter);
-      }
+      if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(cleanText); u.lang = 'id-ID'; window.speechSynthesis.speak(u); }
     }
+
     function escapeHtml(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-    function appendChatMessage(role, rawText, shouldSave = true) {
+    function appendChatMessage(role, rawText, shouldSave = true, imageUrl = '') {
       const box = document.getElementById('chatBox');
       const row = document.createElement('div'); row.className = `msg-row ${role}`;
-      row.innerHTML = `<div class="msg-label">${role === 'user' ? escapeHtml(getActiveUserLabel()) : 'ARIK AI'}</div><div class="msg-bubble">${escapeHtml(rawText)}</div>`;
+      const imgHtml = imageUrl ? `<img class="msg-img" src="${escapeHtml(imageUrl)}" alt="Foto chat" />` : '';
+      const textHtml = rawText ? `<div>${escapeHtml(rawText)}</div>` : '';
+      row.innerHTML = `<div class="msg-label">${role === 'user' ? escapeHtml(getActiveUserLabel()) : 'ARIK AI'}</div><div class="msg-bubble">${imgHtml}${textHtml}</div>`;
       box.appendChild(row); box.scrollTop = box.scrollHeight;
       if (shouldSave) {
-        const s = getActiveAiSession(); s.messages.push({ role, text: rawText });
-        if (role === 'user' && s.title === 'Obrolan Baru') s.title = String(rawText).slice(0, 32);
+        const s = getActiveAiSession();
+        s.messages.push({ role, text: rawText, imageUrl: imageUrl || '' });
+        if (role === 'user' && s.title === 'Obrolan Baru') s.title = String(rawText || 'Roasting Foto').slice(0, 32);
         persistAiSessions(); renderAiHistoryList();
       }
     }
-    function clearChat() { stopAiSpeech(); const s = getActiveAiSession(); s.title = 'Obrolan Baru'; s.messages = [{ role: 'ai', text: AI_WELCOME_MSG }]; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
+    function clearChat() { stopAiSpeech(); clearAiAttachment(); const s = getActiveAiSession(); s.title = 'Obrolan Baru'; s.messages = [{ role: 'ai', text: AI_WELCOME_MSG }]; persistAiSessions(); renderAiHistoryList(); renderAiChatFromActiveSession(); }
+
     async function askAI(e) {
       e.preventDefault();
       const inputEl = document.getElementById('aiInput'), input = inputEl.value.trim(), err = document.getElementById('aiError');
-      err.style.display = 'none'; if (!input) return;
+      err.style.display = 'none';
+      if (!input && !pendingAiImage) return;
+
       const session = getSession(), email = String(session?.email || 'guest').toLowerCase(), unlimited = hasUnlimitedAccess(session);
       if (!unlimited && getDailyUsage('rikverse_ai_usage', email).count >= AI_FREE_DAILY_LIMIT) {
         err.innerHTML = `Kuota harian ARIK AI (${AI_FREE_DAILY_LIMIT} chat) habis. <button type="button" class="copy-mini" onclick="openPremiumModal()">Upgrade Prem</button>`;
         err.style.display = 'block'; openPremiumModal(); return;
       }
-      const history = getActiveAiSession().messages.slice(-6).map(m => ({
+
+      const imgPayload = pendingAiImage ? { ...pendingAiImage } : null;
+      const finalPrompt = input || 'Roasting orang di foto ini sepedas mungkin, jangan pakai basa-basi.';
+      const isCodeReq = /kode|code|script|html|css|js|luau|lua|sql|api|json|fungsi|function|bug|error/i.test(finalPrompt);
+
+      const history = getActiveAiSession().messages.slice(-8).map(m => ({
         role: m.role === 'user' ? 'user' : 'assistant',
-        content: m.text
+        content: m.text || (m.imageUrl ? '[user mengirim foto]' : '')
       }));
-      appendChatMessage('user', input, true); inputEl.value = '';
+
+      appendChatMessage('user', input, true, imgPayload?.dataUrl || '');
+      inputEl.value = '';
+      clearAiAttachment();
+
       try {
         const res = await fetch('/api/ai-assistant', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: input, history, theme: 'Toxic', systemPrompt: AI_TOXIC_PROMPT })
+          body: JSON.stringify({
+            message: finalPrompt,
+            history,
+            theme: 'Toxic',
+            allowLongCode: isCodeReq,
+            systemPrompt: AI_TOXIC_PROMPT,
+            imageBase64: imgPayload?.base64 || '',
+            imageMimeType: imgPayload?.mimeType || ''
+          })
         });
         const data = await res.json();
         if (!res.ok || !data.reply) throw new Error(data.error || 'Gagal menjawab.');
