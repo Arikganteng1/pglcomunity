@@ -25,12 +25,7 @@
     .dev-only { display: none !important; }
     body.is-dev .dev-only.show-dev { display: flex !important; }
     section.dev-only.show-dev { display: block !important; }
-    .code-out {
-      width: 100%; min-height: 240px; background: #090c12; color: #cbd5e1;
-      border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
-      line-height: 1.55; white-space: pre; overflow: auto;
-    }
+    section.dev-only.ai-full.show-dev { display: flex !important; }
 
     /* ================= AUTH SCREEN ================= */
     #authScreen { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -140,7 +135,7 @@
     .photo-preview, .video-preview { width: 100%; max-height: 280px; object-fit: contain; background: #0d1017; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; display: none; }
     .url-output { width: 100%; background: #0d1017; border: 1.5px solid var(--border); color: #dbeafe; border-radius: 10px; padding: 12px; font-size: 12px; min-height: 76px; resize: vertical; margin-bottom: 10px; }
 
-    /* ================= FULL-SCREEN ARIK AI + DRAWER ================= */
+    /* ================= FULL-SCREEN ARIK AI & DEV CODER CHAT ================= */
     .ai-bg-media { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--bg); }
     .ai-bg-media img, .ai-bg-media video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.42; filter: saturate(0.95); }
     .ai-bg-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(11,13,17,0.72) 0%, rgba(11,13,17,0.58) 50%, rgba(11,13,17,0.84) 100%); }
@@ -152,6 +147,7 @@
     .mode-pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; background: rgba(19, 23, 32, 0.92); color: #f8fafc; white-space: nowrap; }
     .mode-pill.toxic { border-color: #f87171; color: #fecaca; background: rgba(239, 68, 68, 0.2); }
     .mode-pill.alim { border-color: #6ee7b7; color: #a7f3d0; background: rgba(16, 185, 129, 0.18); }
+    .mode-pill.devcode { border-color: #93c5fd; color: #dbeafe; background: rgba(59, 130, 246, 0.24); }
     .hamburger-btn { width: 34px; height: 32px; border-radius: 9px; background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0; }
     .chat-box { flex: 1; min-height: 0; background: transparent; padding: 6px 2px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 10px; }
     .msg-row { display: flex; flex-direction: column; width: 100%; }
@@ -160,7 +156,7 @@
     .msg-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
     .msg-bubble { padding: 12px 15px; border-radius: 14px; font-size: 14px; line-height: 1.65; word-break: break-word; white-space: pre-wrap; }
     .msg-row.user .msg-bubble { max-width: 82%; background: rgba(35, 43, 61, 0.92); border: 1px solid var(--border); color: #f8fafc; border-bottom-right-radius: 4px; }
-    .msg-row.ai .msg-bubble { width: 100%; background: rgba(19, 23, 32, 0.68); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 13px; color: #e2e8f0; }
+    .msg-row.ai .msg-bubble { width: 100%; background: rgba(19, 23, 32, 0.78); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.16); padding: 10px 13px; color: #e2e8f0; }
     .msg-img { max-width: 240px; max-height: 240px; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 6px; object-fit: cover; }
     .msg-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
     .copy-mini { background: rgba(19, 23, 32, 0.9); border: 1px solid var(--border); color: #e2e8f0; font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
@@ -192,8 +188,8 @@
     .history-del { background: transparent; border: none; color: #fca5a5; font-size: 13px; cursor: pointer; padding: 0 4px; }
 
     /* ================= MODALS ================= */
-    #premiumModal, #aiModeModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; padding: 16px; }
-    #premiumModal.open, #aiModeModal.open { display: flex; }
+    #premiumModal, #aiModeModal, #devCoderModeModal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; padding: 16px; }
+    #premiumModal.open, #aiModeModal.open, #devCoderModeModal.open { display: flex; }
     .mode-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .mode-card-btn { background: #0d1017; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 12px; color: var(--text); text-align: left; cursor: pointer; transition: 0.15s; }
     .mode-card-btn:hover { border-color: #fff; transform: translateY(-1px); }
@@ -201,6 +197,7 @@
     .mode-card-btn span { display: block; font-size: 11px; color: var(--muted); line-height: 1.4; }
     .mode-card-btn.alim strong { color: #6ee7b7; }
     .mode-card-btn.toxic strong { color: #fca5a5; }
+    .mode-card-btn.devcode strong { color: #93c5fd; }
 
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; height: 62px; background: #10141c; border-top: 1.5px solid var(--border); display: flex; justify-content: space-around; align-items: center; padding: 6px 4px; }
     .nav-item { flex: 1; text-align: center; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; padding: 8px 2px; border-radius: 8px; }
@@ -267,7 +264,7 @@
                 <div class="menu-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
                 <div class="menu-label">Template Hub (Locked)</div>
               </button>
-              <button type="button" class="menu-tile dev-only" data-dev-only="1" onclick="openDevCoder()">
+              <button type="button" class="menu-tile dev-only" data-dev-only="1" onclick="openDevCoderModal()">
                 <div class="menu-icon">&lt;/&gt;</div>
                 <div class="menu-label">Dev Coder AI</div>
               </button>
@@ -298,35 +295,26 @@
         </div>
       </section>
 
-      <!-- DEV CODER AI (STRICTLY DEVELOPER ONLY) -->
-      <section id="page-dev-coder" class="page dev-only" data-dev-only="1">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <h2 style="margin:0;">Dev Coder AI (Private)</h2>
-            <button type="button" class="copy-mini" onclick="openPage('home')">← Kembali</button>
+      <!-- DEV CODER AI (FULL-SCREEN CHAT, STRICTLY DEV ONLY) -->
+      <section id="page-dev-coder" class="page ai-full dev-only" data-dev-only="1">
+        <div class="ai-bg-media"></div>
+        <div class="ai-bg-scrim"></div>
+        <div class="ai-shell">
+          <div class="ai-top">
+            <div class="ai-top-left">
+              <button type="button" class="copy-mini" onclick="backFromAi()">←</button>
+              <h2 style="margin:0;font-size:15px;">DEV CODER AI</h2>
+            </div>
+            <div class="ai-top-actions">
+              <button type="button" class="mode-pill devcode" id="devCoderModeBadge" onclick="openDevCoderModal()">Web Builder</button>
+              <button type="button" class="copy-mini" onclick="clearDevCoderChat()">Hapus</button>
+            </div>
           </div>
-          <p class="desc">Ruang khusus developer: generator kode web, API, Luau/SQL, arsitektur bebas, dan konsep web niche/underrated.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-            <select id="devCoderStack">
-              <option value="stealth-web">Web Niche / Underrated (Single-file)</option>
-              <option value="fullstack-edge">Web App (Vercel + Supabase + Edge)</option>
-              <option value="roblox-luau">Roblox Luau / Script</option>
-              <option value="sql-rls">PostgreSQL / Supabase RLS</option>
-              <option value="free-research">Pengetahuan &amp; Cara Bebas</option>
-            </select>
-            <select id="devCoderDepth">
-              <option value="production">Siap Pakai (Full Code)</option>
-              <option value="deep-dive">Bedah Internal &amp; Trik</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <textarea id="devCoderPrompt" class="tpl-input" rows="4" placeholder="Contoh: Buatkan web catatan terenkripsi di URL #hash tanpa database, atau arsitektur worker FFmpeg..."></textarea>
-          </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <button type="button" class="btn" id="devCoderBtn" onclick="runDevCoder()">Generate Kode / Jawaban</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="copyDevCoderOut()">Salin</button>
-          </div>
-          <pre id="devCoderOut" class="code-out">// Output khusus developer muncul di sini...</pre>
+          <div class="chat-box" id="devCoderChatBox"></div>
+          <form class="chat-input-row" onsubmit="askDevCoderAI(event)">
+            <input type="text" id="devCoderInput" placeholder="Tanya coding, minta full web, atau ide web niche..." autocomplete="off" />
+            <button type="submit" class="btn chat-send-btn" id="devCoderBtn">Kirim</button>
+          </form>
           <div id="devCoderError" class="error-box"></div>
         </div>
       </section>
@@ -457,6 +445,27 @@
     </nav>
   </div>
 
+  <!-- MODAL MODE DEV CODER AI (KHUSUS DEVELOPER) -->
+  <div id="devCoderModeModal">
+    <div class="card" style="width:100%;max-width:420px;margin:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">Mode Dev Coder AI</h3>
+        <button type="button" class="copy-mini" onclick="closeDevCoderModal()">✕</button>
+      </div>
+      <p class="desc">Khusus akun developer. Bebas tanya coding, minta full web/script, dan konsep web niche yang jarang diketahui.</p>
+      <div class="mode-choice-grid">
+        <button type="button" class="mode-card-btn devcode" onclick="selectDevCoderMode('builder')">
+          <strong>Web Builder</strong>
+          <span>Generate kode web utuh, API, SQL, &amp; konsep zero-DB.</span>
+        </button>
+        <button type="button" class="mode-card-btn alim" onclick="selectDevCoderMode('deep')">
+          <strong>Deep &amp; Trick</strong>
+          <span>Bedah arsitektur, optimasi, debugging, &amp; trik lanjutan.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PERINGATAN MODE AI -->
   <div id="aiModeModal">
     <div class="card" style="width:100%;max-width:420px;margin:0;">
@@ -549,12 +558,11 @@
       } catch {}
     }
 
-    /* ================= DEV CODER AI (STRICTLY DEV ONLY) ================= */
-    const DEV_CODER_SYSTEM_PROMPT = [
-      'Kamu adalah asisten coding privat khusus developer (RikVerse).',
-      'Jawab langsung ke inti teknis, arsitektur, trade-off, dan kode lengkap.',
-      'Untuk konsep web yang jarang diketahui orang, prioritaskan pola nyata (local-first, URL-hash crypto, WebAudio/Canvas shaders, zero-DB tools) dan jelaskan batasan keamanannya.'
-    ].join(' ');
+    /* ================= DEV CODER AI CHAT (STRICTLY DEV ONLY) ================= */
+    const DEV_CODER_BUILDER_PROMPT = 'Kamu adalah Dev Coder AI khusus developer. Berikan kode web/API/SQL lengkap siap pakai, struktur file, dan konsep web niche (local-first, URL-hash crypto, zero-DB) tanpa basa-basi.';
+    const DEV_CODER_DEEP_PROMPT = 'Kamu adalah Dev Coder AI khusus developer. Bedah internal teknis, trade-off, bug tersembunyi, dan trik optimasi tingkat lanjut secara lugas.';
+    let currentDevCoderMode = 'builder';
+    let devCoderMessages = [{ role: 'ai', text: 'Mode Dev Coder AI aktif. Mau bikin web apa atau bedah codingan mana?' }];
 
     function syncDevOnlyAccess(session) {
       const isDev = isDeveloperSession(session);
@@ -565,84 +573,90 @@
       });
     }
 
-    function openDevCoder() {
-      if (!isDeveloperSession(getSession())) {
-        showToast('Akses ditolak.');
-        return openPage('home');
-      }
+    function openDevCoderModal() {
+      if (!isDeveloperSession(getSession())) return showToast('Akses ditolak.');
+      document.getElementById('devCoderModeModal')?.classList.add('open');
+    }
+    function closeDevCoderModal() { document.getElementById('devCoderModeModal')?.classList.remove('open'); }
+    function selectDevCoderMode(mode) {
+      if (!isDeveloperSession(getSession())) return showToast('Khusus developer.');
+      currentDevCoderMode = mode === 'deep' ? 'deep' : 'builder';
+      const badge = document.getElementById('devCoderModeBadge');
+      if (badge) badge.textContent = currentDevCoderMode === 'deep' ? 'Deep & Trick' : 'Web Builder';
+      closeDevCoderModal();
       openPage('dev-coder');
+      renderDevCoderChat();
     }
 
-    function buildStealthWebStarter(promptText) {
-      const safeTitle = (promptText || 'Stealth Notes').slice(0, 48).replace(/</g, '&lt;');
-      return `<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle}</title></head>
-<body style="background:#0b0d11;color:#e2e8f0;font-family:monospace;padding:20px">
-  <h3>URL-Hash Local Note (Zero-DB)</h3>
-  <textarea id="note" rows="8" style="width:100%;background:#131720;color:#fff;border:1px solid #334155;padding:10px"></textarea>
-  <button id="save" style="margin-top:8px;padding:8px 14px">Sync ke #hash</button>
-  <script>
-    const n = document.getElementById('note');
-    if (location.hash.startsWith('#d=')) {
-      try { n.value = decodeURIComponent(atob(location.hash.slice(3))); } catch {}
-    }
-    document.getElementById('save').onclick = () => {
-      location.hash = 'd=' + btoa(encodeURIComponent(n.value));
-    };
-  <\/script>
-</body></html>`;
+    function renderDevCoderChat() {
+      const box = document.getElementById('devCoderChatBox');
+      if (!box) return;
+      box.innerHTML = '';
+      devCoderMessages.forEach((m) => {
+        const row = document.createElement('div');
+        row.className = `msg-row ${m.role}`;
+        const copyBtn = m.role === 'ai'
+          ? `<div class="msg-actions"><button type="button" class="copy-mini" data-copy="${encodeURIComponent(m.text)}" onclick="copyDevBubble(this)">Salin</button></div>`
+          : '';
+        row.innerHTML = `<div class="msg-label">${m.role === 'user' ? escapeHtml(getActiveUserLabel()) : 'DEV CODER AI'}</div><div class="msg-bubble">${escapeHtml(m.text)}${copyBtn}</div>`;
+        box.appendChild(row);
+      });
+      box.scrollTop = box.scrollHeight;
     }
 
-    async function runDevCoder() {
+    function copyDevBubble(btn) {
+      const txt = decodeURIComponent(btn?.dataset?.copy || '');
+      if (txt) navigator.clipboard.writeText(txt).then(() => showToast('Tersalin!'));
+    }
+
+    function clearDevCoderChat() {
+      devCoderMessages = [{ role: 'ai', text: 'Riwayat Dev Coder dibersihkan. Mau bikin web atau codingan apa?' }];
+      renderDevCoderChat();
+    }
+
+    async function askDevCoderAI(e) {
+      e.preventDefault();
       const session = getSession();
       if (!isDeveloperSession(session)) return showToast('Khusus developer.');
-      const prompt = (document.getElementById('devCoderPrompt')?.value || '').trim();
-      const stack = document.getElementById('devCoderStack')?.value || 'stealth-web';
-      const depth = document.getElementById('devCoderDepth')?.value || 'production';
-      const outEl = document.getElementById('devCoderOut');
+      const inputEl = document.getElementById('devCoderInput');
       const errEl = document.getElementById('devCoderError');
       const btn = document.getElementById('devCoderBtn');
-      if (!prompt) return showToast('Tulis dulu kebutuhan kodenya.');
+      const msg = (inputEl?.value || '').trim();
+      if (!msg) return;
 
       errEl.style.display = 'none';
-      outEl.textContent = 'Memproses...';
+      devCoderMessages.push({ role: 'user', text: msg });
+      inputEl.value = '';
+      renderDevCoderChat();
       if (btn) btn.disabled = true;
 
       try {
+        const history = devCoderMessages.slice(-8).map((m) => ({
+          role: m.role === 'user' ? 'user' : 'assistant',
+          content: m.text
+        }));
         const res = await fetch(`${API_BASE}/api/ai-assistant`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-dev-email': session.email
-          },
+          headers: { 'Content-Type': 'application/json', 'x-dev-email': session.email },
           body: JSON.stringify({
-            message: `[STACK:${stack}] [DEPTH:${depth}] ${prompt}`,
+            message: msg,
+            history,
             mode: 'dev-coder',
+            theme: currentDevCoderMode,
             allowLongCode: true,
-            systemPrompt: DEV_CODER_SYSTEM_PROMPT
+            systemPrompt: currentDevCoderMode === 'deep' ? DEV_CODER_DEEP_PROMPT : DEV_CODER_BUILDER_PROMPT
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.reply) {
-          outEl.textContent = buildStealthWebStarter(prompt);
-          showToast('Endpoint AI tidak merespons, tampilkan starter offline.');
-          return;
-        }
-        outEl.textContent = data.reply;
+        if (!res.ok || !data.reply) throw new Error(data.error || `HTTP ${res.status}`);
+        devCoderMessages.push({ role: 'ai', text: data.reply });
+        renderDevCoderChat();
       } catch (err) {
         errEl.textContent = err.message;
         errEl.style.display = 'block';
-        outEl.textContent = buildStealthWebStarter(prompt);
       } finally {
         if (btn) btn.disabled = false;
       }
-    }
-
-    function copyDevCoderOut() {
-      const txt = document.getElementById('devCoderOut')?.textContent || '';
-      if (!txt || txt.startsWith('// Output')) return;
-      navigator.clipboard.writeText(txt).then(() => showToast('Kode tersalin!'));
     }
 
     function toDateInputValue(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -731,7 +745,7 @@
       if (!found) return setAuthMsg('Akun tidak ditemukan atau password salah.', 'err');
       const s = { name: found.name, email: found.email }; localStorage.setItem(SESSION_KEY, JSON.stringify(s)); recordDeviceLogin(s); checkSession();
     }
-    function handleLogout() { stopAiSpeech(); stopAiVoiceInput(); closeAiDrawer(); closeAiModeModal(); closePremiumModal(); clearAiAttachment(); localStorage.removeItem(SESSION_KEY); syncDevOnlyAccess(null); checkSession(); }
+    function handleLogout() { stopAiSpeech(); stopAiVoiceInput(); closeAiDrawer(); closeAiModeModal(); closeDevCoderModal(); closePremiumModal(); clearAiAttachment(); localStorage.removeItem(SESSION_KEY); syncDevOnlyAccess(null); checkSession(); }
     function renderProfileUI(s) {
       if (!s) return;
       const isDev = isDeveloperSession(s), premRec = getPremRecord(s.email), premActive = isPremActive(s.email);
@@ -771,8 +785,9 @@
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + id)?.classList.add('active');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id));
-      document.body.classList.toggle('ai-fullscreen', id === 'ai');
+      document.body.classList.toggle('ai-fullscreen', id === 'ai' || id === 'dev-coder');
       if (id === 'ai') renderAiChatFromActiveSession();
+      if (id === 'dev-coder') renderDevCoderChat();
       if (id === 'profile') renderProfileUI(getSession());
     }
     function backFromAi() { stopAiSpeech(); stopAiVoiceInput(); closeAiDrawer(); openPage('home'); }
@@ -915,12 +930,11 @@
       }
       const imgPayload = pendingAiImage ? { ...pendingAiImage } : null;
       const finalPrompt = input || (currentAiMode === 'alim' ? 'Berikan komentar yang sopan dan positif untuk foto ini.' : 'Roasting foto ini sepedas mungkin, jangan pakai basa-basi.');
-      const isCodeReq = /kode|code|script|html|css|js|luau|lua|sql|api|json|fungsi|function|bug|error/i.test(finalPrompt);
       const history = getActiveAiSession().messages.slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text || (m.imageUrl ? '[user mengirim foto]' : '') }));
       appendChatMessage('user', input, true, imgPayload?.dataUrl || '');
       inputEl.value = ''; clearAiAttachment(); if (btn) btn.disabled = true;
       try {
-        const res = await fetch(`${API_BASE}/api/ai-assistant`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: finalPrompt, history, mode: currentAiMode, theme: currentAiMode === 'alim' ? 'Alim' : 'Toxic', allowLongCode: isCodeReq, systemPrompt: getActiveSystemPrompt(), imageBase64: imgPayload?.base64 || '', imageMimeType: imgPayload?.mimeType || '' }) });
+        const res = await fetch(`${API_BASE}/api/ai-assistant`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: finalPrompt, history, mode: currentAiMode, theme: currentAiMode === 'alim' ? 'Alim' : 'Toxic', allowLongCode: false, systemPrompt: getActiveSystemPrompt(), imageBase64: imgPayload?.base64 || '', imageMimeType: imgPayload?.mimeType || '' }) });
         const data = await res.json();
         if (!res.ok || !data.reply) throw new Error(data.error || 'Gagal menjawab.');
         appendChatMessage('ai', data.reply, true);
